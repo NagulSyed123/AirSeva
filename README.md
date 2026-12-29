@@ -161,6 +161,27 @@ AirSeva maintains a disciplined **multi-horizon, frozen-artifact ML stack** span
 7. **Closed Research Branches (Preserved Separately):**  
    Extensive offline experiments — including `E1 Grand Hybrid`, `V3.8.2` Knowledge Distillation, `S0_DropRobust`, `GFS 850/925 hPa`, `GEFS-Aerosols`, neural sequence/TCN/Transformer models, and regional error-correction studies — are preserved in the separate research archive and documented honestly in [`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md).
 
+### Model Evolution Journey (`V1 → V3.12`)
+
+Every major model milestone was preserved read-only and evaluated under explicit promotion gates — newer version numbers never automatically replaced a stronger validated baseline.
+
+| Stage | Key Engineering / Scientific Advance | Outcome & Report |
+|---|---|---|
+| **`V1 / V2` Baseline** | Legacy CPCB daily dataset (`city_day.csv`, `29,531` rows, `2015–2020`, `26` cities) | Initial proof-of-concept forecasting baseline (*archived*) |
+| **`V3.0` Foundation** | Multi-city hourly xKDR CPCB pipeline (`R² = 0.8386`, `RMSE = 25.76`, `MAE = 14.61`) | First multi-city ensemble baseline (*retired from runtime after `V3.8.1` leakage audit*) |
+| **`V3.1`** | Classification threshold & calibration study | Preserved `V3.0` champion (`champion_promoted = False`) · [`Report`](CLASSIFICATION_OPTIMIZATION_REPORT.md) |
+| **`V3.2`** | Cross-city spatial IDW/upwind transport, station IQR dispersion, hierarchical Global+Basin (`0.75/0.25`) | Precision & `R²` gains; `V3.0` preserved · [`Report`](V32_OPTIMIZATION_REPORT.md) |
+| **`V3.3`** | Physical meteorology, BLH, archived NWP (`t+1..t+7`) & CAMS-to-tomorrow specialist | Promoted operational CAMS specialist · [`Report`](V33_OPTIMIZATION_REPORT.md) |
+| **`V3.4`** | Overnight intraday buildup trajectory for `06:00 IST` same-day window | Morning `06:00` regression exceeded `R² > 0.90` · [`Report`](V34_REPORT.md) |
+| **`V3.5`** | Real-time `data.gov.in` OGD CPCB integration, sub-index unit fix & `12:00 IST` midday service (`R² = 0.9378, RMSE = 15.99`) | Expanded operational horizons · [`Report`](V35_FINAL_REPORT.md) |
+| **`V3.6`** | `00–11h` exact CPCB mean, afternoon NWP & festival calendar for `12:00 IST` intraday | Promoted `V3.6_1200_Frozen_P85` (`promote_v36 = True`) · [`Report`](V36_FINAL_REPORT.md) |
+| **`V3.7`** | Next-day `23:00 IST` continuous regression & ranking improvements | `promote_v37 = False`; retained `V3.3` fallback pending leakage audit · [`Report`](V37_NEXTDAY_OPTIMIZATION_REPORT.md) |
+| **`V3.8.1` (Winner)** | **10-point temporal-leakage & scientific integrity audit:** removed hour-23 & delayed ERA5 features (`252f` strict `≤22:59:59 IST`), retired legacy `V3.0` | **Frozen Historical Benchmark Champion (`R² = 0.8425, RMSE = 25.44`)** · [`Report`](V38_OPERATIONAL_RELIABILITY_REPORT.md) |
+| **`V3.9` (Live Ops)** | Live `data.gov.in` OGD snapshot hybrid (`143f`, `25/27` hubs) + zero-ERA5 `06:00` / `12:00` service audit | **Active Live Operational Model** (`V3.9_RT_Snapshot_Hybrid`) · [`Report`](V39_FINAL_OPERATIONAL_REPORT.md) |
+| **`V3.10`** | Next-day regime & city-level diagnostic audit (NCR Delhi `R² = 0.9084` vs pooled national bottleneck) | Preserved `V3.8.1` & `V3.9 RT` (`promote_v310 = false`) · [`Report`](V310_NEXTDAY_RECALL_OPTIMIZATION_REPORT.md) |
+| **`V3.11`** | Automated continuous hourly collector & standalone FMI SILAM `00Z t+1` audit (`R² = −1.36` raw uncalibrated) | Operationalized live hourly archival · [`Report`](V311_CONTINUOUS_COLLECTION_AND_ROOT_CAUSE_REPORT.md) |
+| **`V3.12` (Platform)** | Copernicus ADS CAMS `00Z t+1` residual `ΔAQI` challenger (`R² = 0.8457, RMSE = 25.18`), Health 360°, Weather Intel, AirSeva Voice & MLOps shadow suite | **Shadow Challenger Only** (`champion_replaced = false`); **`v3.12` platform release** · [`Report`](V312_FINAL_EXPERIMENTS_AND_PROSPECTIVE_REPORT.md) |
+
 ---
 
 ## 9. Verified Evaluation Results
@@ -227,6 +248,24 @@ Paired 7-day block bootstrap vs `V3.8.1` (`N=15,715`): `R_Ens_RMSE_RegBias` achi
 |---|---|
 | ![Residual Distribution](docs/figures/04_residual_distribution_and_bands.png) | ![Forecast Horizons](docs/figures/07_forecast_horizon_progression.png) |
 
+### E. Research Methodology & Archived Experimentation Summary
+
+AirSeva enforces **chronological validation**, **disjoint calibration splits (`Val-Opt` vs `Val-Cal-Ext`)**, **paired 7-day block bootstrap confidence intervals (`B = 1,000`)**, **BH-FDR multiple-testing guards**, and **explicit documentation of negative results** across `16` archived research suites plus `2` closed `V3.8.2` operational branches. Full quantitative tables (including all class-wise diagnostics and empirical ceilings) live in [`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md).
+
+| Research Suite | Hypothesis Tested | Key Finding / Disposition |
+|---|---|---|
+| `final_consolidation_reg_3class` | Simplex ensembles + residual bias + 3-class stacking (`N=15,715`) | Statistically significant gains (`+0.0041 R²`, `−0.32 RMSE`, `+0.53 pp Acc`, `p = 0.004`); **not deployed** pending prospective live verification |
+| `V3.8.2` KD & `S0_DropRobust` | Teacher–student distillation & structured fire/CAMS dropout | Closed — showed `V3.8.1 → V3.9 RT` gap is **inference-time observability** (`222` missing hourly features), not label supervision; dropout stabilized outage behavior but hurt `ROC-AUC` (`−0.0062, p = 0.006`) |
+| `gfs_2023_2024_option1` | Upper-air NOAA GFS `850/925 hPa` temperature & wind shear (`4.604 GB`) | **Rejected / Closed** — `731`-date run disproved the `11`-date pilot (winner's curse); shear flipped sign (`+0.130 → −0.0341`), highlands sit above `925 hPa` |
+| `gefs_aerosols_2023_2024` | NOAA GEFS-Aerosols `0.25° 00Z` `PM2.5/PM10` forecasts (`2.587 GB`) | Not promoted — city calibration lifted `PM2.5 R²` (`−0.43 → +0.44`), but all AP bootstrap CIs crossed zero (`q = 0.53–0.94`) |
+| `neural_quantile_correction_v2` | Fixed neural quantile-head compression (`ANN/TCN/GRU/Trans/GNN`, MPS) | Produced `E1_GrandHybrid_Fixed_Causal` (`PR-AUC = 0.8050`) & `M3_GaussCopula` (`0.8005`); retained as research challengers |
+| `station_level_trajectory_ssl` | Multi-station aggregation (`59` Delhi stns), `8×3h` TCN/Transformer & SSL | Delhi station aggregation `0.9557 > 0.9518`; `T2_TCN168` achieved `PR-AUC = 0.7971` with `0%` GBDT |
+| `final_predictive_information_discovery` | Day-A vs Day-B physical separability & pollutant-level copulas | Small single-feature effect (`|d| = 0.13–0.29`); verified live CAMS ADS fetch (`84.8s`); `P7a` causal ensemble `PR-AUC = 0.8036` |
+| `final_error_correction_ranking` | 7-fold OOF rescue/veto, `YetiRank` & residual-logit stacks | Unsuccessful (`NO_SIGNIFICANT_IMPROVEMENT`, `q = 0.708`) — preserved openly |
+| `final_regional_adaptive_hr` | Regional transfer & adaptive modeling (Delhi vs Non-Delhi) | Unsuccessful — `0` BH-FDR significant gains over `V3.8.1`; documented geographic shift |
+| `ablation_window_opt` & `tier1_expansion` | Feature pruning, recent-window weighting & `401` extra `bg291` stations | Proved strong temporal prevalence shift & CAMS-outage fragility when over-relying on single sources |
+| `op_reliability_research` | Zero-retrain fallback & heteroscedastic/Mondrian conformal intervals | Age-gated persistence (`−4.43` RMSE at `k=0`) & regime-aware intervals proposed for future release |
+
 ---
 
 ## 10. Environmental Health Intelligence
@@ -273,6 +312,8 @@ On the Dashboard, a custom editorial SVG avatar smoothly interpolates face fill 
 | AirSeva Voice Assistant (EN / HI / TE, Push-to-Talk) | Responsive Mobile Layout (`390×844`) |
 |---|---|
 | ![AirSeva Voice Assistant Desktop](docs/screenshots/voice_assistant_desktop.png) | ![AirSeva Dashboard Mobile](docs/screenshots/dashboard_mobile.png) |
+
+*Demo walkthrough script & shot list (3-minute narration guide; hosted video recording not yet published): [`docs/DEMO_VIDEO_WALKTHROUGH.md`](docs/DEMO_VIDEO_WALKTHROUGH.md).*
 
 ---
 
@@ -375,9 +416,13 @@ PORT=5050 python app.py
 | [`docs/DATA_SETUP_AND_LICENSING.md`](docs/DATA_SETUP_AND_LICENSING.md) | Dataset download instructions and credential setup |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Production WSGI, Docker, environment, and collector runbook |
 | [`docs/SECURITY_AUDIT_REPORT.md`](docs/SECURITY_AUDIT_REPORT.md) | CSP, CSRF/admin guard, and dependency audit verification |
+| [`docs/DEMO_VIDEO_WALKTHROUGH.md`](docs/DEMO_VIDEO_WALKTHROUGH.md) | 3-minute recruiter/demo walkthrough script & shot list |
+| [`V312_FINAL_EXPERIMENTS_AND_PROSPECTIVE_REPORT.md`](V312_FINAL_EXPERIMENTS_AND_PROSPECTIVE_REPORT.md) | `V3.12` ADS CAMS ΔAQI challenger & shadow evaluation report |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | Contribution guidelines and vulnerability disclosure policy |
 | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Attribution & redistribution terms for xKDR, CPCB/OGD, ECMWF/CAMS, Open-Meteo, FMI SILAM, and NASA FIRMS |
 | [`LICENSE`](LICENSE) | MIT License (AirSeva source code) |
+
+> **Repository Security Hygiene (Verified across `324` tracked files):** `0` exposed API keys or secrets · `0` personal `/Users/<name>/` filesystem paths · `0` `.env`, `.db`, or `.joblib` binaries committed (frozen models distributed separately via versioned GitHub Release [`v3.12.0-models`](https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-models)).
 
 ### Editable Diagram Sources
 - [`docs/diagrams/airseva_system_overview.mmd`](docs/diagrams/airseva_system_overview.mmd)
