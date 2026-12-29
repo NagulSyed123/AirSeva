@@ -1,0 +1,8 @@
+flowchart LR
+  I1["Pollution Exposure\n(PM2.5, PM10, NO2, SO2, CO, O3)"] --> E["Layer 2 Explainable\nEnvironmental Risk Assessment"]
+  I2["Self-Reported Health Profile\n(Multi-Select / 26-Entry KB / Not Sure)"] --> E
+  I3["Weather Hazards\n(Heat, Rain, Thunderstorms, Wind)"] --> E
+  I4["Activity Context\n(Type, Intensity & Duration)"] --> E
+  E --> O1["Affected Body Systems\n(Respiratory, Cardiovascular, Nasal/Throat)"]
+  E --> O2["5-Tier Non-Clinical Guidance\n(Green / Yellow / Orange / Red / Gray)"]
+  E --> O3["Practical Precautions &\nEmergency Helplines (112/108/102)"]

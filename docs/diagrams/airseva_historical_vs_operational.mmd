@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph HIST["Track A — Offline Historical Model Development"]
+    H1["xKDR CPCB (2015-2026) + ERA5 + ADS CAMS + FIRMS"] --> H2["CPCB NAQI Preprocessing (>=16/24h, max-8h CO/O3)"]
+    H2 --> H3["Strict Causal Features (<=22:59:59 IST)"]
+    H3 --> H4["Chronological Splits (Train <=2023, Val 2024, Dev 2025-26, Unseen-12B)"]
+    H4 --> H5["8 Frozen Runtime Artifacts (SHA-256 Verified)"]
+  end
+
+  subgraph LIVE["Track B — Live Operational Inference & Graceful Fallback"]
+    L1["data.gov.in OGD CPCB Snapshots"] --> G{"Fresh <=6h, Key Present,\nCity in OGD & <=18s?"}
+    L2["Open-Meteo CAMS + NWP + BLH (+ SILAM)"] --> G
+    G -- "Yes" --> P["PRIMARY: V3.9_RT_Snapshot_Hybrid (143f)\nLive Ground-Anchored"]
+    G -- "No (no key / Ernakulam-Kochi / timeout)" --> F["FALLBACK: V3.8.1_Ops_Clean (99f)\nLabeled CAMS Proxy"]
+    P --> O["Day +1 Prediction + Split-Conformal Uncertainty + Source Badge"]
+    F --> O
+    O --> U["Health 360, 5-Tier Cards, Planner, Map & Voice"]
+  end
+
+  H5 -. "Frozen binaries loaded (zero live retraining)" .-> P
+  H5 -. "Frozen fallback binary loaded" .-> F

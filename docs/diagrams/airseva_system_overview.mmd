@@ -1,0 +1,40 @@
+flowchart LR
+  subgraph L1["Layer 1 — Environmental Data Acquisition"]
+    D1["CPCB CAAQM (xKDR Archive)"]
+    D2["data.gov.in Real-Time CPCB OGD"]
+    D3["Open-Meteo CAMS Proxy & FMI SILAM"]
+    D4["Open-Meteo NWP + BLH & ERA5 (offline)"]
+    D5["NASA FIRMS VIIRS Active Fires"]
+  end
+
+  subgraph L2["Layer 2 — Environmental Data Engineering"]
+    E1["Quota-Aware Ingestion & SQLite Cache"]
+    E2["CPCB NAQI Validation & [0, 500] Cap"]
+    E3["Temporal Synchronization (>=16/24h, max-8h CO/O3)"]
+    E4["Station-to-City Mapping & NaN-Safe Handling"]
+  end
+
+  subgraph L3["Layer 3 — Predictive ML Intelligence"]
+    M1["Causal Feature Engineering (<=22:59 / 06:00 / 12:00 IST)"]
+    M2["V3.8.1_2300_Clean (Historical Champion, 252f)"]
+    M3["V3.9_RT_Snapshot_Hybrid (Live Ops, 143f)"]
+    M4["V3.8.1_Ops_Clean (Fallback, 99f)"]
+    M5["V3.9 06:00 / 12:00 Same-Day Services"]
+    M6["Split-Conformal 80/90% & TreeSHAP"]
+  end
+
+  subgraph L4["Layer 4 — Environmental Health Intelligence"]
+    H1["Current + Day +1 AQI & Dominant Pollutant"]
+    H2["Multi-Select Health Profile & 26-Entry KB"]
+    H3["Activity, Intensity, Duration & Weather Hazards"]
+    H4["Body Systems & Non-Clinical Risk Synthesis"]
+  end
+
+  subgraph L5["Layer 5 — User Decision Support"]
+    U1["Interactive India Map Dashboard (27 Hubs)"]
+    U2["5-Tier Recommendations & Lower-Risk Windows"]
+    U3["Activity Planner, Forecast & City Comparison"]
+    U4["AirSeva Voice (EN / HI / TE, Push-to-Talk)"]
+  end
+
+  L1 --> L2 --> L3 --> L4 --> L5

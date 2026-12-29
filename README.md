@@ -1,66 +1,220 @@
-# AirSeva — AI-Powered Air Quality Forecasting & Environmental Risk Intelligence
+<p align="center">
+  <img src="docs/images/airseva_hero_banner.png" alt="AirSeva — Predictive Air Quality & Environmental Health Intelligence Banner" width="100%" />
+</p>
 
-[![AirSeva CI](https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml/badge.svg)](https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml)
-[![Champion Model](https://img.shields.io/badge/Champion-V3.8.1__2300__Clean-10b981.svg)](#7-performance-summary-production--consolidated-research)
-[![Operational Model](https://img.shields.io/badge/Operational-V3.9__RT__Hybrid-0ea5e9.svg)](#7-performance-summary-production--consolidated-research)
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](runtime.txt)
-[![Flask 3.1.3](https://img.shields.io/badge/Flask-3.1.3-0f766e.svg)](requirements.txt)
-[![CatBoost 1.2.10](https://img.shields.io/badge/CatBoost-1.2.10-d97706.svg)](requirements.txt)
-[![Model Release](https://img.shields.io/badge/Assets-v3.12.0--models-64748b.svg)](https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-models)
-[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+<h1 align="center">AirSeva — Predictive Air Quality &amp; Environmental Health Intelligence</h1>
 
-> **Know the air ahead.**  
-> An end-to-end, zero-leakage environmental intelligence platform that forecasts air quality across Indian cities, estimates split-conformal uncertainty intervals, separates historical benchmarks from prospective live monitoring, and translates forecasts into personalized non-clinical outdoor exposure guidance.
+<p align="center">
+  <strong>Predict the Air. Understand the Risk. Plan Your Day.</strong>
+</p>
 
-**Author:** Syed Nagulmeera · B.Tech CSE (AIML), SRM University AP
+<p align="center">
+  <a href="https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml"><img src="https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml/badge.svg" alt="AirSeva CI" /></a>
+  <a href="#9-verified-evaluation-results"><img src="https://img.shields.io/badge/Champion-V3.8.1__2300__Clean-10b981.svg" alt="Champion Model V3.8.1" /></a>
+  <a href="#9-verified-evaluation-results"><img src="https://img.shields.io/badge/Operational-V3.9__RT__Hybrid-0ea5e9.svg" alt="Operational Model V3.9 RT Hybrid" /></a>
+  <a href="runtime.txt"><img src="https://img.shields.io/badge/Python-3.11-3776AB.svg" alt="Python 3.11" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Flask-3.1.3-0f766e.svg" alt="Flask 3.1.3" /></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/CatBoost-1.2.10-d97706.svg" alt="CatBoost 1.2.10" /></a>
+  <a href="https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-models"><img src="https://img.shields.io/badge/Models-v3.12.0--models-64748b.svg" alt="Model Release v3.12.0-models" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-slate.svg" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <a href="#2-project-overview">Overview</a> ·
+  <a href="#5-system-architecture">Architecture</a> ·
+  <a href="#6-dataset--api-ecosystem">Datasets</a> ·
+  <a href="#9-verified-evaluation-results">Benchmarks</a> ·
+  <a href="#10-environmental-health-intelligence">Health 360°</a> ·
+  <a href="#11-application-screenshots">Screenshots</a> ·
+  <a href="#13-installation--usage">Quickstart</a> ·
+  <a href="#15-technical-documentation-data-attribution--license">Docs</a>
+</p>
+
+---
+
+## 2. Project Overview
+
+**AirSeva** is an end-to-end, leakage-safe environmental intelligence platform that forecasts next-day air quality across Indian urban hubs, quantifies forecast uncertainty with distribution-free split-conformal intervals, separates historical development benchmarks from live operational serving, and translates atmospheric forecasts into explainable, non-clinical outdoor activity guidance.
+
+Rather than stopping at raw AQI numbers, AirSeva connects five tightly disciplined engineering layers — from multi-source atmospheric ingestion and strict IST cutoff validation, through frozen ensemble ML inference and `TreeSHAP` explainability, to multi-condition preventive exposure guidance, monthly outdoor planning, and a multilingual push-to-talk voice assistant.
 
 ### Active Model Governance at a Glance
 
-> **Why does the platform release say `v3.12` when `V3.8.1` won?**  
-> **`v3.12`** is the **software platform release milestone** (integrating the Flask dashboard, Health Intelligence 360°, Weather Intelligence, AirSeva Voice, and MLOps pipeline). In ML benchmarking, **`V3.8.1_2300_Clean` remains the winning frozen champion (`champion_replaced = false`)** — `V3.12_Residual_Challenger` is retained in **shadow mode only** and has *not* replaced the champion.
+> **Why is the platform release labeled `v3.12` when `V3.8.1` won?**  
+> **`v3.12`** is the **software platform release milestone** (integrating the Flask dashboard, Health Intelligence 360°, Weather Intelligence, AirSeva Voice, and MLOps infrastructure). In model benchmarking, **`V3.8.1_2300_Clean` remains the winning frozen historical champion (`champion_replaced = false`)**. `V3.12_Residual_Challenger` is retained in **shadow mode only** and has *not* replaced the champion.
 
-| Role | Model | Horizon / Input | Status |
+| Role | Model | Horizon / Primary Inputs | Serving Status |
 |---|---|---|---|
-| **Historical Benchmark Champion (Winner)** | **`V3.8.1_2300_Clean`** (`252f`) | `23:00 IST → Day +1` | **Frozen Champion** (`champion_replaced = false`) |
-| **Current Live Operational Model** | **`V3.9_RT_Snapshot_Hybrid`** (`143f`) | Live OGD CPCB + CAMS/NWP (+ SILAM) | **Active Live Service** |
-| **Operational Fallback** | `V3.8.1_Ops_Clean` (`99f`) | Open-Meteo CAMS + NWP (no CPCB snapshot) | Active Fallback |
+| **Historical Benchmark Champion (Winner)** | **`V3.8.1_2300_Clean`** (`252f`) | `23:00 IST → Day +1` (full causal archive) | **Frozen Champion** (`champion_replaced = false`) |
+| **Current Live Operational Model** | **`V3.9_RT_Snapshot_Hybrid`** (`143f`) | Live OGD CPCB + CAMS/NWP (+ SILAM CTM) | **Active Live Service** |
+| **Operational Fallback** | `V3.8.1_Ops_Clean` (`99f`) | Open-Meteo CAMS Proxy + NWP (no CPCB snapshot) | Active Graceful Fallback |
 | **Shadow Challenger** | `V3.12_Residual_Challenger` (`252 + 126 Δ`) | `23:00 IST → Day +1` (ADS CAMS ΔAQI) | Shadow Only (*Not Deployed*) |
 | **Same-Day Services** | `V3.9_0600_Clean` (`377f`) · `V3.9_1200_Clean` (`465f`) | `06:00` / `12:00 IST → Same Day` | Active Service (Separate Horizons) |
 
 ---
 
-## 1. Problem Statement & Objectives
+## 3. Problem Statement & Initialization
 
-Urban air pollution in India fluctuates rapidly across seasons, boundary-layer inversions, and localized spikes. Raw pollutant numbers rarely help citizens answer everyday questions: *What will tomorrow's AQI be? How uncertain is the forecast? Should I run outdoors, modify duration, or stay indoors?*
+Conventional air quality portals are predominantly **reactive**: they display the current hour's pollutant concentration or a single city average, leaving citizens, parents, athletes, commuters, and outdoor workers to guess what tomorrow's air will look like and what precautions actually fit their context.
 
-**AirSeva** addresses this through five focused engineering objectives:
-1. **Leakage-Safe Causal Forecasting:** Strict issuance-time cutoffs (`22:59:59 IST` for next-day Day +1; separate `06:00 IST` morning and `12:00 IST` midday same-day windows) with zero future-hour or delayed reanalysis leakage.
-2. **Honest Benchmark Separation:** Frozen `2025–2026` historical development benchmarks (`N=15,429` frozen snapshot; `N=15,715` recovered consolidation panel) are strictly separated from live operational backtests and ongoing prospective shadow verification (`is_backtest=0`, `≥16h` completeness gate).
-3. **Uncertainty & Explainability:** Distribution-free `80%`/`90%` split-conformal prediction intervals calibrated on disjoint `2024 Val` data plus deployed-ensemble `TreeSHAP` attributions.
-4. **Actionable Everyday UX:** Map-first India dashboard, monthly provenance-separated AQI calendar, 4-city analytics with CSV export, Health Intelligence 360°, AirSeva Voice (EN/HI/TE), and non-clinical 5-tier outdoor recommendations.
-5. **Security & Efficiency:** Strict CSP (`style-src 'self'`, zero external CDNs), CSRF/admin guards on mutating `POST` routes, allowlisted report downloads, zero synthetic training data, and lightweight server caching.
+**AirSeva was initiated to close four concrete gaps:**
 
----
-
-## 2. Key Innovations
-
-- **Unified `State → City` Location Hierarchy & Searchable Combobox:** Single shared accessible combobox across Dashboard, Forecast, Activity Planner, Health Intelligence, and City Comparison (`State / UT → Searchable City Selector → Data Mode → Search Button`).
-- **Clear Color-Coded 5-Tier Recommendation Cards:** Presentation-only mapping over the unchanged evidence-based advisory engine (*You can go outside — normal precautions recommended*, *You can go outside, but be careful*, *Limit outdoor activities*, *Prefer staying indoors*, *Insufficient information to recommend*), shown separately for current conditions and tomorrow's forecast, with concise `Why?` reasons, practical precautions, dynamic avatars, and honest non-guarantee wording.
-- **Environmental Health Intelligence 360° (`/health-intelligence`):** Multi-select profiles, `No Known Condition`, `Not Sure`, searchable `Other Health Condition` catalog (`26` evidence-referenced educational entries awaiting clinical review), interactive anatomical SVG body explorer, and independent emergency helplines (`112` / `108` / `102`).
-- **AirSeva Voice (EN / HI / TE, Push-to-Talk Only):** Zero-LLM grounded voice assistant with dedicated speech normalization (`src/voice_speech_normalizer.py`) for `AQI`, `PM2.5`, `PM10`, `NO₂`, `SO₂`, `CO`, `O₃`, `CPCB`, `CAMS`, `COPD`, `R²`, `RMSE`, `MAE`, units, and Indian cities/states, with ambiguity confirmation and zero audio/transcript persistence.
-- **Shadow Champion–Challenger MLOps:** `V3.8.1_2300_Clean` (frozen historical benchmark champion), `V3.9_RT_Snapshot_Hybrid` (current real-time operational model), `V3.8.1_Ops_Clean` (no-CPCB-snapshot fallback), and `V3.12_Residual_Challenger` (shadow challenger) operate cleanly alongside `06:00`/`12:00 IST` same-day models. `V3.8.2` KD and `S0_DropRobust` research branches are closed and archived without production promotion.
-- **Strict Zero-Synthetic Integrity:** Verified across `src/` and `scripts/` — `0` SMOTE, `0` ADASYN, `0` GAN-generated rows, and `0` fabricated observations.
+1. **Current AQI Alone Cannot Plan Tomorrow:** Urban pollution in India shifts sharply overnight due to nocturnal boundary-layer collapse, thermal inversions, wind-direction reversals, regional transport, and seasonal biomass burning. Planning a morning run, school commute, or outdoor shift requires a **next-day forecast issued strictly before tomorrow begins**.
+2. **Geographic & Meteorological Diversity Across India:** Forecasting across `27` registered hubs — spanning the Indo-Gangetic Plain (Delhi, Lucknow, Patna, Amritsar), western/central cities (Ahmedabad, Mumbai, Bhopal, Jaipur), and peninsular/coastal basins (Bengaluru, Hyderabad, Chennai, Visakhapatnam, Thiruvananthapuram) — requires region-aware temporal modeling rather than a single static heuristic.
+3. **Lack of Forecast Honesty & Uncertainty:** Point predictions hide boundary risk around CPCB thresholds (`100`, `200`, `300 AQI`). AirSeva pairs every forecast with split-conformal intervals, explicit source provenance badges (`Live Ground-Anchored` vs `CAMS Proxy` vs `Historical Replay`), and strict separation between shorter same-day windows and true `23:00 IST` next-day forecasts.
+4. **Disconnect Between Numbers and Human Exposure:** Knowing `PM2.5 = 76 µg/m³` does not automatically tell someone with asthma, cardiovascular sensitivity, or an unverified condition whether to postpone outdoor exertion — nor warn them about simultaneous heat stress, thunderstorms, or strong winds.
 
 ---
 
-## 3. Application Screenshots & Consolidated Evaluation Figures
+## 4. Key Innovations
 
-### India AQI Map Dashboard, Monthly Planner & City Analytics
-| India AQI Map Dashboard (`1366×860`) | Monthly Planner (`390×844` Mobile) | City Analytics (`1366×860`) |
+- **Zero-Leakage Causal Cutoff Discipline:** Separate strict issuance gates (`22:59:59 IST` for Day +1; `06:00 IST` and `12:00 IST` for same-day services) with delayed reanalysis data (`ERA5`, ~5-day lag) excluded from live runtime inference.
+- **Unified `State → City` Location Hierarchy & Searchable Combobox:** Consistent accessible cascade (`State / UT → Searchable City Selector → Data Mode → Search`) across Dashboard, Forecast, Activity Planner, Health Intelligence, and City Comparison.
+- **Color-Coded 5-Tier Outdoor Recommendation Cards:** User-friendly primary decisions mapped cleanly over the unchanged advisory engine (*Green*, *Yellow*, *Orange*, *Red*, *Gray*), displayed separately for **current conditions** and **tomorrow's forecast**, with concise `Why?` reasons, practical precautions, dynamic avatars, and honest uncertainty cues.
+- **Environmental Health Intelligence 360° (`/health-intelligence`):** Multi-select profiles, `No Known Condition`, `Not Sure`, searchable `Other Health Condition` catalog (`26` evidence-referenced educational entries awaiting clinical review), interactive SVG anatomical explorer, weather hazard integration, and India emergency helplines (`112` / `108` / `102`).
+- **AirSeva Voice (EN / HI / TE, Push-to-Talk Only):** Grounded zero-LLM voice assistant with a dedicated scientific speech normalizer (`src/voice_speech_normalizer.py`) covering `AQI`, `PM2.5`, `PM10`, `NO₂`, `SO₂`, `CO`, `O₃`, `CPCB`, `CAMS`, `COPD`, `R²`, `RMSE`, `MAE`, units, and Indian cities/states, with ambiguity confirmation and zero audio persistence.
+- **Shadow Champion–Challenger MLOps:** `8` SHA-256-verified frozen `.joblib` runtime bundles (`341.30 MB` raw / `150.93 MB` compressed release asset) with quota-aware caching, automatic `V3.9 RT → V3.8.1_Ops` fallback, and prospective shadow logging.
+- **Strict Zero-Synthetic & Zero-CDN Engineering:** Verified across `src/` and `scripts/` — `0` SMOTE, `0` ADASYN, `0` GAN rows, `0` fabricated readings — served with a strict nonce-based Content Security Policy, zero external frontend CDNs, CSRF/admin token guards on mutating `POST` routes, and allowlisted report downloads.
+
+---
+
+## 5. System Architecture
+
+<p align="center">
+  <img src="docs/images/airseva_system_overview.png" alt="AirSeva 5-Layer System Architecture Overview" width="100%" />
+</p>
+
+*Editable source diagram: [`docs/diagrams/airseva_system_overview.mmd`](docs/diagrams/airseva_system_overview.mmd) · Full architectural reference: [`ARCHITECTURE.md`](ARCHITECTURE.md)*
+
+AirSeva separates **environmental data acquisition**, **causal data engineering**, **predictive ML intelligence**, **explainable health synthesis**, and **citizen-facing decision support** into five decoupled layers so UI changes, health rules, and model governance evolve independently without risking prediction leakage.
+
+---
+
+## 6. Dataset & API Ecosystem
+
+AirSeva integrates **`11` unique implemented data sources** (plus `1` optional unconfigured OpenAQ v3 hook), audited with **zero double-counting** — Open-Meteo's forecast and historical-forecast NWP endpoints are counted once as a single weather provider, and unintegrated external portals (such as IITM EWS / SAFAR, which expose HTML dashboards rather than programmatic feeds) are explicitly excluded.
+
+### A. Active Operational Sources (`6`)
+
+| Source | Endpoint / Archive | Coverage & Role | Runtime Usage |
+|---|---|---|---|
+| **xKDR India Air Quality Database** | `airquality.xkdr.org` (`143` monthly Parquet shards) | `2015-01-01 → 2026-11-07` · `152.47M` hourly rows / `197` stns / `27` cities (prod baseline); `182.28M` rows / `39` cities (research archive) | Historical ground-truth archive, seasonal climatology, replay mode |
+| **OGD India Real-Time CPCB API** | `api.data.gov.in` (`3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69`) | Live rolling snapshots (`~3,955` records, `566` stns / `287` cities nationwide; `25/27` hubs live; `Ernakulam`/`Kochi` absent) | Primary live ground anchor for `V3.9 RT` & hourly collector |
+| **Open-Meteo NWP & Boundary Layer** | `api.open-meteo.com/v1/forecast` & `historical-forecast-api` | Temperature, humidity, wind speed/direction/gusts, pressure, precip, WMO code, UV, sunrise/sunset, BLH | Live weather intelligence, hazards & forecast meteorology |
+| **Open-Meteo Air Quality (CAMS Proxy)** | `air-quality-api.open-meteo.com/v1/air-quality` | Gridded `PM2.5`, `PM10`, `NO₂`, `SO₂`, `CO`, `O₃`, dust, AOD (`forecast_days=4`; proxy, not ADS `00Z`) | Live atmospheric input, fallback features & hourly lower-risk windows |
+| **FMI SILAM v6.1 Global CTM** | `thredds.silam.fmi.fi` | `0.2° × 0.2°` hourly chemical transport model (runs from `2026-09-07`) | Optional live augmentation for `V3.9 RT` |
+| **NASA FIRMS VIIRS Active Fires** | `firms.modaps.eosdis.nasa.gov` | NRT 7-day + historical archive (`5.46M` recovered detections) | Upwind fire radiative power (FRP) transport features |
+
+### B. Optional Unconfigured Hook (`1`)
+
+| Source | Endpoint | Status |
 |---|---|---|
-| ![Dashboard Desktop](docs/screenshots/dashboard_desktop.png) | ![Planner Mobile](docs/screenshots/planner_mobile.png) | ![Analytics Desktop](docs/screenshots/analytics_desktop.png) |
+| **OpenAQ v3** | `api.openaq.org/v3/locations` | Optional hook (`OPENAQ_API_KEY` blank by default; not an active dependency) |
 
-### Consolidated Next-Day ML Evaluation (`Dev 2025–2026`, `N=15,715`)
+### C. Offline / Research / Archived Sources (`5` — Not Live Runtime Dependencies)
+
+| Source | Period & Scale | Role / Disposition |
+|---|---|---|
+| **Open-Meteo ERA5 Reanalysis** | `2015–2026` · `117,842` cache rows (`94.6%` BLH) | Offline historical meteorology only (excluded live due to ~5-day lag) |
+| **ECMWF Copernicus ADS CAMS `00Z t+1`** | `42` chunks (`2022 → 2026-11-07`, `SFC 20/20`, `ML137 19/20`; `2022Q2` NaN) | Offline `V3.12_Residual_Challenger` ΔAQI research |
+| **Legacy CPCB Daily (`city_day.csv`)** | `29,531` rows (`24,850` valid AQI, `2015–2020`, `26` cities) | Preserved `V1/V2` baseline archive |
+| **NOAA GFS `850/925 hPa` Meteorology** | `2023–2024` (`731/731` dates, `4.604 GB`) | Closed research branch (did not improve operational target) |
+| **NOAA GEFS-Aerosols `PM2.5/PM10`** | `2023–2024` (`731/731` dates, `2.587 GB`, `0.25° 00Z`) | Archived research (bootstrap CIs crossed zero; not promoted) |
+
+---
+
+## 7. Data Engineering & Processing Pipeline
+
+<p align="center">
+  <img src="docs/images/airseva_data_flow.png" alt="AirSeva Dual-Track Historical vs Live Operational Data Flow" width="100%" />
+</p>
+
+*Editable source diagram: [`docs/diagrams/airseva_historical_vs_operational.mmd`](docs/diagrams/airseva_historical_vs_operational.mmd)*
+
+- **Official CPCB NAQI Computation:** `≥16/24` valid hourly observations for `PM₂.₅`, `PM₁₀`, `NO₂`, `SO₂`, and `NH₃`; maximum `8`-hour rolling mean (`≥6/8h`) for `CO` and `O₃`; `≥3` pollutants required including `PM₂.₅` or `PM₁₀`; final sub-index maximum clipped to **`[0, 500]`**.
+- **Missing-Value Honesty:** `NaN`-safe downstream handling with zero fabricated sensor imputation. When live CPCB snapshot telemetry is missing, stale (`>6h`), or absent for a city (e.g., `Ernakulam`/`Kochi`), the runtime routes transparently to `V3.8.1_Ops_Clean` and marks the UI as **`CAMS Proxy`** — never silently substituting historical replay.
+- **Chronological Zero-Leakage Splits:**
+  - `Train`: `≤ 2023-12-23` (`N=53,207` frozen snapshot) / `≤ 2023-12-30` (`N=54,999` recovered archive)
+  - `Val 2024`: Disjoint odd months (`Val-Opt` model/threshold selection) & even months (`Val-Cal-Ext` split-conformal calibration)
+  - `Dev Benchmark (2025–2026)`: `N=15,429` (`449` high-risk `>300 AQI`, `25` active cities) frozen snapshot · `N=15,715` (`454` high-risk, `25` active cities) recovered consolidation panel
+  - `Unseen-12B`: `N=7,993` frozen / `N=8,036` recovered disjoint city holdout (`12` cities)
+- **Quota-Aware Runtime Caching:** Parallel `ThreadPoolExecutor` upstream fetches, SQLite WAL persistence, `15–30 min` TTL caching with bounded retries, and `≤18s` operational timeout guards ensure fast warm responses without hammering government APIs.
+
+---
+
+## 8. Machine Learning Architecture
+
+AirSeva maintains a disciplined **multi-horizon, frozen-artifact ML stack** spanning three distinct issuance windows (never conflated on a single leaderboard):
+
+1. **`V3.8.1_2300_Clean` — Historical Benchmark Champion (`252` causal features, `23:00 IST → Day +1`):**  
+   Hybrid gradient-boosted ensemble (**`92.01% CatBoost + 7.99% HistGBR`**) using hourly kinetics, rolling lags, diurnal curvature, spatial peer gradients, boundary-layer trapping, meteorology, and upwind FIRMS FRP features — strictly gated at `≤ 22:59:59 IST`.
+2. **`V3.9_RT_Snapshot_Hybrid` — Current Live Operational Model (`143` features, Live → Day +1):**  
+   Designed for real-world operational feature availability, combining live OGD CPCB rolling station snapshots with Open-Meteo CAMS/NWP (+ optional FMI SILAM v6.1 CTM augmentation).
+3. **`V3.8.1_Ops_Clean` — Graceful Fallback (`99` features):**  
+   Modeled-only fallback using Open-Meteo CAMS proxy and NWP meteorology when real-time CPCB snapshots are unavailable, explicitly badged in the UI.
+4. **`V3.12_Residual_Challenger` — Shadow Challenger (`252 + 126 Δ` features):**  
+   Residual `ΔAQI` challenger trained with offline Copernicus ADS CAMS `00Z t+1` atmospheric composition changes; retained in shadow mode only (`champion_replaced = false`).
+5. **Same-Day Windows — `V3.9_0600_Clean` (`377f`) & `V3.9_1200_Clean` (`465f`):**  
+   Separate `06:00 IST` morning and `12:00 IST` intraday models observing overnight/morning readings unavailable at `23:00 IST`, delivering progressively tighter same-day estimates.
+6. **Uncertainty & Explainability:**  
+   Distribution-free **`80%` / `90%` split-conformal intervals** calibrated strictly on disjoint `2024 Val-Cal-Ext`, paired with deployed-ensemble **`TreeSHAP`** local attributions (verified **`0.0 AQI` max additivity error**).
+7. **Closed Research Branches (Preserved Separately):**  
+   Extensive offline experiments — including `E1 Grand Hybrid`, `V3.8.2` Knowledge Distillation, `S0_DropRobust`, `GFS 850/925 hPa`, `GEFS-Aerosols`, neural sequence/TCN/Transformer models, and regional error-correction studies — are preserved in the separate research archive and documented honestly in [`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md).
+
+---
+
+## 9. Verified Evaluation Results
+
+> **Important interpretation notices:**
+> - All tables below report **frozen `2025–2026` historical development benchmarks**, strictly separate from ongoing live operational monitoring.
+> - **`R²` is NOT classification accuracy.** `R²` measures variance explained in continuous AQI predictions; *3-class accuracy* measures agreement on broad risk tiers (`≤100` / `101–300` / `>300 AQI`); `MAE` and `RMSE` measure exact AQI error.
+> - **High-risk pollution events (`>300 AQI`) can be missed**, particularly near category boundaries, during sudden onset spikes, outside Delhi, in summer/monsoon, and for peak ozone episodes.
+> - **Full Audit Record:** Complete class-wise diagnostics, row-normalized confusion matrices, calibration curves, archived experiments, and unresolved empirical limitations are published transparently in **[`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md)**.
+
+### A. Production & Service Models — Frozen Dev Benchmark (`N = 15,429`, `25` Cities)
+
+| Model / Role | Horizon | Features | R² | RMSE | MAE | Skill vs Persist | Accuracy % | Balanced Acc % | Macro F1 % | HR Precision % | PR-AUC | ROC-AUC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`V3.8.1_2300_Clean`** (Historical Champion) | `23:00 IST → Day +1` | `252` | **`0.8425`** | **`25.44`** | **`14.44`** | `+20.49%` | `89.77%` | `80.24%` | `83.20%` | `84.64%` | `0.7985` | `0.9787` |
+| **`V3.9_RT_Snapshot_Hybrid`** (Live Operational) | `Live Snapshot → Day +1` | `143` | `0.8050` | `28.30` | `16.52` | `+13.54%` | `88.01%` | `73.80%` | `77.82%` | **`87.34%`** | `0.7461` | `0.9719` |
+| `V3.8.1_Ops_Clean` (No-CPCB Fallback) | `Modeled Only → Day +1` | `99` | `0.5958` | `40.75` | `26.09` | — | `82.16%` | `75.25%` | `72.02%` | `47.06%` | `0.5685` | — |
+| `V3.12_Residual_Challenger` (Shadow Only) | `23:00 IST → Day +1` | `252+126 Δ` | `0.8457` | `25.18` | `14.22` | — | `89.80%` | `80.55%` | `83.49%` | `85.33%` | `0.8040` | `0.9789` |
+| `V3.9_0600_Clean` (Morning)* | `06:00 IST → Same Day` | `377` | `0.9023` | `20.04` | `11.20` | `+37.37%` | `91.65%` | `84.66%` | `86.79%` | `86.83%` | `0.8730` | — |
+| `V3.9_1200_Clean` (Intraday)* | `12:00 IST → Same Day` | `465` | `0.9443` | `15.13` | `8.19` | `+52.71%` | `93.69%` | `88.99%` | `90.34%` | `89.60%` | `0.9280` | — |
+
+*\*Shorter same-day horizons (`06:00` and `12:00 IST`) observe overnight/morning readings unavailable at `23:00 IST` and cannot be equated with next-day forecasting. Persistence Day +1 baseline: `RMSE = 31.99`, `R² = 0.7509`.*
+
+### B. Operational Live-Model Sub-Period Stability (`V3.9_RT_Snapshot_Hybrid`)
+
+| Evaluation Window | Samples (`N`) | R² | RMSE | PR-AUC |
+|---|---:|---:|---:|---:|
+| Full `2025–2026` Dev Benchmark | `15,429` | `0.8050` | `28.30` | `0.7461` |
+| `Sep–Nov 2026` Recent Window | `1,550` | `0.8220` | `21.02` | `0.8461` |
+| `Oct 15–Nov 8, 2026` (`+SILAM CTM`) | `575` | **`0.8544`** | `24.98` | **`0.8858`** |
+
+### C. Consolidated Next-Day Research Panel (`Dev 2025–2026`, `N = 15,715`, Not Deployed)
+
+| Model | Task | R² | RMSE | MAE | Accuracy % | Macro F1 % | Balanced Acc % | HR Precision % | ROC-AUC OvR |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `R_Ens_Simplex_RMSE` (`V3.8.1 + M1/M3 + CB384`) | Regression | **`0.8411`** | **`25.53`** | `14.16` | — | — | — | — | — |
+| `R_Ens_RMSE_RegBias` *(Val-Opt selected)* | Regression | `0.8408` | `25.56` | `14.26` | — | — | — | — | — |
+| `R_Ens_Simplex_MAE` | Regression | `0.8402` | `25.60` | **`14.07`** | — | — | — | — | — |
+| `V3.8.1` *(matched baseline on N=15,715)* | Both | `0.8368` | `25.88` | `14.69` | `89.28%` | `82.53%` | `79.56%` | `85.19%` | `0.9679` |
+| `C3_CB384_MultiClass` | 3-Class | — | — | — | **`89.81%`** | `83.07%` | `80.22%` | `83.33%` | **`0.9682`** |
+| `C3_Protected_V381T2_Opt01` | 3-Class | — | — | — | **`89.81%`** | `82.87%` | `79.67%` | **`85.19%`** | `0.9679` |
+| `C3_Stack_ValCal_MacroF1` | 3-Class | — | — | — | `89.60%` | **`83.22%`** | `83.48%` | `71.19%` | `0.9674` |
+
+Paired 7-day block bootstrap vs `V3.8.1` (`N=15,715`): `R_Ens_RMSE_RegBias` achieved `ΔR² = +0.0041 [+0.0015, +0.0063]` and `ΔRMSE = −0.32 [−0.51, −0.12]` (`p = 0.004`); `C3_Protected_V381T2_Opt01` achieved `ΔAcc = +0.53 pp [+0.25, +0.80]` (`p = 0.004`).
+
+### D. Split-Conformal Uncertainty Coverage (`2024 Val-Cal-Ext → Dev 2025–2026`)
+
+| Model | `80%` Target Coverage (Half-Width) | `90%` Target Coverage (Half-Width) | Band Behavior Note |
+|---|---:|---:|---|
+| **`V3.8.1_2300_Clean`** | **`82.84%`** (`±23.14 AQI`) | **`91.75%`** (`±37.36 AQI`) | Constant-width bands over-cover low/moderate days (`>97%`) and under-cover volatile poor/severe days (`59.0%–61.7%` vs `90%` nominal) |
+| `V3.12_Residual_Challenger` | **`82.15%`** (`±22.25 AQI`) | **`91.75%`** (`±35.94 AQI`) | Same heteroscedastic band caveat |
+
+### Visual Evaluation Suite (`Dev 2025–2026`)
+
 | Actual vs Predicted Next-Day AQI | Regression `R²`, RMSE & MAE Comparison |
 |---|---|
 | ![Actual vs Predicted AQI](docs/figures/01_actual_vs_predicted_aqi.png) | ![Regression Comparison](docs/figures/02_regression_r2_rmse_mae.png) |
@@ -75,155 +229,167 @@ Urban air pollution in India fluctuates rapidly across seasons, boundary-layer i
 
 ---
 
-## 4. Core Features
+## 10. Environmental Health Intelligence
 
-- **Interactive India AQI Map (`/`):** Offline `3.5 KB` India SVG outline, `27` hub markers (`25` active in `2025–2026`), state/city cascade, pollutant orbs, Live vs Historical Replay toggle, Today vs Tomorrow gauges, 3-tab forecast chart, 3 issuance windows (`23:00`, `06:00`, `12:00`), and General/Sensitive risk advisory.
-- **Monthly Outdoor Planner (`/planner`):** Month/year/Today navigation, strictly separated observed/modeled/forecast summaries, arrow-key accessible calendar grid, sticky date inspector, intensity selector, modeled hourly lower-risk windows (CAMS proxy), immutable forecast revision history, and RFC-5545 `.ics` export.
-- **Consolidated City Analytics (`/analytics`):** Compares 1–4 cities under consistent forecast windows and CPCB units with CSV export.
-- **Watchlist, Favourites, Recents & Alerts (`/`):** Stored solely in `localStorage` (zero server PII) with stateless alert evaluator (`/api/alerts/check`) and 6h cooldown.
-- **Data & Reliability Centre (`/reliability`):** Data taxonomy, 3-window feature parity contracts, 7 source licenses & attributions, collector/prospective ledger counts, and future enhancements.
-- **Model Insights (`/evaluation`):** Interactive 5-tab evaluation dashboard showcasing **Accuracy, Macro F1, Balanced Accuracy, Precision, `R²`, MAE, RMSE, ROC-AUC**, residual histograms, raw-count 3-class confusion matrices, historical prediction trends, separate horizon progression, TreeSHAP, conformal band coverage, sortable 25-city metrics, allowlisted reports, and live shadow monitoring.
-- **Methodology (`/about`):** System overview, frozen governance, future enhancements, and non-clinical health disclaimer.
+<p align="center">
+  <img src="docs/images/airseva_health_intelligence.png" alt="AirSeva Environmental Health Intelligence 360 Infographic" width="100%" />
+</p>
 
----
+*Editable source diagram: [`docs/diagrams/airseva_health_intelligence.mmd`](docs/diagrams/airseva_health_intelligence.mmd) · Knowledge base spec: [`docs/HEALTH_KNOWLEDGE_BASE.md`](docs/HEALTH_KNOWLEDGE_BASE.md)*
 
-## 5. System Architecture & ML Pipeline
+The Health Intelligence layer (`src/health_intelligence.py` + `src/condition_kb.py`) translates **environmental exposure** into **transparent, non-clinical precautionary guidance** using rule-based public-health logic rather than black-box predictions:
 
-```mermaid
-flowchart LR
-  A["Data Collection\nXKDR CPCB · OGD API\nOpen-Meteo · CAMS · SILAM · FIRMS"] --> B["Preprocessing\nOfficial CPCB NAQI\n>=16/24h · >=6/8h (8h roll)"]
-  B --> C["Feature Engineering\nStrict Cutoff Gates\n22:59 / 06:00 / 12:00 IST"]
-  C --> D["Model Inference\nV3.8.1 Historical Champion\nV3.9 RT Operational · V3.12 Shadow"]
-  D --> E["Uncertainty Estimation\nSplit-Conformal 80% / 90%\n(2024 Val-Cal-Ext)"]
-  E --> F["Risk Advisory & UI\nGeneral / Sensitive Modes\nFlask + SQLite WAL"]
-```
+- **Multi-Select Optional Profiles:** Users can combine multiple self-reported conditions, choose **`No Known Condition`** or **`Not Sure`**, or search **`Other Health Condition`** backed by `data/health_kb/conditions_kb.json` (`26` evidence-referenced condition entries, `19` ambiguous-term confirmations, `16` urgent symptom flags, `schema v1.0 / KB 2026.12.2`).
+- **Unified Pollution + Weather Hazards:** Evaluates `PM2.5`, `PM10`, `NO₂`, `SO₂`, `CO`, `O₃`, forecast uncertainty, activity intensity, and duration alongside **heat stress, thunderstorms, heavy rainfall, and strong winds**, listing separate drivers so users see *why* caution is advised.
+- **Interactive Anatomical Body Explorer:** Educational SVG visualization highlighting upper airway (nasal & throat), respiratory airways/lungs, cardiovascular system, eyes, child respiratory development, and pregnancy-related exposure considerations — explicitly labeled **not a medical scan**.
+- **Privacy & Safety Guardrails:** Health selections stay optional, client-side, and deletable in one click (`Delete Local Data`). Urgent symptom messaging surfaces India's emergency helplines (**`112`**, **`108`**, **`102`**). **AirSeva never diagnoses disease, prescribes medication, or estimates personal disease probability.**
 
-- **Backend:** Python (`3.9.6` local dev / `3.11` Docker target), Flask `3.1.3`, Gunicorn `23.0.0`, SQLite (`WAL` mode).
-- **ML & Data:** CatBoost `1.2.10`, scikit-learn `1.6.1`, SHAP `0.49.1`, Optuna `5.0.0`, DuckDB `1.4.5`, PyArrow `23.0.1`, pandas `2.3.3`, NumPy `2.0.2`, SciPy `1.13.1`, joblib `1.5.3`.
-- **Frontend:** Semantic HTML5, modular CSS (`dark`/`light` midnight-navy/teal/off-white tokens), vanilla ES JS, pure SVG charts — **zero external CDNs**.
+### Dynamic Human-Face AQI Risk Indicator (`static/js/risk_avatar.js`)
+
+<p align="center">
+  <img src="docs/images/airseva_aqi_face_avatars.png" alt="AirSeva Dynamic Human-Face AQI Risk Indicator Across All 6 CPCB Bands" width="100%" />
+</p>
+
+On the Dashboard, a custom editorial SVG avatar smoothly interpolates face fill gradient, eyebrows, eyes, mouth, cheek tension, and halo directly from backend `0–500` CPCB AQI values — paired with the color-coded 5-tier outdoor decision card immediately underneath (`CSP`-safe, zero external images). Percentages reflect **scale position only**, never disease probability or organ damage.
 
 ---
 
-## 6. Dataset Sources & Chronological Splits
+## 11. Application Screenshots
 
-- **Primary Archive:** `xKDR India Air Quality Database` (`143` monthly Parquet shards, `2015-01..2026-11`; `152.47M` hourly rows in production baseline, `182.28M` recovered rows across `39` cities in the research archive).
-- **Atmospheric & Real-Time Feeds:** `data.gov.in` OGD CPCB live snapshots, Copernicus ADS CAMS `00Z t+1` (`SFC 20/20`, `ML137 19/20` — `2022Q2` genuinely NaN), Open-Meteo ERA5/NWP/CAMS proxy (`94.6%` BLH), FMI SILAM v6.1, NASA FIRMS VIIRS (`5.46M` recovered fire detections).
-- **Official CPCB NAQI Rules:** `≥16/24h` for PM₂.₅/PM₁₀/NO₂/SO₂/NH₃; max 8h rolling mean (`≥6/8h`) for CO/O₃; `≥3` pollutants including PM₂.₅ or PM₁₀; clipped `[0, 500]`.
-- **Chronological Partitions:** `Train ≤ 2023-12-23` (`N=53,207` frozen / `≤ 2023-12-30, N=54,999` recovered) · `Val 2024` (disjoint odd `Val-Opt` / even `Val-Cal`) · `Dev Benchmark 2025–2026` (`N=15,429` frozen / `N=15,715` recovered, `25` active cities) · `Unseen-12B` (`N=7,993` frozen / `N=8,036` recovered).
+*All screenshots below are captured directly from the running AirSeva Flask application (`dark` midnight-navy & teal design system, zero external CDNs).*
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for provider attribution and licensing.
+| Interactive India Map Dashboard (`/`) | Dedicated Forecast & Integrated Advisory (`/forecast`) |
+|---|---|
+| ![AirSeva Dashboard Desktop](docs/screenshots/dashboard_desktop.png) | ![AirSeva Forecast Desktop](docs/screenshots/forecast_desktop.png) |
 
----
+| Environmental Health Intelligence 360° (`/health-intelligence`) | Monthly Outdoor Activity Planner (`/planner`) |
+|---|---|
+| ![AirSeva Health Intelligence Desktop](docs/screenshots/health_intelligence_desktop.png) | ![AirSeva Activity Planner Desktop](docs/screenshots/planner_desktop.png) |
 
-## 7. Performance Summary (Production & Consolidated Research)
+| Multi-City Comparison & Uncertainty (`/analytics`) | Model Insights & Evaluation Hub (`/evaluation`) |
+|---|---|
+| ![AirSeva City Comparison Desktop](docs/screenshots/analytics_desktop.png) | ![AirSeva Model Insights Desktop](docs/screenshots/evaluation_desktop.png) |
 
-> **Important interpretation notices:**
-> - All tables below report **frozen `2025–2026` historical development benchmarks**; live operational monitoring is tracked separately through the prospective shadow ledger (`≥16h` completeness gate).
-> - **`R²` is NOT classification accuracy.** `R²` measures AQI variance explained, *3-class accuracy* measures broad risk-tier agreement (`≤100` / `101–300` / `>300 AQI`), and `MAE` / `RMSE` report exact AQI prediction error.
-> - **High-risk pollution events (`>300 AQI`) can be missed**, especially near category thresholds, during sudden onset spikes, outside Delhi, in summer/monsoon, and for peak ozone episodes.
-> - **Complete Technical Evaluation Report:** All individual metrics — including class-wise diagnostics, row-normalized confusion matrices, calibration details, unresolved empirical limitations, and archived research runs — are published openly in **[`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md)**.
-
-### A. Active & Service Models — Frozen Dev Benchmark (`N = 15,429`)
-
-| Model / Role | Horizon | Features | R² | RMSE | MAE | Skill vs Persist | Accuracy % | Balanced Acc % | Macro F1 % | HR Precision % | ROC-AUC |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`V3.8.1_2300_Clean`** (Historical Benchmark Champion) | `23:00 IST → Day +1` | `252` | `0.8425` | `25.44` | `14.44` | `+20.49%` | `89.77%` | `80.24%` | `83.20%` | `84.64%` | `0.9787` |
-| **`V3.9_RT_Snapshot_Hybrid`** (Current Operational Model) | `Live Snapshot → Day +1` | `143` | `0.8050` | `28.30` | `16.52` | `+13.54%` | `88.01%` | `73.80%` | `77.82%` | `87.34%` | `0.9719` |
-| **`V3.12_Residual_Challenger`** (Shadow) | `23:00 IST → Day +1` | `252+126 Δ` | `0.8457` | `25.18` | `14.22` | `N/R` | `89.80%` | `80.55%` | `83.49%` | `85.33%` | `0.9789` |
-| **`V3.9_0600_Clean`** (Morning)* | `06:00 IST → Same Day` | `377` | `0.9023` | `20.04` | `11.20` | `+37.37%` | `91.65%` | `84.66%` | `86.79%` | `86.83%` | `N/R` |
-| **`V3.9_1200_Clean`** (Intraday)* | `12:00 IST → Same Day` | `465` | `0.9443` | `15.13` | `8.19` | `+52.71%` | `93.69%` | `88.99%` | `90.34%` | `89.60%` | `N/R` |
-
-*\*Morning (`06:00`) and Intraday (`12:00`) evaluate shorter same-day horizons with overnight/morning readings unavailable at `23:00 IST` and cannot be equated with next-day forecasting. Persistence Day +1 RMSE = `31.99` (`R²=0.7509`). `N/R` = not saved in source artifact.*
-
-### B. Consolidated Next-Day Research Comparison (Recovered Dev `N = 15,715`, Not Deployed)
-
-| Model | Task | R² | RMSE | MAE | Accuracy % | Macro F1 % | Balanced Acc % | HR Precision % | ROC-AUC OvR |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `R_Ens_Simplex_RMSE` (`V3.8.1 + M1/M3 + CB384`) | Regression | **`0.8411`** | **`25.53`** | `14.16` | — | — | — | — | — |
-| `R_Ens_RMSE_RegBias` *(Val-Opt selected)* | Regression | `0.8408` | `25.56` | `14.26` | — | — | — | — | — |
-| `R_Ens_Simplex_MAE` | Regression | `0.8402` | `25.60` | **`14.07`** | — | — | — | — | — |
-| `V3.8.1` *(matched baseline on N=15,715)* | Both | `0.8368` | `25.88` | `14.69` | `89.28%` | `82.53%` | `79.56%` | `85.19%` | `0.9679` |
-| `C3_CB384_MultiClass` | 3-Class | — | — | — | **`89.81%`** | `83.07%` | `80.22%` | `83.33%` | **`0.9682`** |
-| `C3_Protected_V381T2_Opt01` | 3-Class | — | — | — | **`89.81%`** | `82.87%` | `79.67%` | **`85.19%`** | `0.9679` |
-| `C3_Protected_E1T2_Opt01` | 3-Class | — | — | — | `89.80%` | `83.09%` | `80.40%` | `82.71%` | `0.9681` |
-| `C3_Stack_ValCal_MacroF1` | 3-Class | — | — | — | `89.60%` | **`83.22%`** | `83.48%` | `71.19%` | `0.9674` |
-
-Paired 7-day block bootstrap vs `V3.8.1` (`N=15,715`): `R_Ens_RMSE_RegBias` achieved `ΔR² = +0.0041 [+0.0015, +0.0063]` and `ΔRMSE = -0.32 [-0.51, -0.12]` (`p=0.004`); `C3_Protected_V381T2_Opt01` achieved `ΔAcc = +0.53 pp [+0.25, +0.80]` (`p=0.004`). **Active production decision (`champion_replaced = false`):** `V3.8.1_2300_Clean` remains deployed pending independent prospective live validation.
-
-### C. Separate Live Operational & Fallback Tier (`V3.9_RT_Snapshot_Hybrid` / `V3.8.1_Ops_Clean`)
-- **`V3.9_RT_Snapshot_Hybrid` (`143` features — Current Operational Model):**
-  - `Test All 2025–2026` (`N=15,429`): `R² = 0.8050`, `RMSE = 28.30`, `MAE = 16.52`, `Accuracy = 88.01%`, `Balanced Acc = 73.80%`, `Macro F1 = 77.82%`, `HR Precision = 87.34%`, `ROC-AUC = 0.9719`
-  - `Sep–Nov 2026` (`N=1,550`): `R² = 0.8220`, `RMSE = 21.02`
-  - `Oct 15–Nov 8, 2026` (`+SILAM CTM`, `N=575`): `R² = 0.8544`, `RMSE = 24.98`
-- **`V3.8.1_Ops_Clean` (`99` features — No-CPCB-Snapshot Fallback):** Used strictly when real-time CPCB snapshot telemetry is unavailable (labeled modeled estimate, never ground truth).
+| AirSeva Voice Assistant (EN / HI / TE, Push-to-Talk) | Responsive Mobile Layout (`390×844`) |
+|---|---|
+| ![AirSeva Voice Assistant Desktop](docs/screenshots/voice_assistant_desktop.png) | ![AirSeva Dashboard Mobile](docs/screenshots/dashboard_mobile.png) |
 
 ---
 
-## 8. Explainability & Uncertainty Estimation
+## 12. Technology Stack
 
-- **Deployed-Ensemble TreeSHAP:** Verified on `V3.8.1` (`92.01% CatBoost + 7.99% HistGBR`, max additivity error `0.0 AQI`).
-- **Split-Conformal Coverage (`Dev 2025–2026`, calibrated on `2024 Val-Cal-Ext`):**
-  - `V3.8.1`: `80%` cov = **`82.84%`** (`±23.14`), `90%` cov = **`91.75%`** (`±37.36`)
-  - `V3.12`: `80%` cov = **`82.15%`** (`±22.25`), `90%` cov = **`91.75%`** (`±35.94`)
-  - *Honest band caveat:* Constant-width intervals over-cover low/moderate days (`>97%` at 90% target) and under-cover volatile poor/severe days (`59.0%–61.7%` vs `90%` nominal).
+| Layer | Technologies & Pinned Versions |
+|---|---|
+| **Backend & Serving** | Python `3.11.11` (`runtime.txt`) · Flask `3.1.3` · Gunicorn `23.0.0` · SQLite (`WAL` mode) |
+| **Machine Learning & Explainability** | CatBoost `1.2.10` · scikit-learn `1.6.1` (`HistGradientBoostingRegressor`) · SHAP `0.49.1` · Split-Conformal Calibration · joblib `1.5.3` |
+| **Data Engineering & Science** | DuckDB `1.4.5` · PyArrow `23.0.1` · pandas `2.3.3` · NumPy `2.0.2` · SciPy `1.13.1` |
+| **Frontend & Visualization** | Semantic HTML5 · Modular CSS (`dark`/`light` themes) · Vanilla ES JavaScript · Pure SVG India Map & Charts (*Zero external CDNs*) |
+| **Speech & Localization** | Web Speech API (optional browser STT/TTS) + custom scientific speech normalizer (`src/voice_speech_normalizer.py`, EN / HI / TE) |
+| **Testing, Security & CI** | pytest `9.0.3` · `pip-audit` · Nonce-based CSP · CSRF & admin token guards · GitHub Actions CI |
+| **Research Tooling *(Optional)*** | Optuna `5.0.0` · Matplotlib `3.9.4` · Seaborn `0.13.2` · nbformat `5.10.4` (`requirements-research.txt`) |
 
 ---
 
-## 9. Local Installation, API Configuration & Deployment
+## 13. Installation & Usage
+
+### Quick Start (Local Development)
 
 ```bash
-# 1. Clone repository & fetch versioned frozen model artifacts (v3.12.0-models)
-git clone https://github.com/NagulSyed123/AirSeva.git && cd AirSeva
+# 1. Clone the repository
+git clone https://github.com/NagulSyed123/AirSeva.git
+cd AirSeva
+
+# 2. Download the 8 frozen runtime model binaries (v3.12.0-models, 150.93 MB zip)
 gh release download v3.12.0-models --pattern "AirSeva_Model_Artifacts.zip" --dir /tmp
 unzip -o /tmp/AirSeva_Model_Artifacts.zip -d /tmp/airseva_models
 cp -R /tmp/airseva_models/AirSeva/. .
 
-# 2. Verify SHA-256 checksums of all 8 frozen runtime model bundles
+# 3. Verify SHA-256 checksums against MODEL_CHECKSUMS.json
 python3 scripts/verify_models.py
 # Expected: Model verification summary: 8/8 EXACT MATCH, 0 failed/missing.
 
-# 3. Create Python 3.11 virtual environment & install runtime dependencies
+# 4. Create a Python 3.11 virtual environment & install runtime dependencies
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 4. Configure optional environment variables (never commit .env!)
+# 5. Optional API configuration (never commit .env!)
 cp .env.example .env
 chmod 600 .env
 # Optional keys: XKDR_API_KEY, DATA_GOV_IN_API_KEY, OPENAQ_API_KEY, AIRSEVA_ADMIN_TOKEN
 
-# 5. Launch locally (debug=False, binds loopback 127.0.0.1)
+# 6. Start AirSeva (port 5050 avoids macOS Control Center on :5000)
 PORT=5050 python app.py
-# Production WSGI: gunicorn --bind 0.0.0.0:5050 --workers 1 --threads 4 --timeout 90 app:app
-
-# 6. Run optional hourly collector separately from the web server
-python scripts/run_hourly_collector.py --loop --interval-sec 3600 --include-silam --log-prospective
 ```
 
-*(Note: port `5050` avoids macOS Control Center on `:5000`. Without `.env` keys, AirSeva runs cleanly using Open-Meteo CAMS/NWP fallback via `V3.8.1_Ops_Clean`.)*
+- **No-Key Fallback Mode:** Without API keys in `.env`, AirSeva starts cleanly and serves forecasts via Open-Meteo CAMS Proxy + NWP using **`V3.8.1_Ops_Clean`**, clearly badged as modeled estimates.
+- **Health Check:** `GET http://127.0.0.1:5050/health` returns HTTP `200` when SQLite and all frozen models are ready.
+- **Production WSGI:**
+  ```bash
+  gunicorn --bind 0.0.0.0:5050 --workers 1 --threads 4 --timeout 90 app:app
+  ```
+- **Optional Continuous Hourly Collector** *(run separately from the web server)*:
+  ```bash
+  python scripts/run_hourly_collector.py --loop --interval-sec 3600 --include-silam --log-prospective
+  ```
+- **Run Automated Tests:**
+  ```bash
+  pip install -r requirements-dev.txt
+  pytest
+  ```
 
-Health check: `GET /health` returns HTTP `200` when SQLite and models are ready. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`docs/DATA_SETUP_AND_LICENSING.md`](docs/DATA_SETUP_AND_LICENSING.md).
+### Measured Endpoint Latency (Isolated Temp DB, Cold → Warm Cache)
+
+| Endpoint | Cold | Warm Cache |
+|---|---:|---:|
+| Model Startup Initialization | `12.0 s` | *Reused in-process* |
+| `GET /api/aqi/current` | `24,386 ms` | **`1.1 ms`** |
+| `GET /api/analytics/compare` (2-city live) | `10,069 ms` | **`14.2 ms`** |
+| `GET /api/forecast/tomorrow` | `744 ms` | **`11.0 ms`** |
+| `GET /api/weather/intelligence` | `0.6 ms` | **`0.4 ms`** |
+| `GET /api/map/snapshot` | `6.3 ms` | **`4.2 ms`** |
+| `GET /api/collector/status` | `0.6 ms` | **`0.4 ms`** |
 
 ---
 
-## 10. Testing & Verification
+## 14. Future Enhancements
 
-- **Automated Tests:** Full `pytest` suite (`83` tests passing, `0` failed) covering CPCB NAQI rules, zero-leakage cutoffs, domain shift, morning/intraday time gating, continuous collector completeness (`≥16h`), shadow reconciliation, Weather Intelligence, Multi-Condition Health 360°, pure-environmental caching, AirSeva Voice speech normalization/security, strict RFC 8259 JSON, CSP/download allowlist, CSRF/admin token guards, and frozen SHA-256 checksums (`23/23` immutable + documented DB invariants exact).
-- **Measured Cold → Warm Response Times (2026-12-29 isolated temp DB):** Cold model startup `12.0 s`; `/api/aqi/current` `24,386 ms → 1.1 ms`; `/api/analytics/compare` (2-city live) `10,069 ms → 14.2 ms`; `/api/forecast/tomorrow` `744 ms → 11.0 ms`; `/api/weather/intelligence` `0.6 ms → 0.4 ms`; `/api/map/snapshot` `6.3 ms → 4.2 ms`; `/api/collector/status` `0.6 ms → 0.4 ms`.
-
----
-
-## 11. Future Enhancements & Technical Documentation
-
-- **Ongoing Live Prospective Validation:** Continuous hourly collection (`com.airseva.collector`) is active outside `~/Desktop` and accumulating live OGD + `bg292` Zstd Parquet snapshots (`v39_cpcb_hourly_store: 578`, `v311_cpcb_station_obs: 3,422`, `10` runs as of `2026-12-29`). Once sufficient complete (`≥16h/day`) paired observations accumulate, live prospective performance will be evaluated independently of `2025–2026` historical benchmarks.
-- **Extreme-Pollution Forecasting:** Future work targets adaptive uncertainty calibration for severe pollution episodes, finer peak ozone forecasting, live feature-pipeline parity for same-day `06:00`/`12:00 IST` windows, and expanded multi-station coverage.
-- **Clinical & Linguistic Review:** Complete expert review of the `26` draft Health Knowledge Base entries and Hindi/Telugu translations.
-- **Full Research & Evaluation Record:** Detailed empirical limitations, complete class-wise metrics, and all archived experiments (including closed `V3.8.2` KD/`S0_DropRobust`, `GFS`, `GEFS-Aerosols`, `E1 Hybrid`, and neural/trajectory studies) are preserved transparently in **[`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md)**, [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md), and [`docs/LIMITATIONS_AND_FUTURE_RESEARCH.md`](docs/LIMITATIONS_AND_FUTURE_RESEARCH.md).
+- **Ongoing Prospective Shadow Verification:** Continuous hourly collection (`com.airseva.collector`) gathers fresh live OGD and `bg292` Zstd-compressed Parquet snapshots to enable independent prospective evaluation of operational models under the `≥16h/day` completeness protocol.
+- **Adaptive Severe-Band Uncertainty Calibration:** Replace constant-width conformal half-widths with quantile/heteroscedastic intervals calibrated separately for volatile poor and severe pollution regimes.
+- **Peak Ozone & Extreme-Episode Modeling:** Investigate finer photochemical precursors and atmospheric chemistry inputs targeting sudden onset and warm-season ozone spikes.
+- **Live Feature Parity for Same-Day Windows:** Extend live real-time hourly pipelines to full operational parity for the `06:00 IST` morning and `12:00 IST` intraday services.
+- **Expanded Station Network & Multi-City Coverage:** Integrate additional regional CAAQM monitoring stations outside major metro hubs.
+- **Clinical & Linguistic Review:** Complete specialist public-health review of the `26` draft Health Knowledge Base entries and native-speaker validation of Hindi and Telugu translations.
 
 ---
 
-## Author & License
+## 15. Technical Documentation, Data Attribution & License
+
+| Document | Purpose |
+|---|---|
+| [`docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md) | Full transparent evaluation record (all class-wise metrics, confusion matrices, bootstrap CIs & archived experiments) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Detailed module layout, API contracts, caching, and runtime routing |
+| [`docs/HEALTH_KNOWLEDGE_BASE.md`](docs/HEALTH_KNOWLEDGE_BASE.md) | Condition KB schema, evidence rules, and clinical review checklist |
+| [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) | Concise summary of current empirical and operational constraints |
+| [`docs/LIMITATIONS_AND_FUTURE_RESEARCH.md`](docs/LIMITATIONS_AND_FUTURE_RESEARCH.md) | Research agenda and closed-branch findings |
+| [`docs/DATA_SETUP_AND_LICENSING.md`](docs/DATA_SETUP_AND_LICENSING.md) | Dataset download instructions and credential setup |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Production WSGI, Docker, environment, and collector runbook |
+| [`docs/SECURITY_AUDIT_REPORT.md`](docs/SECURITY_AUDIT_REPORT.md) | CSP, CSRF/admin guard, and dependency audit verification |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) | Contribution guidelines and vulnerability disclosure policy |
+| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Attribution & redistribution terms for xKDR, CPCB/OGD, ECMWF/CAMS, Open-Meteo, FMI SILAM, and NASA FIRMS |
+| [`LICENSE`](LICENSE) | MIT License (AirSeva source code) |
+
+### Editable Diagram Sources
+- [`docs/diagrams/airseva_system_overview.mmd`](docs/diagrams/airseva_system_overview.mmd)
+- [`docs/diagrams/airseva_historical_vs_operational.mmd`](docs/diagrams/airseva_historical_vs_operational.mmd)
+- [`docs/diagrams/airseva_health_intelligence.mmd`](docs/diagrams/airseva_health_intelligence.mmd)
+
+---
+
+## 16. Developer Information
 
 **Syed Nagulmeera**  
-B.Tech CSE (AIML), SRM University AP  
-Code licensed under the [MIT License](LICENSE). Third-party datasets governed by [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+B.Tech in Computer Science & Engineering (AI & ML) · SRM University AP  
+GitHub: [@NagulSyed123](https://github.com/NagulSyed123) · Repository: [NagulSyed123/AirSeva](https://github.com/NagulSyed123/AirSeva)
+
+*Source code is released under the [MIT License](LICENSE). Third-party atmospheric and environmental datasets remain subject to their respective provider licenses listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*
