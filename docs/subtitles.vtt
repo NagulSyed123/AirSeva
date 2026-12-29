@@ -1,0 +1,96 @@
+WEBVTT
+
+1
+00:00:00.750 --> 00:00:06.380
+What if you could know tomorrow's air quality today — and
+understand how it could affect your outdoor plans?
+
+2
+00:00:06.750 --> 00:00:16.747
+Meet AirSeva — an end-to-end predictive air quality and environmental health intelligence
+platform forecasting tomorrow across twenty-seven Indian hubs.
+
+3
+00:00:17.317 --> 00:00:30.065
+Select any state and city, or search directly. In Delhi, AirSeva separates current modeled estimates
+from tomorrow's validated forecast — rising from 166 Moderate to 208 Poor.
+
+4
+00:00:30.435 --> 00:00:40.985
+An interactive India map pairs live station snapshots with modeled estimates and split-conformal
+eighty percent intervals — flagging when a forecast spans a category boundary.
+
+5
+00:00:41.355 --> 00:00:55.028
+Watch the dynamic AQI avatar respond immediately. In elevated Delhi air, color and expression urge caution.
+Switch to Amaravati — a cleaner hub — and both avatar and advice adapt right away.
+
+6
+00:00:55.498 --> 00:01:10.281
+Below the fold, historical playback inspects genuine past records without blending them into forecasts, alongside pollutant
+sub-indices and weather intelligence. All six avatar bands show scale position only — never diagnosis.
+
+7
+00:01:10.951 --> 00:01:20.900
+Numbers alone don't tell you what to do outdoors. That's why AirSeva introduces Health
+360° — translating forecasts into personalized exposure guidance.
+
+8
+00:01:21.270 --> 00:01:32.946
+Take a real scenario in Delhi. With tomorrow's forecast at 208 Poor, choose a thirty-minute walk with no known
+condition, and AirSeva produces baseline precautions driven by pollution and weather.
+
+9
+00:01:33.316 --> 00:01:47.965
+Now switch to a person with asthma under the exact same Delhi forecast. Guidance tightens immediately, the interactive
+anatomy explorer highlights airways, lungs, and cardiovascular exposure, and practical precautions update.
+
+10
+00:01:48.385 --> 00:02:02.991
+Combine multiple optional profiles or search twenty-six evidence-referenced entries. Critically, Health 360° delivers
+non-clinical educational exposure guidance — never medical diagnosis or guaranteed individual outcomes.
+
+11
+00:02:03.611 --> 00:02:18.693
+The dedicated Forecast view unifies weather hazards, PM10, PM2.5, and uncertainty. The Activity Planner
+keeps observed history, validated forecasts, and seasonal outlooks strictly separate.
+
+12
+00:02:19.063 --> 00:02:30.830
+Multi-City Comparison tracks four hubs — here Delhi, Mumbai, Bengaluru, and Patna — side by side
+under aligned forecast horizons and eighty percent uncertainty bands.
+
+13
+00:02:31.200 --> 00:02:41.185
+And AirSeva Voice delivers grounded, push-to-talk answers in English, Hindi, and
+Telugu directly from live API endpoints. Hear a real query:
+
+14
+00:02:41.455 --> 00:02:54.458
+[AirSeva Voice]: Forecast AQI for Delhi: 208.0, Poor. 80% interval:
+169.4 to 246.7. Dominant pollutant: PM2.5.
+
+15
+00:02:55.178 --> 00:03:19.259
+Behind every forecast runs a seven-stage, leakage-safe pipeline. Verified live feeds — CPCB, Open-Meteo weather and CAMS proxies, NASA FIRMS, and optional SILAM —
+join offline XKDR and ERA5 archives through validation, atmospheric features, ML inference, uncertainty, Health 360°, and user decisions.
+
+16
+00:03:19.779 --> 00:03:37.171
+AirSeva evolved from V1 daily baselines to hourly boosting, spatial transport, neural challengers, feature ablation, and sixteen archived research
+suites — all gated by strict chronological validation and zero data leakage. Rejected experiments stayed out of production.
+
+17
+00:03:37.541 --> 00:04:06.510
+On frozen 2025 to 2026 historical benchmarks, champion V3.8.1 achieves R-squared 0.8425, 89.8% accuracy, Macro F1
+83.2%, precision 84.6%, RMSE 25.44, and MAE 14.44 — distinct from live V3.9 and shadow V3.12.
+
+18
+00:04:06.880 --> 00:04:17.820
+Model Insights and Data Reliability keep historical benchmarks separate from live monitoring,
+displaying every provenance badge, cutoff, and uncertainty interval honestly.
+
+19
+00:04:18.490 --> 00:04:32.898
+Environmental intelligence should not end with a number. It should help people understand changing air, anticipate
+exposure, and plan smarter days. AirSeva — Predict the Air. Understand the Risk. Plan Your Day.

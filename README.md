@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#product-launch-video"><strong>▶ Video</strong></a> ·
+  <a href="#1-product-launch-video"><strong>▶ Video Player</strong></a> ·
   <a href="#2-project-overview">Overview</a> ·
   <a href="#5-system-architecture">Architecture</a> ·
   <a href="#6-dataset--api-ecosystem">Datasets</a> ·
@@ -29,24 +29,27 @@
 
 ---
 
-## Product Launch Video
+## 1. Product Launch Video
+
+> **Open directly in the embedded HD Video Player (play, pause, scrub, fullscreen, captions & chapter jump buttons — hosted on GitHub Pages):**  
+> **👉 [▶ Open Interactive Video Player (nagulsyed123.github.io/AirSeva)](https://nagulsyed123.github.io/AirSeva/)**
 
 <table>
   <tr>
     <td width="52%" align="center">
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4" title="Play AirSeva Full HD Product Launch Video">
-        <img src="docs/assets/airseva_demo_thumbnail.png" alt="AirSeva Product Launch Video — Click to Play (4m 36s, 1080p)" width="100%" />
+      <a href="https://nagulsyed123.github.io/AirSeva/" title="Open AirSeva Interactive Video Player">
+        <img src="docs/assets/airseva_demo_thumbnail.png" alt="Open AirSeva Interactive Video Player (4m 36s, 1080p)" width="100%" />
       </a>
     </td>
     <td width="48%" valign="top">
-      <strong>VIDEO &nbsp;|&nbsp; Executive Product Launch Demo</strong><br /><br />
+      <strong>VIDEO PLAYER &nbsp;|&nbsp; Streams Right in Your Browser</strong><br /><br />
       <strong>Duration:</strong> 4m 36s &nbsp;·&nbsp; <strong>Quality:</strong> 1920×1080 @ 30 fps (H.264 + AAC)<br />
       <strong>Size:</strong> 90.4 MB &nbsp;·&nbsp; <strong>Audio:</strong> Narrated English + Live App Voice<br /><br />
-      Walkthrough of the live Dashboard (<code>Delhi 166 → 208</code> vs <code>Amaravati 85 → 69</code>), <strong>Health 360°</strong> (Healthy vs Asthma + Anatomy), <code>October 2026</code> Activity Planner (<code>31/31</code> days), 4-City Comparison, <code>EN/HI/TE</code> Voice Assistant, 7-Stage Pipeline, and <code>V1 → V3.12</code> ML Journey.<br /><br />
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%20Play%20%2F%20Download%20Video-MP4%20%C2%B7%2090%20MB-14b8a6?style=for-the-badge" alt="Play or Download Video (MP4)" /></a><br />
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt"><img src="https://img.shields.io/badge/Subtitles-UTF--8%20SRT-0f766e?style=flat-square" alt="Download Subtitles (SRT)" /></a>
+      Includes native play/pause, timeline scrubbing, English CC captions, clickable chapter timestamps, and a full transcript.<br /><br />
+      <a href="https://nagulsyed123.github.io/AirSeva/"><img src="https://img.shields.io/badge/%E2%96%B6%20Play%20Video%20Online-GitHub%20Pages%20Player-14b8a6?style=for-the-badge" alt="Play Video Online on GitHub Pages" /></a><br />
+      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4"><img src="https://img.shields.io/badge/Download-MP4%20(90%20MB)-0f766e?style=flat-square" alt="Download MP4" /></a>
       &nbsp;
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-demo"><img src="https://img.shields.io/badge/Release-v3.12.0--demo-334155?style=flat-square" alt="Release v3.12.0-demo" /></a>
+      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt"><img src="https://img.shields.io/badge/Subtitles-SRT-334155?style=flat-square" alt="Download SRT" /></a>
     </td>
   </tr>
 </table>
@@ -66,18 +69,12 @@
 
 </details>
 
----
-
-## Animated Overview Banner
-
-<p align="center">
-  <img src="docs/assets/airseva_hero_animated.gif" alt="AirSeva — 15-Second Seamless Animated Overview Banner" width="100%" />
-</p>
-<noscript>
+<details>
+  <summary><strong>15-Second Animated Overview Banner (GIF Preview)</strong></summary>
   <p align="center">
-    <img src="docs/assets/airseva_hero_static.png" alt="AirSeva — Predictive Air Quality & Environmental Health Intelligence" width="100%" />
+    <img src="docs/assets/airseva_hero_animated.gif" alt="AirSeva — 15-Second Seamless Animated Overview Banner" width="100%" />
   </p>
-</noscript>
+</details>
 
 *Additional references: **[Storyboard](airseva_storyboard.md)** · **[Demo Walkthrough Script](docs/DEMO_VIDEO_WALKTHROUGH.md)** · **[Animation Rendering Guide](docs/animation_src/RENDER_INSTRUCTIONS.md)**.*
 
