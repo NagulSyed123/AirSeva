@@ -50,9 +50,12 @@ data/firms_cache/
 experiments/
 AirSeva_Private_Research_Archive/
 
-# Build archives, scratch, IDE & OS metadata
+# Build archives, large video renders, scratch, IDE & OS metadata
 *.zip
 *.tar.gz
+*.mp4
+*.wav
+*.aiff
 catboost_info/
 .playwright-mcp/
 .DS_Store

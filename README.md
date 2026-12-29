@@ -1,5 +1,13 @@
 <p align="center">
-  <img src="docs/images/airseva_hero_banner.png" alt="AirSeva — Predictive Air Quality & Environmental Health Intelligence Banner" width="100%" />
+  <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4" title="Watch AirSeva Executive Product Launch Video (4m 36s, 1080p)">
+    <img src="docs/assets/airseva_demo_thumbnail.png" alt="Watch AirSeva — Executive Product Launch Video (4m 36s, 1920x1080, 30 fps)" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Launch%20Video-4m%2036s%20%C2%B7%201080p%20HD-14b8a6?style=for-the-badge" alt="Watch Launch Video (4m 36s, 1080p HD)" /></a>
+  <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt"><img src="https://img.shields.io/badge/Subtitles-UTF--8%20SRT-0f766e?style=for-the-badge" alt="Download Subtitles (SRT)" /></a>
+  <a href="https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-demo"><img src="https://img.shields.io/badge/Release-v3.12.0--demo-334155?style=for-the-badge" alt="Demo Release v3.12.0-demo" /></a>
 </p>
 
 <h1 align="center">AirSeva — Predictive Air Quality &amp; Environmental Health Intelligence</h1>
@@ -20,6 +28,7 @@
 </p>
 
 <p align="center">
+  <a href="#watch-airseva-in-action">Watch Demo</a> ·
   <a href="#2-project-overview">Overview</a> ·
   <a href="#5-system-architecture">Architecture</a> ·
   <a href="#6-dataset--api-ecosystem">Datasets</a> ·
@@ -29,6 +38,33 @@
   <a href="#13-installation--usage">Quickstart</a> ·
   <a href="#15-technical-documentation-data-attribution--license">Docs</a>
 </p>
+
+---
+
+## Watch AirSeva in Action
+
+Click the cover thumbnail above (or the **[▶ Watch Launch Video](https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4)** badge) to open the full narrated **`4m 36s` Executive Product Launch Video** (`1920×1080`, `30 fps`, H.264 + AAC, `90.4 MB`, hosted via GitHub Release [`v3.12.0-demo`](https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-demo) to keep repository clones lightweight). Separate [UTF-8 English Subtitles (`.srt`)](https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt) are also attached.
+
+| Timestamp | Chapter |
+|---|---|
+| `00:00` | Hook & Immediate Live Dashboard Reveal (`Delhi 166 Moderate → 208 Poor`) |
+| `00:17` | State/City Search, Conformal Bounds, Avatars (`Delhi` vs `Amaravati`) & Historical Playback |
+| `01:11` | **Health 360°** End-to-End Scenario (`No Known Condition` vs `Asthma`, Anatomy & `COPD` Search) |
+| `02:03` | Dedicated Forecast, Full `October 2026` Activity Planner (`31/31` Observed Days), 4-City Comparison & `EN / HI / TE` Voice |
+| `02:55` | Animated Seven-Stage Data & Decision Architecture (`11` Verified Sources) |
+| `03:19` | `V1 → V3.12` ML Engineering Journey, Frozen `2025–2026` Benchmark Bars, Model Insights & Data Reliability |
+| `04:18` | Closing & Developer Credits |
+
+<p align="center">
+  <img src="docs/assets/airseva_hero_animated.gif" alt="AirSeva — 15-Second Seamless Animated Overview Banner" width="100%" />
+</p>
+<noscript>
+  <p align="center">
+    <img src="docs/assets/airseva_hero_static.png" alt="AirSeva — Predictive Air Quality & Environmental Health Intelligence" width="100%" />
+  </p>
+</noscript>
+
+*Additional references: **[Storyboard](airseva_storyboard.md)** · **[Demo Walkthrough Script](docs/DEMO_VIDEO_WALKTHROUGH.md)** · **[Animation Rendering Guide](docs/animation_src/RENDER_INSTRUCTIONS.md)**.*
 
 ---
 
