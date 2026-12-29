@@ -254,6 +254,37 @@ def test_voice_api_endpoints_all_flows_and_privacy(voice_client):
     r_csrf = voice_client.post("/api/voice/query", json={"query": "hi"}, headers={"Origin": "https://evil.example"})
     assert r_csrf.status_code == 403
 
+    # F-01: Explicitly requested unsupported cities must NEVER silently substitute Delhi
+    for q_txt, q_lang, req_label in [
+        ("What is the AQI in Atlantis?", "en", "Atlantis"),
+        ("Should I walk in London with asthma?", "en", "London"),
+        ("Tokyo weather", "en", "Tokyo"),
+        ("अटलांटिस में एक्यूआई क्या है?", "hi", "अटलांटिस"),
+        ("అట్లాంటిస్‌లో ఏక్యూఐ ఎంత?", "te", "అట్లాంటిస్"),
+    ]:
+        ru = voice_client.post("/api/voice/query", json={"query": q_txt, "lang": q_lang, "city": "Delhi", "mode": "replay"})
+        assert ru.status_code == 200
+        ju = ru.get_json()
+        assert ju["intent"] == "city_unsupported", (q_txt, ju)
+        assert ju["city"] is None
+        assert ju["clarification"] and len(ju["clarification"]) >= 4
+        assert "Delhi" not in ju["facts"].get("requested_city", "")
+        assert req_label.lower() in ju["facts"]["requested_city"].lower()
+
+    # Explicitly unsupported context city in JSON body must NOT default to Delhi either
+    rc_bad = voice_client.post("/api/voice/query", json={"query": "What is the AQI today?", "lang": "en", "city": "Atlantis", "mode": "replay"})
+    assert rc_bad.status_code == 200
+    assert rc_bad.get_json()["intent"] == "city_unsupported"
+    assert rc_bad.get_json()["city"] is None
+
+    # Legitimate queries without a city still use active context city; aliases & ambiguous cities still work
+    r_ctx = voice_client.post("/api/voice/query", json={"query": "What is the AQI today?", "lang": "en", "city": "Hyderabad", "mode": "replay"})
+    assert r_ctx.status_code == 200 and r_ctx.get_json()["city"] == "Hyderabad"
+    assert parse_voice_intent("Current AQI in Vizag")["city"] == "Visakhapatnam"
+    assert parse_voice_intent("Amravati air quality")["intent"] == "city_confirm"
+    assert parse_voice_intent("Delhi and Mumbai air")["intent"] == "city_ambiguous"
+    assert parse_voice_intent("Can I go outside in the morning?")["intent"] == "health_advisory"
+
 
 def test_voice_assets_hygiene_and_frozen_checksums():
     js = open(os.path.join(PROJECT_ROOT, "static/js/voice_assistant.js"), "r", encoding="utf-8").read()

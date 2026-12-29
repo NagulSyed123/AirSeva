@@ -229,6 +229,77 @@ def test_p9_security_fail_closed_in_prod_and_rate_limiter(monkeypatch):
         RATE_LIMITER.reset()
 
 
+def test_p9_xff_spoofing_and_stateless_post_csrf(monkeypatch):
+    from flask import request
+    from src.security import get_client_ip
+
+    RATE_LIMITER.reset()
+    # F-04: Untrusted default ignores spoofed X-Forwarded-For completely
+    monkeypatch.delenv("AIRSEVA_TRUST_PROXY", raising=False)
+    monkeypatch.setenv("AIRSEVA_ENFORCE_RATELIMIT_IN_TEST", "1")
+    with app.test_request_context(
+        "/api/i18n/pack?lang=en",
+        headers={"X-Forwarded-For": "198.51.100.10"},
+        environ_overrides={"REMOTE_ADDR": "203.0.113.5"},
+    ):
+        assert get_client_ip(request) == "203.0.113.5"
+
+    # Rotating spoofed X-Forwarded-For must NOT bypass rate limiter when proxy trust is off
+    with app.test_client() as c:
+        codes = [
+            c.get(
+                "/api/i18n/pack?lang=en",
+                headers={"X-Forwarded-For": f"198.51.100.{i % 250}"},
+                environ_overrides={"REMOTE_ADDR": "203.0.113.42"},
+            ).status_code
+            for i in range(95)
+        ]
+        assert 429 in codes
+    RATE_LIMITER.reset()
+
+    # Trusted proxy mode extracts rightmost untrusted hop, ignoring spoofed leftmost value
+    monkeypatch.setenv("AIRSEVA_TRUST_PROXY", "1")
+    monkeypatch.setenv("AIRSEVA_TRUSTED_PROXIES", "127.0.0.1,::1")
+    monkeypatch.setenv("AIRSEVA_TRUSTED_PROXY_HOPS", "1")
+    with app.test_request_context(
+        "/api/i18n/pack?lang=en",
+        headers={"X-Forwarded-For": "9.9.9.9, 198.51.100.77"},
+        environ_overrides={"REMOTE_ADDR": "127.0.0.1"},
+    ):
+        assert get_client_ip(request) == "198.51.100.77"
+    # Even with AIRSEVA_TRUST_PROXY=1, an untrusted peer cannot spoof X-Forwarded-For
+    with app.test_request_context(
+        "/api/i18n/pack?lang=en",
+        headers={"X-Forwarded-For": "9.9.9.9"},
+        environ_overrides={"REMOTE_ADDR": "203.0.113.99"},
+    ):
+        assert get_client_ip(request) == "203.0.113.99"
+
+    # F-05: Cross-origin POST rejected on /api/advisory and /api/activity/plan; same-origin & GET preserved
+    monkeypatch.delenv("AIRSEVA_ENFORCE_RATELIMIT_IN_TEST", raising=False)
+    with app.test_client() as c:
+        r_adv_x = c.post(
+            "/api/advisory",
+            json={"city": "Delhi", "mode": "replay"},
+            headers={"Origin": "https://evil.example"},
+        )
+        assert r_adv_x.status_code == 403
+        r_plan_x = c.post(
+            "/api/activity/plan",
+            json={"city": "Delhi", "mode": "replay"},
+            headers={"Origin": "https://evil.example"},
+        )
+        assert r_plan_x.status_code == 403
+        r_adv_ok = c.post(
+            "/api/advisory",
+            json={"city": "Delhi", "mode": "replay"},
+            headers={"Origin": "http://localhost"},
+        )
+        assert r_adv_ok.status_code in (200, 404, 503) and r_adv_ok.status_code != 403
+        r_plan_get = c.get("/api/activity/plan?city=Delhi&mode=replay")
+        assert r_plan_get.status_code in (200, 404, 503) and r_plan_get.status_code != 403
+
+
 def test_p9_frozen_model_checksums_unchanged():
     snap_path = os.environ.get("AIRSEVA_BASELINE_CHECKSUMS", "")
     if not snap_path or not os.path.exists(snap_path):

@@ -14,7 +14,7 @@ import secrets
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 from flask import (
@@ -411,7 +411,43 @@ def _load_telemetry_context_uncached(city: str, loc_info: Dict[str, Any], mode: 
             "live_bundle": None,
         }
 
-    live = fetch_recent_city_observations(city, past_days=10)
+    # Launch Open-Meteo obs + OGD RT-CPCB + FMI SILAM concurrently (3-way parallel cold load)
+    from datetime import timedelta as _td
+    persist_flag = os.environ.get("AIRSEVA_READONLY_GET", "").strip().lower() not in ("1", "true", "yes")
+    now_ist = datetime.now(timezone(_td(hours=5, minutes=30)))
+    today_ist_s = now_ist.strftime("%Y-%m-%d")
+    tgt_ist_s = (now_ist + _td(days=1)).strftime("%Y-%m-%d")
+
+    def _fetch_rt():
+        return fetch_realtime_cpcb_data_gov(target_city=city, persist_db=persist_flag, db_path=v3_monitor.db_path)
+
+    def _fetch_silam():
+        try:
+            return fetch_silam_live_for_city(city, tgt_ist_s, timeout=5)
+        except Exception:
+            return None
+
+    rt_cpcb = None
+    silam_fc = None
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_live = pool.submit(fetch_recent_city_observations, city, 10)
+        f_rt = pool.submit(_fetch_rt)
+        f_sil = pool.submit(_fetch_silam)
+        live = f_live.result()
+        try:
+            rt_cpcb = f_rt.result(timeout=18)
+        except Exception as exc:
+            rt_cpcb = {
+                "available": False,
+                "status": "timeout",
+                "reason": f"Live CPCB OGD snapshot exceeded request budget ({type(exc).__name__}); routed to CAMS fallback.",
+                "cities": {},
+            }
+        try:
+            silam_fc = f_sil.result(timeout=8)
+        except Exception:
+            silam_fc = None
+
     dq = assess_data_quality(
         live.get("latest_timestamp"),
         live.get("missing_features", []),
@@ -420,9 +456,7 @@ def _load_telemetry_context_uncached(city: str, loc_info: Dict[str, Any], mode: 
         is_partial_day=live.get("is_partial_day", False),
     )
 
-    rt_cpcb = None
-    silam_fc = None
-    if live.get("available") and os.environ.get("AIRSEVA_READONLY_GET", "").strip().lower() not in ("1", "true", "yes"):
+    if live.get("available") and persist_flag:
         # Persist recent daily observations into SQLite (skipped in read-only GET mode to avoid lock contention)
         wx_map = {w["date"]: w for w in live.get("daily_wx_series", [])}
         blh = (live.get("current_instant") or {}).get("boundary_layer_height_m")
@@ -437,40 +471,20 @@ def _load_telemetry_context_uncached(city: str, loc_info: Dict[str, Any], mode: 
                 blh=blh if aq_rec["date"] == live["reference_date"] else None,
             )
     if live.get("available"):
-        # Attach live OGD RT-CPCB + FMI SILAM in PARALLEL (both quota-cached) so cold latency stays minimal
-        persist_flag = os.environ.get("AIRSEVA_READONLY_GET", "").strip().lower() not in ("1", "true", "yes")
-        ref_s = live.get("reference_date")
-        def _fetch_rt():
-            return fetch_realtime_cpcb_data_gov(target_city=city, persist_db=persist_flag, db_path=v3_monitor.db_path)
-        def _fetch_silam():
-            if not ref_s:
-                return None
+        # Strict date-alignment guard: only attach SILAM forecast if reference_date matches today IST
+        if live.get("reference_date") and live.get("reference_date") != today_ist_s:
             try:
-                from datetime import timedelta as _td
-                tgt_s = (datetime.strptime(ref_s, "%Y-%m-%d") + _td(days=1)).strftime("%Y-%m-%d")
-                return fetch_silam_live_for_city(city, tgt_s, timeout=5)
-            except Exception:
-                return None
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            f_rt = pool.submit(_fetch_rt)
-            f_sil = pool.submit(_fetch_silam)
-            try:
-                rt_cpcb = f_rt.result(timeout=18)
-            except Exception as exc:
-                rt_cpcb = {
-                    "available": False,
-                    "status": "timeout",
-                    "reason": f"Live CPCB OGD snapshot exceeded request budget ({type(exc).__name__}); routed to CAMS fallback.",
-                    "cities": {},
-                }
-            try:
-                silam_fc = f_sil.result(timeout=8)
+                alt_tgt_s = (datetime.strptime(live["reference_date"], "%Y-%m-%d") + _td(days=1)).strftime("%Y-%m-%d")
+                silam_fc = fetch_silam_live_for_city(city, alt_tgt_s, timeout=5)
             except Exception:
                 silam_fc = None
         if isinstance(live.get("features"), dict):
             live["features"]["realtime_cpcb"] = rt_cpcb
             if silam_fc:
                 live["features"]["silam_fc"] = silam_fc
+    else:
+        rt_cpcb = None
+        silam_fc = None
 
     return {
         "valid_city": True,
@@ -2357,6 +2371,12 @@ def api_forecast_weekly():
 
 @app.route("/api/advisory", methods=["POST"])
 def api_advisory():
+    bad = _check_stateless_post_origin()
+    if bad is not None:
+        return bad
+    rl = enforce_rate_limit(request, "advisory", 60, 60.0, app.config)
+    if rl is not None:
+        return rl
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return jsonify({"error": "Invalid JSON payload"}), 400
@@ -3087,6 +3107,13 @@ def api_data_reliability():
 @app.route("/api/activity/plan", methods=["GET", "POST"])
 def api_activity_plan():
     """Complete Intelligent Outdoor Activity Planner combining forecast, advisory, hourly windows & alternatives."""
+    if request.method == "POST":
+        bad = _check_stateless_post_origin()
+        if bad is not None:
+            return bad
+        rl = enforce_rate_limit(request, "activity_plan", 60, 60.0, app.config)
+        if rl is not None:
+            return rl
     src = (request.get_json(silent=True) or {}) if request.method == "POST" else request.args
     city = str(src.get("city", "Delhi")).strip()
     if city not in CITY_COORDS:
@@ -3771,9 +3798,8 @@ def api_voice_query():
     lang = str(body.get("lang", "en")).strip().lower()
     if lang not in ("en", "hi", "te"):
         lang = "en"
-    city = str(body.get("city", "Delhi")).strip()
-    if city not in CITY_COORDS:
-        city = "Delhi"
+    raw_city = str(body.get("city", "")).strip()
+    city = raw_city if raw_city else "Delhi"
     mode = "replay" if body.get("mode") == "replay" else "live"
 
     def _get_aqi_fc(c: str, m: str) -> Dict[str, Any]:

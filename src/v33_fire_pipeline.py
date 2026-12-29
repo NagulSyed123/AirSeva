@@ -18,7 +18,9 @@ import io
 import math
 import subprocess
 import sys
+import threading
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List
@@ -207,27 +209,77 @@ def compute_city_daily_fire_features(wx_df: pd.DataFrame) -> pd.DataFrame:
     return df_fires
 
 
+_LIVE_FIRMS_LOCK = threading.Lock()
+_LIVE_FIRMS_CACHE_TTL_SEC = 1800.0
+_LIVE_FIRMS_EMPTY_TTL_SEC = 120.0
+_LIVE_FIRMS_CACHE: tuple[float, float, pd.DataFrame | None] | None = None
+
+
+def clear_live_firms_cache() -> None:
+    """Clear the cached live NASA FIRMS 7d South Asia DataFrame (used in tests)."""
+    global _LIVE_FIRMS_CACHE
+    with _LIVE_FIRMS_LOCK:
+        _LIVE_FIRMS_CACHE = None
+
+
+def _fetch_firms_csv(url: str, timeout: float = 8.0) -> pd.DataFrame | None:
+    req = urllib.request.Request(url, headers={"User-Agent": "AirSeva/3.12"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            text = resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return None
+    if text.strip() and "frp" in text[:200]:
+        try:
+            return pd.read_csv(io.StringIO(text), usecols=["latitude", "longitude", "acq_date", "confidence", "frp"])
+        except Exception:
+            return None
+    return None
+
+
+def _load_live_firms_df() -> pd.DataFrame | None:
+    """Fetch & cache combined South Asia 7d FIRMS detections concurrently across all 27 cities."""
+    global _LIVE_FIRMS_CACHE
+    now = time.monotonic()
+    cached = _LIVE_FIRMS_CACHE
+    if cached is not None and (now - cached[0]) < cached[1]:
+        return cached[2]
+    with _LIVE_FIRMS_LOCK:
+        now = time.monotonic()
+        cached = _LIVE_FIRMS_CACHE
+        if cached is not None and (now - cached[0]) < cached[1]:
+            return cached[2]
+        frames: List[pd.DataFrame] = []
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futs = [pool.submit(_fetch_firms_csv, u, 8.0) for u in (LIVE_FIRMS_NOAA20_7D, LIVE_FIRMS_MODIS_7D)]
+            for fut in futs:
+                try:
+                    df_part = fut.result(timeout=10.0)
+                    if df_part is not None and not df_part.empty:
+                        frames.append(df_part)
+                except Exception:
+                    pass
+        if not frames:
+            _LIVE_FIRMS_CACHE = (time.monotonic(), _LIVE_FIRMS_EMPTY_TTL_SEC, None)
+            return None
+        df = pd.concat(frames, ignore_index=True)
+        df["frp"] = pd.to_numeric(df["frp"], errors="coerce").fillna(0.0).clip(lower=0.0)
+        _LIVE_FIRMS_CACHE = (time.monotonic(), _LIVE_FIRMS_CACHE_TTL_SEC, df)
+        return df
+
+
 def fetch_live_firms_features(city: str, target_date: str, wind_dir_deg: float, lookback_days: int = 3) -> Dict[str, float]:
     """Fetch live NASA FIRMS 7d active fire detections for operational prediction without API keys."""
     if city not in CITY_COORDS:
         return {"fire_upwind_frp": np.nan, "fire_frp_350km": np.nan, "fire_cnt_150km": np.nan}
     c_lat = float(CITY_COORDS[city]["lat"])
     c_lon = float(CITY_COORDS[city]["lon"])
-    frames = []
-    for url in [LIVE_FIRMS_NOAA20_7D, LIVE_FIRMS_MODIS_7D]:
-        r = subprocess.run(["curl", "-sS", "-m", "12", "-L", url], text=True, capture_output=True)
-        if r.returncode == 0 and r.stdout.strip() and "frp" in r.stdout[:200]:
-            try:
-                frames.append(pd.read_csv(io.StringIO(r.stdout), usecols=["latitude", "longitude", "acq_date", "confidence", "frp"]))
-            except Exception:
-                pass
-    if not frames:
+    df_all = _load_live_firms_df()
+    if df_all is None or df_all.empty:
         return {"fire_upwind_frp": 0.0, "fire_frp_350km": 0.0, "fire_cnt_150km": 0.0}
-    df = pd.concat(frames, ignore_index=True)
-    df["frp"] = pd.to_numeric(df["frp"], errors="coerce").fillna(0.0).clip(lower=0.0)
     t_dt = pd.Timestamp(target_date)
     lo_dt = (t_dt - pd.Timedelta(days=lookback_days - 1)).strftime("%Y-%m-%d")
-    df = df[(df["acq_date"] >= lo_dt) & (df["acq_date"] <= target_date)]
+    df = df_all[(df_all["acq_date"] >= lo_dt) & (df_all["acq_date"] <= target_date)]
     if df.empty:
         return {"fire_upwind_frp": 0.0, "fire_frp_350km": 0.0, "fire_cnt_150km": 0.0, "fire_upwind_frp_roll3": 0.0}
 

@@ -60,7 +60,8 @@ jobs:
           PY
 
       - name: Dependency vulnerability scan (pip-audit)
-        # CVE-2026-137940 affects transitive pillow 13.0.0 (matplotlib->catboost); no upstream fix released yet and unused ImageMath API.
+        # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9) affects transitive pillow 13.0.0 (matplotlib->catboost).
+        # Verified 2026-12-29: 13.0.0 is the latest PyPI release (no >=13.1.0 patch published yet); runtime never imports PIL/ImageMath.
         run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
       - name: Download & verify frozen model artifacts (Release asset or AIRSEVA_MODELS_URL)

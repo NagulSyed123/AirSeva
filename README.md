@@ -264,15 +264,15 @@ Paired 7-day block bootstrap vs `V3.8.1` (`N=15,715`): `R_Ens_RMSE_RegBias` achi
 
 | Actual vs Predicted Next-Day AQI | Regression `R²`, RMSE & MAE Comparison |
 |---|---|
-| ![Actual vs Predicted AQI](docs/figures/01_actual_vs_predicted_aqi.png) | ![Regression Comparison](docs/figures/02_regression_r2_rmse_mae.png) |
+| ![Actual vs Predicted AQI](reports/figures/fc_01_actual_vs_predicted_aqi.png) | ![Regression Comparison](reports/figures/fc_02_regression_r2_rmse_mae.png) |
 
 | 3-Class Accuracy, Macro F1 & Balanced Accuracy | 3-Class Confusion Matrices (Raw Counts) |
 |---|---|
-| ![3-Class Performance](docs/figures/03_3class_accuracy_macro_f1_balacc.png) | ![3-Class Confusion Matrices](docs/figures/05_confusion_matrices_counts.png) |
+| ![3-Class Performance](reports/figures/fc_03_3class_accuracy_macro_f1_balacc.png) | ![3-Class Confusion Matrices](reports/figures/fc_05_confusion_matrices_counts.png) |
 
 | Residual Error Distribution & Band Heteroscedasticity | Separate Forecast Horizons (`23:00` / `06:00` / `12:00`) |
 |---|---|
-| ![Residual Distribution](docs/figures/04_residual_distribution_and_bands.png) | ![Forecast Horizons](docs/figures/07_forecast_horizon_progression.png) |
+| ![Residual Distribution](reports/figures/fc_04_residual_distribution_and_bands.png) | ![Forecast Horizons](reports/figures/fc_07_forecast_horizon_progression.png) |
 
 ### E. Research Methodology & Archived Experimentation Summary
 
@@ -399,11 +399,14 @@ PORT=5050 python app.py
   ```bash
   python scripts/run_hourly_collector.py --loop --interval-sec 3600 --include-silam --log-prospective
   ```
-- **Run Automated Tests:**
+- **Run Automated Tests (clean clone — matches GitHub Actions CI):**
   ```bash
   pip install -r requirements-dev.txt
-  pytest
+  AIRSEVA_AUTO_MORNING_SCHEDULER=false pytest tests -v \
+    --ignore=tests/test_airseva.py \
+    -k "not test_playback_dates_and_frame_no_interpolation and not test_stations_endpoint_readonly_and_resolution_honesty"
   ```
+  *Note:* Tests in `tests/test_airseva.py` require excluded local raw datasets (`data/raw/`), archived research bundles, or live authorized API keys and are excluded in CI; the two pre-populated archive-DB tests in `tests/test_final_enhancements.py` now automatically skip with explicit reasons on an empty database. On a clean clone with the `v3.12.0-models` artifacts restored, the command above executes all standard release tests (`0` failures).
 
 ### Measured Endpoint Latency (Isolated Temp DB, Cold → Warm Cache)
 

@@ -154,6 +154,89 @@ def _detect_lang(text: str, requested_lang: str) -> str:
     return "en"
 
 
+_NON_LOCATION_WORDS = frozenset({
+    "a", "an", "the", "my", "our", "your", "this", "that", "these", "those", "here", "there",
+    "me", "you", "us", "it", "all", "any", "some", "each", "other", "both", "one", "two",
+    "today", "tomorrow", "yesterday", "tonight", "now", "morning", "afternoon", "evening", "night",
+    "week", "month", "year", "day", "days", "hour", "hours", "hr", "hrs", "min", "mins", "minute", "minutes",
+    "next", "last", "past", "current", "live", "replay", "archive", "historical", "history", "future",
+    "air", "aqi", "quality", "index", "pollution", "pollutant", "pollutants", "dust", "smoke", "smog",
+    "pm", "pm2", "pm10", "no2", "so2", "co", "o3", "ozone", "cams", "cpcb", "silam", "era5", "india",
+    "weather", "temp", "temperature", "humidity", "wind", "rain", "precipitation", "pressure",
+    "visibility", "sunny", "cloudy", "storm", "hot", "cold", "climate", "forecast", "prediction",
+    "advisory", "advice", "guidance", "precaution", "precautions", "safety", "safe", "risk",
+    "health", "healthy", "adult", "asthma", "copd", "diabetes", "htn", "cad", "child", "children",
+    "elderly", "senior", "pregnant", "allergy", "allergies", "respiratory", "cardiovascular", "mask",
+    "walk", "walking", "run", "running", "jog", "jogging", "cycle", "cycling", "commute", "commuting",
+    "exercise", "outdoor", "outdoors", "outside", "indoor", "indoors", "inside", "school", "work", "sports",
+    "general", "normal", "low", "moderate", "high", "severe", "poor", "good", "very", "city", "town",
+    "area", "place", "location", "state", "region", "country", "mode", "page", "tab", "chart", "map",
+    "dashboard", "planner", "analytics", "comparison", "evaluation", "reliability", "model", "models",
+    "data", "uncertainty", "interval", "dominant", "change", "plan", "activity", "activities",
+    "english", "hindi", "telugu", "language", "voice", "time", "duration", "level", "detail", "details",
+    "आज", "कल", "अभी", "यहाँ", "वहाँ", "बाहर", "अंदर", "सुबह", "दोपहर", "शाम", "रात",
+    "मेरे", "मेरी", "हमारे", "इस", "उस", "वर्तमान", "लाइव", "रिप्ले", "पुराना", "अगले", "पिछले",
+    "ఈరోజు", "నేడు", "రేపు", "ఇప్పుడు", "ఇక్కడ", "అక్కడ", "బయట", "లోపల", "ఉదయం", "మధ్యాహ్నం",
+    "సాయంత్రం", "రాత్రి", "నా", "మా", "ఈ", "ఆ", "ప్రస్తుత", "లైవ్", "రీప్లే", "గత",
+    "and", "or", "with", "without", "is", "are", "was", "were", "will", "be", "can", "could", "should",
+    "would", "do", "does", "did", "what", "whats", "how", "when", "where", "which", "who", "why",
+    "please", "tell", "show", "check", "give", "open", "go", "get", "about", "like", "good", "best",
+    "bad", "worse", "better", "safe", "unsafe", "heavy", "light", "vigorous", "short", "long",
+})
+
+_SUGGESTED_SUPPORTED_CITIES = ("Delhi", "Mumbai", "Hyderabad", "Bengaluru", "Amaravati", "Visakhapatnam")
+
+
+def _extract_unsupported_location(raw_text: str, norm_text: str) -> Optional[str]:
+    """
+    Detect an explicitly named location that is NOT in AirSeva's 27 supported cities.
+    Returns the candidate place string so we ask/refuse honestly instead of silently defaulting to Delhi.
+    """
+    # 1. English preposition pattern ("AQI in Atlantis", "weather for New York", "walk near London")
+    for m in re.finditer(r"\b(?:in|at|for|of|around|near)\s+([A-Za-z][A-Za-z.\-]*(?:\s+[A-Za-z][A-Za-z.\-]*)?)", norm_text):
+        phrase_words = [w.strip(".,?!'\"") for w in m.group(1).split()]
+        kept: List[str] = []
+        for w in phrase_words:
+            wl = w.lower()
+            if not w or wl in _NON_LOCATION_WORDS or wl.isdigit():
+                break
+            kept.append(w)
+        if kept:
+            return " ".join(kept)
+
+    # 2. Leading/standalone English place before domain keyword ("London weather", "Atlantis AQI", "Tokyo air quality")
+    m_lead = re.match(
+        r"^\s*([A-Za-z][A-Za-z.\-]*(?:\s+[A-Za-z][A-Za-z.\-]*)?)\s+(?:aqi|air\s+quality|weather|forecast|pollution|temperature|temp)\b",
+        norm_text,
+        flags=re.IGNORECASE,
+    )
+    if m_lead:
+        kept = [w.strip(".,?!'\"") for w in m_lead.group(1).split() if w.strip(".,?!'\"").lower() not in _NON_LOCATION_WORDS]
+        if kept:
+            return " ".join(kept)
+
+    # 3. Hindi postposition pattern ("अटलांटिस में एक्यूआई", "लंदन का मौसम")
+    m_hi = re.search(r"([\u0900-\u097F]{2,})\s+(?:में|का|की|के)\s*(?:कल|आज|वर्तमान|मौसम|एक्यूआई|AQI|aqi|वायु|प्रदूषण|बाहर|हवा)?", raw_text)
+    if m_hi:
+        cand_hi = m_hi.group(1).strip()
+        if cand_hi not in _NON_LOCATION_WORDS:
+            return cand_hi
+
+    # 4. Telugu locative pattern ("అట్లాంటిస్‌లో ఏక్యూఐ", "లండన్ వాతావరణం"; handle ZWNJ U+200C)
+    m_te = re.search(r"([\u0C00-\u0C7F\u200c\u200d]{2,}?)[\u200c\u200d]*(?:లో|లోని)(?=\s|$|[.,?!])", raw_text)
+    if m_te:
+        cand_te = m_te.group(1).strip(" \u200c\u200d")
+        if cand_te not in _NON_LOCATION_WORDS and len(cand_te) >= 2:
+            return cand_te
+    m_te_wx = re.search(r"^\s*([\u0C00-\u0C7F\u200c\u200d]{2,})\s+(?:వాతావరణం|గాలి|కాలుష్యం|ఏక్యూఐ|AQI|aqi)", raw_text)
+    if m_te_wx:
+        cand_te2 = m_te_wx.group(1).strip(" \u200c\u200d")
+        if cand_te2 not in _NON_LOCATION_WORDS:
+            return cand_te2
+
+    return None
+
+
 def _extract_city(text: str, default_city: str) -> Tuple[str, bool, List[str]]:
     """Return (city, explicit_found, candidates_if_ambiguous)."""
     low = text.lower()
@@ -292,6 +375,32 @@ def parse_voice_intent(query: str, requested_lang: str = "en", context_city: str
 
     if len(city_ambig) > 1 and not any(k in low for k in ["compare", "vs", "versus"]):
         return {"intent": "city_ambiguous", "lang": lang, "city": city, "candidates": city_ambig[:4], "mode": mode, "raw_query": raw, "normalized_query": norm_text, "stt_replacements": stt_info["replacements"]}
+
+    # Explicitly provided unsupported location (either inside utterance OR as context_city)
+    if not city_explicit and not stt_info["ambiguous_cities"]:
+        unsupported_loc = _extract_unsupported_location(raw, norm_text)
+        if unsupported_loc:
+            return {
+                "intent": "city_unsupported",
+                "lang": lang,
+                "city": None,
+                "requested_city": unsupported_loc,
+                "mode": mode,
+                "raw_query": raw,
+                "normalized_query": norm_text,
+                "stt_replacements": stt_info["replacements"],
+            }
+        if context_city and context_city.strip() and context_city.strip() not in CITY_COORDS:
+            return {
+                "intent": "city_unsupported",
+                "lang": lang,
+                "city": None,
+                "requested_city": context_city.strip()[:60],
+                "mode": mode,
+                "raw_query": raw,
+                "normalized_query": norm_text,
+                "stt_replacements": stt_info["replacements"],
+            }
 
     if any(k in low for k in ["compare", "versus", " vs "]) or "तुलना" in raw or "పోలిక" in raw:
         return {"intent": "navigate", "lang": lang, "city": city, "mode": mode, "nav_target": "analytics", "raw_query": raw, "normalized_query": norm_text, "stt_replacements": stt_info["replacements"]}
@@ -479,6 +588,21 @@ def handle_voice_query(
             f"నాకు ఒకటి కంటే ఎక్కువ నగరాలు వినిపించాయి ({', '.join(cands)}). ఏ నగరాన్ని చూడాలి, లేదా నగరాల పోలిక తెరవాలా?",
         )
         base_out["clarification"] = [{"label": c, "query": f"Current AQI in {c}"} for c in cands] + [{"label": NAV_TARGETS["analytics"]["labels"][lang], "action_url": "/analytics"}]
+        return _finalize_spoken(base_out, msg, msg, lang)
+
+    if intent == "city_unsupported":
+        req_city = str(parsed.get("requested_city") or "that location").strip()
+        suggestions = [c for c in _SUGGESTED_SUPPORTED_CITIES if c in CITY_COORDS]
+        opts = ", ".join(suggestions)
+        msg = _t(
+            lang,
+            f"I couldn't find '{req_city}' among AirSeva's {len(CITY_COORDS)} supported Indian cities, so I won't guess using another city's data. Try one of these supported cities: {opts}.",
+            f"'{req_city}' AirSeva के {len(CITY_COORDS)} समर्थित भारतीय शहरों में शामिल नहीं है, इसलिए मैं किसी दूसरे शहर का डेटा नहीं दिखाऊँगा। कृपया इनमें से कोई समर्थित शहर चुनें: {opts}।",
+            f"'{req_city}' AirSeva మద్దతు ఇచ్చే {len(CITY_COORDS)} భారతీయ నగరాల జాబితాలో లేదు, కాబట్టి నేను వేరే నగరం డేటాను ఊహించి చెప్పను. దయచేసి ఈ నగరాల్లో ఒకదాన్ని ఎంచుకోండి: {opts}.",
+        )
+        base_out["city"] = None
+        base_out["facts"] = {"requested_city": req_city, "supported_city_count": len(CITY_COORDS)}
+        base_out["clarification"] = [{"label": c, "query": f"Current AQI in {c}"} for c in suggestions]
         return _finalize_spoken(base_out, msg, msg, lang)
 
     if intent == "navigate":

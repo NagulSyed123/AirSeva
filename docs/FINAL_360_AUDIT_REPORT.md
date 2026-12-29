@@ -37,7 +37,7 @@
 - **M3 — Cold Latency & Startup:** Cold model load `12.0 s` (`896.8 MB` RSS, `1,055.4 MB` under stress); cold uncached `/api/aqi/current` takes `~24.4 s` due to external API latency (`1.1 ms` warm). Optional future enhancement: background hub pre-warm & `30 s` `/api/operational/status` memoization.
 
 ### Low (`3` open — cosmetic / hygiene)
-- **L1 — Deliberate Figure Mirror (`~1.4 MB`):** `docs/figures/01..07*.png` mirrors `reports/figures/fc_01..07*.png` so both offline `README.md` and `/evaluation` render with zero broken paths.
+- **L1 — Figure Consolidation (Resolved in `v3.12` closure):** Duplicate `docs/figures/01..07*.png` copies (`1.37 MiB`) were removed; both `README.md` and `/evaluation` now reference the single canonical `reports/figures/fc_01..07*.png` set.
 - **L2 — `6` Legacy Unreferenced `src/*.py` Modules:** `train_pipeline.py`, `v33_feature_builder.py`, `v33_overnight_0600_pipeline.py`, `v35_intraday_1200_pipeline.py`, `v3_charts.py`, `v3_domain_shift.py` preserved for historical reproducibility.
 - **L3 — Manual Visual & Hardware Mic Check:** Eyeball light mode + tablet `768×1024`, and test real hardware mic + OS `HI`/`TE` TTS voices before recording the LinkedIn demo video. (Note: `app.py` `Permissions-Policy: microphone=(self)` was **fixed** in this audit.)
 

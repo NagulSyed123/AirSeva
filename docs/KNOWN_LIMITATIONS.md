@@ -28,7 +28,7 @@ All limitations below are disclosed honestly without exaggeration or synthetic w
 - **Model Binaries Distributed Separately:** `AirSeva_Final_Release.zip` (`5.46 MB`) excludes `8` required `.joblib` files (`341.30 MB`) for lightweight GitHub distribution; **users must download and place them before running `app.py`** (`FileNotFoundError` otherwise).
 - **Memory & Cold Latency:** Peak RSS `~1.06 GB` under stress (`~1.54 GB` ceiling estimate with heavier SHAP/CAMS loads) → `≥2 GB` RAM, `WEB_CONCURRENCY=1`. Cold startup `12.0 s`; uncached `/api/aqi/current` takes `~24 s` due to external API latency (`1.1 ms` warm).
 - **Offline Sandbox Checks:** Run `pip install -r requirements.txt` inside a fresh Python `3.11` Docker build and `pip-audit -r requirements.txt` in CI prior to public cloud deployment.
-- **Deliberate Asset Duplication (`~1.4 MB`):** `docs/figures/01..07*.png` mirrors `reports/figures/fc_01..07*.png` so both GitHub `README.md` and `/evaluation` render offline with zero broken paths.
+- **Asset Duplication (Resolved):** Duplicate `docs/figures/01..07*.png` copies (`1.37 MiB`) were consolidated to the canonical `reports/figures/fc_01..07*.png` set referenced by both `README.md` and `/evaluation`.
 - **Legacy Unreferenced Modules (`6` files):** `src/{train_pipeline,v33_feature_builder,v33_overnight_0600_pipeline,v35_intraday_1200_pipeline,v3_charts,v3_domain_shift}.py` are preserved for historical reproducibility rather than deleted.
 
 ## 5. Future Scope

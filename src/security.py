@@ -9,6 +9,7 @@ Security utilities for AirSeva (Phase 9):
 from __future__ import annotations
 
 import hmac
+import ipaddress
 import os
 import threading
 import time
@@ -120,11 +121,62 @@ class SlidingWindowRateLimiter:
 RATE_LIMITER = SlidingWindowRateLimiter()
 
 
+def _is_trusted_proxy(remote_addr: str) -> bool:
+    """Return True only when AIRSEVA_TRUST_PROXY is enabled and peer is an explicitly trusted proxy IP."""
+    if os.environ.get("AIRSEVA_TRUST_PROXY", "").strip().lower() not in ("1", "true", "yes"):
+        return False
+    raw_allow = os.environ.get("AIRSEVA_TRUSTED_PROXIES", "127.0.0.1,::1")
+    try:
+        peer = ipaddress.ip_address(remote_addr)
+    except ValueError:
+        return False
+    for entry in raw_allow.split(","):
+        token = entry.strip()
+        if not token:
+            continue
+        try:
+            if "/" in token:
+                if peer in ipaddress.ip_network(token, strict=False):
+                    return True
+            elif peer == ipaddress.ip_address(token):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def get_client_ip(req: Request) -> str:
+    """
+    Resolve client IP safely without trusting spoofable X-Forwarded-For headers.
+    Uses direct `req.remote_addr` unless AIRSEVA_TRUST_PROXY=1 AND the immediate peer
+    matches AIRSEVA_TRUSTED_PROXIES (default loopback 127.0.0.1,::1). When trusted,
+    extracts the client hop strictly from the right using AIRSEVA_TRUSTED_PROXY_HOPS (default 1).
+    """
+    remote_addr = (req.remote_addr or "").strip() or "local"
+    if not _is_trusted_proxy(remote_addr):
+        return remote_addr
+    xff = req.headers.get("X-Forwarded-For", "").strip()
+    if not xff:
+        return remote_addr
+    try:
+        hops = max(1, int(os.environ.get("AIRSEVA_TRUSTED_PROXY_HOPS", "1").strip()))
+    except ValueError:
+        hops = 1
+    parts = [p.strip() for p in xff.split(",") if p.strip()]
+    if len(parts) < hops:
+        return remote_addr
+    candidate = parts[-hops]
+    try:
+        return str(ipaddress.ip_address(candidate))
+    except ValueError:
+        return remote_addr
+
+
 def enforce_rate_limit(req: Request, bucket: str, limit: int, window_seconds: float = 60.0, app_config: Optional[Dict[str, Any]] = None):
     """Apply sliding-window limit unless running unit tests (unless explicitly enabled via AIRSEVA_ENFORCE_RATELIMIT_IN_TEST)."""
     if app_config and app_config.get("TESTING") and os.environ.get("AIRSEVA_ENFORCE_RATELIMIT_IN_TEST") != "1":
         return None
-    client_ip = (req.headers.get("X-Forwarded-For", "").split(",")[0].strip()) or (req.remote_addr or "local")
+    client_ip = get_client_ip(req)
     allowed, retry_after = RATE_LIMITER.check(bucket, client_ip, limit, window_seconds)
     if not allowed:
         resp = jsonify({"error": "Rate limit exceeded; please retry shortly.", "retry_after_seconds": retry_after})

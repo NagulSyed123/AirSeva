@@ -21,7 +21,7 @@ All metrics below come from **separate, explicitly labeled historical `2025–20
 *\*`06:00` and `12:00` same-day models observe overnight/morning readings unavailable at `23:00 IST` and are never mixed into next-day comparisons. `R²` measures variance explained — never presented as classification accuracy. Persistence Day +1 baseline: `R² = 0.7509, RMSE = 31.99`.*
 
 - **Complete recall values, row-normalized confusion matrices, calibration curves, and all `19` archived experiments** (including unsuccessful high-risk recall optimization, `GFS`, `GEFS`, `E1 Hybrid`, **`V3.8.2` KD Pilot**, and **`S0_DropRobust`**) are published openly in [`COMPLETE_TECHNICAL_EVALUATION_REPORT.md`](COMPLETE_TECHNICAL_EVALUATION_REPORT.md).
-- **Public UI / README / Video recall check:** **`0`** numerical recall values displayed on `/`, `/evaluation`, `/about`, `README.md`, `docs/figures/01..07*.png`, or `DEMO_VIDEO_WALKTHROUGH.md`.
+- **Public UI / README / Video recall check:** **`0`** numerical recall values displayed on `/`, `/evaluation`, `/about`, `README.md`, `reports/figures/fc_01..07*.png`, or `DEMO_VIDEO_WALKTHROUGH.md`.
 
 ---
 

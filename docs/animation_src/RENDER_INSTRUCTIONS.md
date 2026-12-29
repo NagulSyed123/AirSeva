@@ -1,6 +1,10 @@
 # Reproducible Rendering Instructions — AirSeva Motion Graphics Suite
 
-All animation and video assets in AirSeva are generated **programmatically** from real project artifacts (no black-box templates, zero external network fetches, zero third-party music licenses).
+> **Current Public Showcase (`v3.12.0-demo`):** The live narrated `4m 36s` product demo (`AirSeva_LinkedIn_Premium_Final.mp4`, `1920×1080`, `30 fps`, H.264 + AAC, `−15.00 LUFS`) is published on GitHub Releases (`v3.12.0-demo`) and streamed via the GitHub Pages player at <https://nagulsyed123.github.io/AirSeva/>.
+>
+> The commands below reproduce the **hero banner/intro assets** (`docs/assets/airseva_hero_*`, `airseva_cinematic_intro.mp4`) and the **legacy `~75 s` prototype script** (`generate_narration.py` + `render_product_demo.py`) retained for historical reproducibility.
+
+All animation assets in AirSeva are generated **programmatically** from real project artifacts (no black-box templates, zero external network fetches, zero third-party music licenses).
 
 ## Prerequisites (macOS arm64 / x86_64)
 - Python 3.9+ with `pillow`, `numpy`, `scipy` (installed in your `.venv`)
