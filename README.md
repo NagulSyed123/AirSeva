@@ -1,8 +1,17 @@
 <h1 align="center">AirSeva — Predictive Air Quality &amp; Environmental Health Intelligence</h1>
 
+**Predict the Air. Understand the Risk. Plan Your Day.** AirSeva turns multi-source atmospheric observations into next-day AQI forecasts, split-conformal uncertainty intervals, personalized non-clinical Health 360° guidance, and a multilingual Voice Assistant across 27 Indian urban hubs.
+
+**Video Player** [https://nagulsyed123.github.io/AirSeva/](https://nagulsyed123.github.io/AirSeva/) · **Demo Release** [v3.12.0-demo](https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-demo) · **Models** [v3.12.0-models](https://github.com/NagulSyed123/AirSeva/releases/tag/v3.12.0-models)
+
 <p align="center">
-  <strong>Predict the Air. Understand the Risk. Plan Your Day.</strong>
+  <a href="https://nagulsyed123.github.io/AirSeva/" title="Watch the 4-minute AirSeva product walkthrough (1920x1080 MP4, narrated)">
+    <img src="docs/assets/airseva_video_poster.png" alt="AirSeva — Click to watch the 4m 36s narrated Full HD product walkthrough" width="100%" />
+  </a>
 </p>
+
+▸ **[Watch the 4-minute product walkthrough](https://nagulsyed123.github.io/AirSeva/)** (1920×1080 MP4, narrated). It shows the live India map dashboard (`Delhi 166 → 208 Poor` vs `Amaravati 85 → 69`), dynamic AQI avatars, Health 360° (No Known Condition vs Asthma + interactive anatomy explorer), full October 2026 Activity Planner (`31/31` observed days), multi-city comparison, multilingual `EN/HI/TE` Voice Assistant, seven-stage data pipeline, and `V1 → V3.12` ML engineering journey.  
+*Direct files:* [Download MP4 (90.4 MB)](https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4) · [Subtitles (.srt)](https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt)
 
 <p align="center">
   <a href="https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml"><img src="https://github.com/NagulSyed123/AirSeva/actions/workflows/ci.yml/badge.svg" alt="AirSeva CI" /></a>
@@ -16,7 +25,6 @@
 </p>
 
 <p align="center">
-  <a href="#1-product-launch-video"><strong>▶ Video Player</strong></a> ·
   <a href="#2-project-overview">Overview</a> ·
   <a href="#5-system-architecture">Architecture</a> ·
   <a href="#6-dataset--api-ecosystem">Datasets</a> ·
@@ -27,35 +35,8 @@
   <a href="#15-technical-documentation-data-attribution--license">Docs</a>
 </p>
 
----
-
-## 1. Product Launch Video
-
-> **Open directly in the embedded HD Video Player (play, pause, scrub, fullscreen, captions & chapter jump buttons — hosted on GitHub Pages):**  
-> **👉 [▶ Open Interactive Video Player (nagulsyed123.github.io/AirSeva)](https://nagulsyed123.github.io/AirSeva/)**
-
-<table>
-  <tr>
-    <td width="52%" align="center">
-      <a href="https://nagulsyed123.github.io/AirSeva/" title="Open AirSeva Interactive Video Player">
-        <img src="docs/assets/airseva_demo_thumbnail.png" alt="Open AirSeva Interactive Video Player (4m 36s, 1080p)" width="100%" />
-      </a>
-    </td>
-    <td width="48%" valign="top">
-      <strong>VIDEO PLAYER &nbsp;|&nbsp; Streams Right in Your Browser</strong><br /><br />
-      <strong>Duration:</strong> 4m 36s &nbsp;·&nbsp; <strong>Quality:</strong> 1920×1080 @ 30 fps (H.264 + AAC)<br />
-      <strong>Size:</strong> 90.4 MB &nbsp;·&nbsp; <strong>Audio:</strong> Narrated English + Live App Voice<br /><br />
-      Includes native play/pause, timeline scrubbing, English CC captions, clickable chapter timestamps, and a full transcript.<br /><br />
-      <a href="https://nagulsyed123.github.io/AirSeva/"><img src="https://img.shields.io/badge/%E2%96%B6%20Play%20Video%20Online-GitHub%20Pages%20Player-14b8a6?style=for-the-badge" alt="Play Video Online on GitHub Pages" /></a><br />
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_LinkedIn_Premium_Final.mp4"><img src="https://img.shields.io/badge/Download-MP4%20(90%20MB)-0f766e?style=flat-square" alt="Download MP4" /></a>
-      &nbsp;
-      <a href="https://github.com/NagulSyed123/AirSeva/releases/download/v3.12.0-demo/AirSeva_Premium_Final_Subtitles.srt"><img src="https://img.shields.io/badge/Subtitles-SRT-334155?style=flat-square" alt="Download SRT" /></a>
-    </td>
-  </tr>
-</table>
-
 <details>
-  <summary><strong>Video Chapter Timestamps (7 Chapters)</strong></summary>
+  <summary><strong>Video chapters &amp; animated overview banner</strong></summary>
 
 | Timestamp | Chapter |
 |---|---|
@@ -67,16 +48,13 @@
 | `03:19` | `V1 → V3.12` ML Engineering Journey, Frozen `2025–2026` Benchmark Bars, Model Insights & Data Reliability |
 | `04:18` | Closing & Developer Credits |
 
-</details>
-
-<details>
-  <summary><strong>15-Second Animated Overview Banner (GIF Preview)</strong></summary>
-  <p align="center">
-    <img src="docs/assets/airseva_hero_animated.gif" alt="AirSeva — 15-Second Seamless Animated Overview Banner" width="100%" />
-  </p>
-</details>
+<p align="center">
+  <img src="docs/assets/airseva_hero_animated.gif" alt="AirSeva — 15-Second Seamless Animated Overview Banner" width="100%" />
+</p>
 
 *Additional references: **[Storyboard](airseva_storyboard.md)** · **[Demo Walkthrough Script](docs/DEMO_VIDEO_WALKTHROUGH.md)** · **[Animation Rendering Guide](docs/animation_src/RENDER_INSTRUCTIONS.md)**.*
+
+</details>
 
 ---
 
