@@ -1,0 +1,4103 @@
+{
+  "model_version": "airseva-v2.0",
+  "environment_capabilities": {
+    "catboost": "available",
+    "xgboost": "unavailable ()",
+    "lightgbm": "unavailable (OpenMP libomp missing on host runtime)"
+  },
+  "dataset": {
+    "raw_audit": {
+      "total_raw_rows": 29531,
+      "valid_aqi_rows": 24850,
+      "dropped_missing_aqi_rows": 4681,
+      "aqi_above_500_count": 543,
+      "max_raw_aqi": 2049.0,
+      "cap_policy": "Consistent CPCB NAQI [0, 500] capping applied uniformly across training targets, lag inputs, evaluation, and live inference."
+    },
+    "aligned_records": 22924,
+    "cities_count": 26,
+    "train_samples": 12102,
+    "val_samples": 4750,
+    "val_opt_samples": 2450,
+    "val_cal_samples": 2300,
+    "test_samples": 6038,
+    "splits": {
+      "train_end": "2018-12-30",
+      "val_range": [
+        "2019-01-01",
+        "2019-09-29"
+      ],
+      "test_start": "2019-10-01"
+    }
+  },
+  "reproduced_v2_benchmark": {
+    "classification_general_accuracy_pct": 88.57,
+    "classification_sensitive_hr_recall_pct": 89.89,
+    "regression_r2": 0.9095,
+    "regression_rmse": 27.59
+  },
+  "walk_forward_cv": [
+    {
+      "accuracy": 80.95,
+      "balanced_accuracy": 81.24,
+      "macro_f1": 81.69,
+      "weighted_f1": 81.05,
+      "macro_precision": 82.42,
+      "macro_recall": 81.24,
+      "high_risk_precision": 86.45,
+      "high_risk_recall": 83.17,
+      "high_risk_f1": 84.78,
+      "high_risk_fnr": 16.83,
+      "high_risk_fpr": 3.47,
+      "roc_auc_macro_ovr": null,
+      "brier_score": null,
+      "fold": "2017 Fold",
+      "train_n": 3958,
+      "eval_n": 2882,
+      "imputation_fit_only_on_fold_train": true
+    },
+    {
+      "accuracy": 86.53,
+      "balanced_accuracy": 86.71,
+      "macro_f1": 86.75,
+      "weighted_f1": 86.53,
+      "macro_precision": 86.84,
+      "macro_recall": 86.71,
+      "high_risk_precision": 86.8,
+      "high_risk_recall": 88.25,
+      "high_risk_f1": 87.52,
+      "high_risk_fnr": 11.75,
+      "high_risk_fpr": 2.79,
+      "roc_auc_macro_ovr": null,
+      "brier_score": null,
+      "fold": "2018 Fold",
+      "train_n": 6847,
+      "eval_n": 5242,
+      "imputation_fit_only_on_fold_train": true
+    },
+    {
+      "accuracy": 86.44,
+      "balanced_accuracy": 86.1,
+      "macro_f1": 86.22,
+      "weighted_f1": 86.43,
+      "macro_precision": 86.36,
+      "macro_recall": 86.1,
+      "high_risk_precision": 86.21,
+      "high_risk_recall": 85.17,
+      "high_risk_f1": 85.69,
+      "high_risk_fnr": 14.83,
+      "high_risk_fpr": 1.6,
+      "roc_auc_macro_ovr": null,
+      "brier_score": null,
+      "fold": "2019 Val Fold",
+      "train_n": 12102,
+      "eval_n": 4750,
+      "imputation_fit_only_on_fold_train": true
+    }
+  ],
+  "classification_comparison": [
+    {
+      "model": "Persistence Baseline (Today -> Tomorrow)",
+      "accuracy": 86.4,
+      "balanced_accuracy": 84.16,
+      "macro_f1": 84.16,
+      "weighted_f1": 86.4,
+      "macro_precision": 84.16,
+      "macro_recall": 84.16,
+      "high_risk_precision": 78.71,
+      "high_risk_recall": 78.71,
+      "high_risk_f1": 78.71,
+      "high_risk_fnr": 21.29,
+      "high_risk_fpr": 1.78,
+      "roc_auc_macro_ovr": null,
+      "brier_score": null
+    },
+    {
+      "model": "V1 Baseline (Pollutants-Only GB)",
+      "accuracy": 87.41,
+      "balanced_accuracy": 85.18,
+      "macro_f1": 85.91,
+      "weighted_f1": 87.41,
+      "macro_precision": 86.72,
+      "macro_recall": 85.18,
+      "high_risk_precision": 85.25,
+      "high_risk_recall": 79.57,
+      "high_risk_f1": 82.31,
+      "high_risk_fnr": 20.43,
+      "high_risk_fpr": 1.15,
+      "roc_auc_macro_ovr": 0.9675,
+      "brier_score": 0.1832
+    },
+    {
+      "model": "Random Forest Classifier",
+      "accuracy": 87.63,
+      "balanced_accuracy": 85.58,
+      "macro_f1": 85.84,
+      "weighted_f1": 87.64,
+      "macro_precision": 86.13,
+      "macro_recall": 85.58,
+      "high_risk_precision": 82.56,
+      "high_risk_recall": 80.43,
+      "high_risk_f1": 81.48,
+      "high_risk_fnr": 19.57,
+      "high_risk_fpr": 1.42,
+      "roc_auc_macro_ovr": 0.9693,
+      "brier_score": 0.1841
+    },
+    {
+      "model": "Gradient Boosting Classifier",
+      "accuracy": 88.34,
+      "balanced_accuracy": 86.26,
+      "macro_f1": 86.99,
+      "weighted_f1": 88.34,
+      "macro_precision": 87.79,
+      "macro_recall": 86.26,
+      "high_risk_precision": 86.67,
+      "high_risk_recall": 81.08,
+      "high_risk_f1": 83.78,
+      "high_risk_fnr": 18.92,
+      "high_risk_fpr": 1.04,
+      "roc_auc_macro_ovr": 0.9722,
+      "brier_score": 0.1688
+    },
+    {
+      "model": "HistGradientBoosting Classifier",
+      "accuracy": 88.61,
+      "balanced_accuracy": 86.21,
+      "macro_f1": 87.01,
+      "weighted_f1": 88.6,
+      "macro_precision": 87.89,
+      "macro_recall": 86.21,
+      "high_risk_precision": 86.34,
+      "high_risk_recall": 80.22,
+      "high_risk_f1": 83.17,
+      "high_risk_fnr": 19.78,
+      "high_risk_fpr": 1.06,
+      "roc_auc_macro_ovr": 0.9734,
+      "brier_score": 0.1648
+    },
+    {
+      "model": "CatBoost Classifier",
+      "accuracy": 88.54,
+      "balanced_accuracy": 86.38,
+      "macro_f1": 86.77,
+      "weighted_f1": 88.53,
+      "macro_precision": 87.17,
+      "macro_recall": 86.38,
+      "high_risk_precision": 83.96,
+      "high_risk_recall": 81.08,
+      "high_risk_f1": 82.49,
+      "high_risk_fnr": 18.92,
+      "high_risk_fpr": 1.29,
+      "roc_auc_macro_ovr": 0.9732,
+      "brier_score": 0.1647
+    },
+    {
+      "model": "Benchmark Blend (0.6 GB + 0.4 HistGB, t=0.50)",
+      "accuracy": 88.61,
+      "balanced_accuracy": 86.45,
+      "macro_f1": 87.23,
+      "weighted_f1": 88.6,
+      "macro_precision": 88.09,
+      "macro_recall": 86.45,
+      "high_risk_precision": 87.07,
+      "high_risk_recall": 81.08,
+      "high_risk_f1": 83.96,
+      "high_risk_fnr": 18.92,
+      "high_risk_fpr": 1.0,
+      "roc_auc_macro_ovr": 0.9735,
+      "brier_score": 0.1649
+    },
+    {
+      "model": "Air Seva Disjoint Val-Opt \u2014 General (t=0.55)",
+      "accuracy": 88.57,
+      "balanced_accuracy": 85.59,
+      "macro_f1": 86.77,
+      "weighted_f1": 88.55,
+      "macro_precision": 88.12,
+      "macro_recall": 85.59,
+      "high_risk_precision": 87.26,
+      "high_risk_recall": 78.06,
+      "high_risk_f1": 82.41,
+      "high_risk_fnr": 21.94,
+      "high_risk_fpr": 0.95,
+      "roc_auc_macro_ovr": 0.9738,
+      "brier_score": 0.1635
+    },
+    {
+      "model": "Air Seva Disjoint Val-Opt \u2014 Sensitive (t=0.3)",
+      "accuracy": 88.26,
+      "balanced_accuracy": 88.53,
+      "macro_f1": 86.65,
+      "weighted_f1": 88.28,
+      "macro_precision": 85.11,
+      "macro_recall": 88.53,
+      "high_risk_precision": 76.8,
+      "high_risk_recall": 89.68,
+      "high_risk_f1": 82.74,
+      "high_risk_fnr": 10.32,
+      "high_risk_fpr": 2.26,
+      "roc_auc_macro_ovr": 0.9738,
+      "brier_score": 0.1635
+    },
+    {
+      "model": "Air Seva Ensemble \u2014 General (t=0.45)",
+      "accuracy": 88.57,
+      "balanced_accuracy": 87.06,
+      "macro_f1": 86.99,
+      "weighted_f1": 88.57,
+      "macro_precision": 86.92,
+      "macro_recall": 87.06,
+      "high_risk_precision": 82.91,
+      "high_risk_recall": 83.44,
+      "high_risk_f1": 83.17,
+      "high_risk_fnr": 16.56,
+      "high_risk_fpr": 1.44,
+      "roc_auc_macro_ovr": 0.974,
+      "brier_score": 0.1628
+    },
+    {
+      "model": "Air Seva Ensemble \u2014 Sensitive (t=0.3)",
+      "accuracy": 88.31,
+      "balanced_accuracy": 88.62,
+      "macro_f1": 86.71,
+      "weighted_f1": 88.33,
+      "macro_precision": 85.16,
+      "macro_recall": 88.62,
+      "high_risk_precision": 76.84,
+      "high_risk_recall": 89.89,
+      "high_risk_f1": 82.85,
+      "high_risk_fnr": 10.11,
+      "high_risk_fpr": 2.26,
+      "roc_auc_macro_ovr": 0.974,
+      "brier_score": 0.1628
+    }
+  ],
+  "classification_ensemble_weights": {
+    "gb": 0.2,
+    "hgb": 0.3,
+    "catboost": 0.5
+  },
+  "disjoint_val_opt_classification_weights": {
+    "gb": 0.4,
+    "hgb": 0.2,
+    "catboost": 0.4
+  },
+  "classification_weight_sweep_top15": [
+    {
+      "gb": 0.3,
+      "hgb": 0.3,
+      "catboost": 0.4,
+      "val_log_loss": 0.3061,
+      "val_macro_f1": 87.23
+    },
+    {
+      "gb": 0.4,
+      "hgb": 0.2,
+      "catboost": 0.4,
+      "val_log_loss": 0.3061,
+      "val_macro_f1": 87.32
+    },
+    {
+      "gb": 0.3,
+      "hgb": 0.2,
+      "catboost": 0.5,
+      "val_log_loss": 0.3062,
+      "val_macro_f1": 87.16
+    },
+    {
+      "gb": 0.4,
+      "hgb": 0.3,
+      "catboost": 0.3,
+      "val_log_loss": 0.3062,
+      "val_macro_f1": 87.28
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.3,
+      "catboost": 0.5,
+      "val_log_loss": 0.3063,
+      "val_macro_f1": 87.32
+    },
+    {
+      "gb": 0.4,
+      "hgb": 0.1,
+      "catboost": 0.5,
+      "val_log_loss": 0.3063,
+      "val_macro_f1": 87.23
+    },
+    {
+      "gb": 0.5,
+      "hgb": 0.1,
+      "catboost": 0.4,
+      "val_log_loss": 0.3063,
+      "val_macro_f1": 87.35
+    },
+    {
+      "gb": 0.5,
+      "hgb": 0.2,
+      "catboost": 0.3,
+      "val_log_loss": 0.3063,
+      "val_macro_f1": 87.18
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.4,
+      "catboost": 0.4,
+      "val_log_loss": 0.3064,
+      "val_macro_f1": 87.29
+    },
+    {
+      "gb": 0.3,
+      "hgb": 0.4,
+      "catboost": 0.3,
+      "val_log_loss": 0.3064,
+      "val_macro_f1": 87.29
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.2,
+      "catboost": 0.6,
+      "val_log_loss": 0.3065,
+      "val_macro_f1": 87.21
+    },
+    {
+      "gb": 0.5,
+      "hgb": 0.3,
+      "catboost": 0.2,
+      "val_log_loss": 0.3065,
+      "val_macro_f1": 87.26
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.4,
+      "catboost": 0.5,
+      "val_log_loss": 0.3066,
+      "val_macro_f1": 87.28
+    },
+    {
+      "gb": 0.3,
+      "hgb": 0.1,
+      "catboost": 0.6,
+      "val_log_loss": 0.3066,
+      "val_macro_f1": 87.08
+    },
+    {
+      "gb": 0.6,
+      "hgb": 0.1,
+      "catboost": 0.3,
+      "val_log_loss": 0.3066,
+      "val_macro_f1": 87.26
+    }
+  ],
+  "threshold_optimization": {
+    "candidate_sweep": [
+      {
+        "accuracy": 85.85,
+        "balanced_accuracy": 88.25,
+        "macro_f1": 85.44,
+        "weighted_f1": 85.84,
+        "macro_precision": 83.46,
+        "macro_recall": 88.25,
+        "high_risk_precision": 75.68,
+        "high_risk_recall": 95.39,
+        "high_risk_f1": 84.4,
+        "high_risk_fnr": 4.61,
+        "high_risk_fpr": 3.6,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.2
+      },
+      {
+        "accuracy": 86.32,
+        "balanced_accuracy": 88.34,
+        "macro_f1": 86.18,
+        "weighted_f1": 86.29,
+        "macro_precision": 84.53,
+        "macro_recall": 88.34,
+        "high_risk_precision": 78.89,
+        "high_risk_recall": 94.39,
+        "high_risk_f1": 85.95,
+        "high_risk_fnr": 5.61,
+        "high_risk_fpr": 2.96,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.25
+      },
+      {
+        "accuracy": 86.51,
+        "balanced_accuracy": 87.98,
+        "macro_f1": 86.45,
+        "weighted_f1": 86.49,
+        "macro_precision": 85.18,
+        "macro_recall": 87.98,
+        "high_risk_precision": 81.16,
+        "high_risk_recall": 92.38,
+        "high_risk_f1": 86.41,
+        "high_risk_fnr": 7.62,
+        "high_risk_fpr": 2.52,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.3
+      },
+      {
+        "accuracy": 86.65,
+        "balanced_accuracy": 87.58,
+        "macro_f1": 86.65,
+        "weighted_f1": 86.64,
+        "macro_precision": 85.81,
+        "macro_recall": 87.58,
+        "high_risk_precision": 83.36,
+        "high_risk_recall": 90.38,
+        "high_risk_f1": 86.73,
+        "high_risk_fnr": 9.62,
+        "high_risk_fpr": 2.12,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.35
+      },
+      {
+        "accuracy": 86.63,
+        "balanced_accuracy": 87.16,
+        "macro_f1": 86.56,
+        "weighted_f1": 86.62,
+        "macro_precision": 86.0,
+        "macro_recall": 87.16,
+        "high_risk_precision": 84.22,
+        "high_risk_recall": 88.78,
+        "high_risk_f1": 86.44,
+        "high_risk_fnr": 11.22,
+        "high_risk_fpr": 1.95,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.4
+      },
+      {
+        "accuracy": 86.69,
+        "balanced_accuracy": 87.05,
+        "macro_f1": 86.65,
+        "weighted_f1": 86.69,
+        "macro_precision": 86.27,
+        "macro_recall": 87.05,
+        "high_risk_precision": 85.11,
+        "high_risk_recall": 88.18,
+        "high_risk_f1": 86.61,
+        "high_risk_fnr": 11.82,
+        "high_risk_fpr": 1.81,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.42
+      },
+      {
+        "accuracy": 86.84,
+        "balanced_accuracy": 87.06,
+        "macro_f1": 86.9,
+        "weighted_f1": 86.84,
+        "macro_precision": 86.75,
+        "macro_recall": 87.06,
+        "high_risk_precision": 86.56,
+        "high_risk_recall": 87.78,
+        "high_risk_f1": 87.16,
+        "high_risk_fnr": 12.22,
+        "high_risk_fpr": 1.6,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.45
+      },
+      {
+        "accuracy": 86.82,
+        "balanced_accuracy": 86.49,
+        "macro_f1": 86.8,
+        "weighted_f1": 86.82,
+        "macro_precision": 87.12,
+        "macro_recall": 86.49,
+        "high_risk_precision": 88.04,
+        "high_risk_recall": 85.57,
+        "high_risk_f1": 86.79,
+        "high_risk_fnr": 14.43,
+        "high_risk_fpr": 1.36,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": 86.84,
+        "balanced_accuracy": 86.15,
+        "macro_f1": 86.79,
+        "weighted_f1": 86.84,
+        "macro_precision": 87.48,
+        "macro_recall": 86.15,
+        "high_risk_precision": 89.36,
+        "high_risk_recall": 84.17,
+        "high_risk_f1": 86.69,
+        "high_risk_fnr": 15.83,
+        "high_risk_fpr": 1.18,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.55
+      },
+      {
+        "accuracy": 86.8,
+        "balanced_accuracy": 85.76,
+        "macro_f1": 86.66,
+        "weighted_f1": 86.8,
+        "macro_precision": 87.67,
+        "macro_recall": 85.76,
+        "high_risk_precision": 90.17,
+        "high_risk_recall": 82.77,
+        "high_risk_f1": 86.31,
+        "high_risk_fnr": 17.23,
+        "high_risk_fpr": 1.06,
+        "roc_auc_macro_ovr": 0.9652,
+        "brier_score": 0.1914,
+        "threshold": 0.6
+      }
+    ],
+    "selected": {
+      "general": 0.45,
+      "sensitive": 0.3
+    },
+    "selection_rationale": {
+      "general": "Selected t=0.45 optimizing Validation Accuracy (86.84%), Macro F1 (86.9%) & High-Risk F1 (87.16%).",
+      "sensitive": "Selected t=0.3 maximizing Validation High-Risk Recall (92.38%) with High-Risk Precision >= 80% (81.16%)."
+    }
+  },
+  "disjoint_threshold_optimization": {
+    "candidate_sweep": [
+      {
+        "accuracy": 86.33,
+        "balanced_accuracy": 88.47,
+        "macro_f1": 85.65,
+        "weighted_f1": 86.33,
+        "macro_precision": 83.73,
+        "macro_recall": 88.47,
+        "high_risk_precision": 74.65,
+        "high_risk_recall": 94.98,
+        "high_risk_f1": 83.6,
+        "high_risk_fnr": 5.02,
+        "high_risk_fpr": 4.15,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.2
+      },
+      {
+        "accuracy": 86.9,
+        "balanced_accuracy": 88.63,
+        "macro_f1": 86.51,
+        "weighted_f1": 86.89,
+        "macro_precision": 84.9,
+        "macro_recall": 88.63,
+        "high_risk_precision": 78.21,
+        "high_risk_recall": 93.91,
+        "high_risk_f1": 85.34,
+        "high_risk_fnr": 6.09,
+        "high_risk_fpr": 3.36,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.25
+      },
+      {
+        "accuracy": 87.1,
+        "balanced_accuracy": 88.34,
+        "macro_f1": 86.78,
+        "weighted_f1": 87.1,
+        "macro_precision": 85.5,
+        "macro_recall": 88.34,
+        "high_risk_precision": 80.31,
+        "high_risk_recall": 92.11,
+        "high_risk_f1": 85.81,
+        "high_risk_fnr": 7.89,
+        "high_risk_fpr": 2.9,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.3
+      },
+      {
+        "accuracy": 87.43,
+        "balanced_accuracy": 88.23,
+        "macro_f1": 87.27,
+        "weighted_f1": 87.42,
+        "macro_precision": 86.41,
+        "macro_recall": 88.23,
+        "high_risk_precision": 83.22,
+        "high_risk_recall": 90.68,
+        "high_risk_f1": 86.79,
+        "high_risk_fnr": 9.32,
+        "high_risk_fpr": 2.35,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.35
+      },
+      {
+        "accuracy": 87.51,
+        "balanced_accuracy": 88.03,
+        "macro_f1": 87.37,
+        "weighted_f1": 87.51,
+        "macro_precision": 86.76,
+        "macro_recall": 88.03,
+        "high_risk_precision": 84.46,
+        "high_risk_recall": 89.61,
+        "high_risk_f1": 86.96,
+        "high_risk_fnr": 10.39,
+        "high_risk_fpr": 2.12,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.4
+      },
+      {
+        "accuracy": 87.55,
+        "balanced_accuracy": 87.97,
+        "macro_f1": 87.43,
+        "weighted_f1": 87.55,
+        "macro_precision": 86.92,
+        "macro_recall": 87.97,
+        "high_risk_precision": 84.98,
+        "high_risk_recall": 89.25,
+        "high_risk_f1": 87.06,
+        "high_risk_fnr": 10.75,
+        "high_risk_fpr": 2.03,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.42
+      },
+      {
+        "accuracy": 87.43,
+        "balanced_accuracy": 87.43,
+        "macro_f1": 87.16,
+        "weighted_f1": 87.43,
+        "macro_precision": 86.91,
+        "macro_recall": 87.43,
+        "high_risk_precision": 85.31,
+        "high_risk_recall": 87.46,
+        "high_risk_f1": 86.37,
+        "high_risk_fnr": 12.54,
+        "high_risk_fpr": 1.93,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.45
+      },
+      {
+        "accuracy": 87.59,
+        "balanced_accuracy": 87.2,
+        "macro_f1": 87.39,
+        "weighted_f1": 87.59,
+        "macro_precision": 87.59,
+        "macro_recall": 87.2,
+        "high_risk_precision": 87.59,
+        "high_risk_recall": 86.02,
+        "high_risk_f1": 86.8,
+        "high_risk_fnr": 13.98,
+        "high_risk_fpr": 1.57,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": 87.67,
+        "balanced_accuracy": 87.09,
+        "macro_f1": 87.51,
+        "weighted_f1": 87.68,
+        "macro_precision": 87.96,
+        "macro_recall": 87.09,
+        "high_risk_precision": 88.81,
+        "high_risk_recall": 85.3,
+        "high_risk_f1": 87.02,
+        "high_risk_fnr": 14.7,
+        "high_risk_fpr": 1.38,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.55
+      },
+      {
+        "accuracy": 87.43,
+        "balanced_accuracy": 86.37,
+        "macro_f1": 87.02,
+        "weighted_f1": 87.43,
+        "macro_precision": 87.72,
+        "macro_recall": 86.37,
+        "high_risk_precision": 88.55,
+        "high_risk_recall": 83.15,
+        "high_risk_f1": 85.77,
+        "high_risk_fnr": 16.85,
+        "high_risk_fpr": 1.38,
+        "roc_auc_macro_ovr": 0.9674,
+        "brier_score": 0.1856,
+        "threshold": 0.6
+      }
+    ],
+    "selected": {
+      "general": 0.55,
+      "sensitive": 0.3
+    },
+    "selection_rationale": {
+      "general": "Selected t=0.55 optimizing Validation Accuracy (87.67%), Macro F1 (87.51%) & High-Risk F1 (87.02%).",
+      "sensitive": "Selected t=0.3 maximizing Validation High-Risk Recall (92.11%) with High-Risk Precision >= 80% (80.31%)."
+    }
+  },
+  "confusion_matrix_general": [
+    [
+      2692,
+      266,
+      0
+    ],
+    [
+      267,
+      2268,
+      80
+    ],
+    [
+      1,
+      76,
+      388
+    ]
+  ],
+  "confusion_matrix_sensitive": [
+    [
+      2692,
+      266,
+      0
+    ],
+    [
+      267,
+      2222,
+      126
+    ],
+    [
+      1,
+      46,
+      418
+    ]
+  ],
+  "regression_comparison": [
+    {
+      "model": "Persistence Baseline (Today AQI)",
+      "mae": 21.51,
+      "mse": 1363.43,
+      "rmse": 36.92,
+      "medae": 11.0,
+      "r2": 0.838,
+      "skill_vs_persistence_pct": 0.0
+    },
+    {
+      "model": "Random Forest Regressor",
+      "mae": 17.67,
+      "mse": 788.32,
+      "rmse": 28.08,
+      "medae": 10.88,
+      "r2": 0.9063,
+      "skill_vs_persistence_pct": 23.96
+    },
+    {
+      "model": "Gradient Boosting Regressor",
+      "mae": 18.74,
+      "mse": 859.67,
+      "rmse": 29.32,
+      "medae": 11.57,
+      "r2": 0.8979,
+      "skill_vs_persistence_pct": 20.59
+    },
+    {
+      "model": "HistGradientBoosting Regressor",
+      "mae": 17.62,
+      "mse": 763.19,
+      "rmse": 27.63,
+      "medae": 11.23,
+      "r2": 0.9093,
+      "skill_vs_persistence_pct": 25.18
+    },
+    {
+      "model": "CatBoost Regressor",
+      "mae": 18.19,
+      "mse": 804.22,
+      "rmse": 28.36,
+      "medae": 11.65,
+      "r2": 0.9044,
+      "skill_vs_persistence_pct": 23.2
+    },
+    {
+      "model": "Benchmark Blend (0.6 GBR + 0.4 HistGBR)",
+      "mae": 18.16,
+      "mse": 804.04,
+      "rmse": 28.36,
+      "medae": 11.44,
+      "r2": 0.9045,
+      "skill_vs_persistence_pct": 23.21
+    },
+    {
+      "model": "Disjoint Val-Opt Blend",
+      "mae": 17.64,
+      "mse": 762.24,
+      "rmse": 27.61,
+      "medae": 11.29,
+      "r2": 0.9094,
+      "skill_vs_persistence_pct": 25.23
+    },
+    {
+      "model": "Air Seva Optimized Ensemble",
+      "mae": 17.62,
+      "mse": 761.3,
+      "rmse": 27.59,
+      "medae": 11.25,
+      "r2": 0.9095,
+      "skill_vs_persistence_pct": 25.28
+    }
+  ],
+  "regression_ensemble_weights": {
+    "gb": 0.0,
+    "hgb": 0.8,
+    "catboost": 0.2
+  },
+  "disjoint_val_opt_regression_weights": {
+    "gb": 0.0,
+    "hgb": 0.7,
+    "catboost": 0.3
+  },
+  "regression_weight_sweep_top15": [
+    {
+      "gb": 0.0,
+      "hgb": 0.7,
+      "catboost": 0.3,
+      "val_rmse": 29.558,
+      "val_mae": 18.231
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.7,
+      "catboost": 0.2,
+      "val_rmse": 29.559,
+      "val_mae": 18.235
+    },
+    {
+      "gb": 0.0,
+      "hgb": 0.8,
+      "catboost": 0.2,
+      "val_rmse": 29.564,
+      "val_mae": 18.235
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.6,
+      "catboost": 0.3,
+      "val_rmse": 29.569,
+      "val_mae": 18.237
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.8,
+      "catboost": 0.1,
+      "val_rmse": 29.575,
+      "val_mae": 18.253
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.7,
+      "catboost": 0.1,
+      "val_rmse": 29.576,
+      "val_mae": 18.256
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.6,
+      "catboost": 0.2,
+      "val_rmse": 29.577,
+      "val_mae": 18.246
+    },
+    {
+      "gb": 0.0,
+      "hgb": 0.6,
+      "catboost": 0.4,
+      "val_rmse": 29.579,
+      "val_mae": 18.244
+    },
+    {
+      "gb": 0.0,
+      "hgb": 0.9,
+      "catboost": 0.1,
+      "val_rmse": 29.597,
+      "val_mae": 18.267
+    },
+    {
+      "gb": 0.3,
+      "hgb": 0.6,
+      "catboost": 0.1,
+      "val_rmse": 29.601,
+      "val_mae": 18.271
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.8,
+      "catboost": 0.0,
+      "val_rmse": 29.602,
+      "val_mae": 18.282
+    },
+    {
+      "gb": 0.2,
+      "hgb": 0.5,
+      "catboost": 0.3,
+      "val_rmse": 29.604,
+      "val_mae": 18.254
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.5,
+      "catboost": 0.4,
+      "val_rmse": 29.607,
+      "val_mae": 18.256
+    },
+    {
+      "gb": 0.3,
+      "hgb": 0.7,
+      "catboost": 0.0,
+      "val_rmse": 29.61,
+      "val_mae": 18.287
+    },
+    {
+      "gb": 0.1,
+      "hgb": 0.9,
+      "catboost": 0.0,
+      "val_rmse": 29.617,
+      "val_mae": 18.292
+    }
+  ],
+  "conformal_uncertainty": {
+    "calibration_samples": 2300,
+    "method": "Split-Conformal Locally-Weighted (Calibrated on Strictly Disjoint Val-Cal)",
+    "nominal_80": {
+      "target_coverage_pct": 80.0,
+      "empirical_test_coverage_pct": 80.18,
+      "average_width_aqi": 53.05,
+      "high_pollution_coverage_pct": 76.41,
+      "high_pollution_samples": 1030,
+      "winter_coverage_pct": 78.4,
+      "monsoon_coverage_pct": 81.55,
+      "city_coverage": {
+        "Ahmedabad": 67.7,
+        "Aizawl": 25.0,
+        "Amaravati": 77.3,
+        "Amritsar": 71.6,
+        "Bengaluru": 97.1,
+        "Bhopal": 80.5,
+        "Brajrajnagar": 79.5,
+        "Chandigarh": 73.1,
+        "Chennai": 83.9,
+        "Coimbatore": 87.9,
+        "Delhi": 79.9,
+        "Ernakulam": 97.7,
+        "Gurugram": 78.8,
+        "Guwahati": 69.3,
+        "Hyderabad": 91.2,
+        "Jaipur": 89.4,
+        "Jorapokhar": 75.2,
+        "Kochi": 90.2,
+        "Kolkata": 75.5,
+        "Lucknow": 78.8,
+        "Mumbai": 88.0,
+        "Patna": 84.1,
+        "Shillong": 63.8,
+        "Talcher": 81.0,
+        "Thiruvananthapuram": 96.0,
+        "Visakhapatnam": 70.1
+      }
+    },
+    "nominal_90": {
+      "target_coverage_pct": 90.0,
+      "empirical_test_coverage_pct": 90.53,
+      "average_width_aqi": 75.45,
+      "high_pollution_coverage_pct": 87.57,
+      "high_pollution_samples": 1030,
+      "winter_coverage_pct": 89.79,
+      "monsoon_coverage_pct": 90.41,
+      "city_coverage": {
+        "Ahmedabad": 78.6,
+        "Aizawl": 35.0,
+        "Amaravati": 93.5,
+        "Amritsar": 81.6,
+        "Bengaluru": 99.3,
+        "Bhopal": 89.8,
+        "Brajrajnagar": 88.5,
+        "Chandigarh": 90.3,
+        "Chennai": 94.2,
+        "Coimbatore": 95.5,
+        "Delhi": 91.6,
+        "Ernakulam": 98.5,
+        "Gurugram": 90.5,
+        "Guwahati": 84.4,
+        "Hyderabad": 97.8,
+        "Jaipur": 96.4,
+        "Jorapokhar": 92.5,
+        "Kochi": 96.5,
+        "Kolkata": 89.8,
+        "Lucknow": 90.9,
+        "Mumbai": 95.3,
+        "Patna": 93.2,
+        "Shillong": 79.4,
+        "Talcher": 90.8,
+        "Thiruvananthapuram": 97.8,
+        "Visakhapatnam": 87.2
+      }
+    },
+    "val_opt_samples": 2450,
+    "val_cal_samples": 2300,
+    "overlap_samples": 0
+  },
+  "shap_global_top20": [
+    {
+      "feature": "AQI",
+      "mean_abs_shap": 44.027,
+      "share_pct": 36.91,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "PM2.5",
+      "mean_abs_shap": 20.8085,
+      "share_pct": 17.45,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "AQI_roll_7D",
+      "mean_abs_shap": 10.2909,
+      "share_pct": 8.63,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "PM10",
+      "mean_abs_shap": 5.4807,
+      "share_pct": 4.6,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "CO",
+      "mean_abs_shap": 4.7887,
+      "share_pct": 4.02,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "AQI_roll_3D",
+      "mean_abs_shap": 2.8371,
+      "share_pct": 2.38,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "PM25_lag_1",
+      "mean_abs_shap": 2.3984,
+      "share_pct": 2.01,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "wind_diff_1d",
+      "mean_abs_shap": 2.363,
+      "share_pct": 1.98,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "precipitation_sum",
+      "mean_abs_shap": 1.8373,
+      "share_pct": 1.54,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "AQI_lag_7",
+      "mean_abs_shap": 1.7275,
+      "share_pct": 1.45,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "wind_dir_sin",
+      "mean_abs_shap": 1.6882,
+      "share_pct": 1.42,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "wind_speed_10m_max",
+      "mean_abs_shap": 1.5551,
+      "share_pct": 1.3,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "AQI_lag_1",
+      "mean_abs_shap": 1.3811,
+      "share_pct": 1.16,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "Combustion_Proxy",
+      "mean_abs_shap": 1.3108,
+      "share_pct": 1.1,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "temp_diff_1d",
+      "mean_abs_shap": 1.1539,
+      "share_pct": 0.97,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "wind_gusts_10m_max",
+      "mean_abs_shap": 1.1536,
+      "share_pct": 0.97,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "AQI_lag_2",
+      "mean_abs_shap": 1.097,
+      "share_pct": 0.92,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "surface_pressure_mean",
+      "mean_abs_shap": 1.0459,
+      "share_pct": 0.88,
+      "modality": "meteorology"
+    },
+    {
+      "feature": "PM25_roll_3D",
+      "mean_abs_shap": 0.8994,
+      "share_pct": 0.75,
+      "modality": "pollutant_or_lag"
+    },
+    {
+      "feature": "O3",
+      "mean_abs_shap": 0.8399,
+      "share_pct": 0.7,
+      "modality": "pollutant_or_lag"
+    }
+  ],
+  "shap_ensemble_audit": {
+    "ensemble_components": "hgb:0.8, catboost:0.2",
+    "active_weights": {
+      "hgb": 0.8,
+      "catboost": 0.2
+    },
+    "base_expected_aqi": 182.49,
+    "max_additivity_error_aqi": 0.0,
+    "samples_explained": 400
+  },
+  "shap_classifier_high_risk": {
+    "target_class": "High-Risk Tier (>=301 AQI)",
+    "covered_tree_weight_pct": 80.0,
+    "covered_components": "hgb:0.3, catboost:0.5",
+    "excluded_non_tree_components": [
+      {
+        "model": "gb",
+        "weight": 0.2,
+        "reason": "GradientBoostingClassifier is only supported for binary classification right now"
+      }
+    ],
+    "top15": [
+      {
+        "feature": "AQI",
+        "mean_abs_shap": 0.6923,
+        "share_pct": 24.62,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "PM2.5",
+        "mean_abs_shap": 0.5166,
+        "share_pct": 18.37,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "PM10",
+        "mean_abs_shap": 0.1901,
+        "share_pct": 6.76,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_roll_7D",
+        "mean_abs_shap": 0.167,
+        "share_pct": 5.94,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_roll_3D",
+        "mean_abs_shap": 0.1291,
+        "share_pct": 4.59,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "CO",
+        "mean_abs_shap": 0.1278,
+        "share_pct": 4.55,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_lag_3",
+        "mean_abs_shap": 0.0866,
+        "share_pct": 3.08,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_lag_7",
+        "mean_abs_shap": 0.0654,
+        "share_pct": 2.33,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_lag_1",
+        "mean_abs_shap": 0.0631,
+        "share_pct": 2.25,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "AQI_lag_2",
+        "mean_abs_shap": 0.056,
+        "share_pct": 1.99,
+        "modality": "pollutant_or_lag"
+      },
+      {
+        "feature": "wind_dir_sin",
+        "mean_abs_shap": 0.0552,
+        "share_pct": 1.96,
+        "modality": "meteorology"
+      },
+      {
+        "feature": "dew_point_2m_mean",
+        "mean_abs_shap": 0.0417,
+        "share_pct": 1.48,
+        "modality": "meteorology"
+      },
+      {
+        "feature": "wind_gusts_10m_max",
+        "mean_abs_shap": 0.0394,
+        "share_pct": 1.4,
+        "modality": "meteorology"
+      },
+      {
+        "feature": "wind_diff_1d",
+        "mean_abs_shap": 0.0393,
+        "share_pct": 1.4,
+        "modality": "meteorology"
+      },
+      {
+        "feature": "Combustion_Proxy",
+        "mean_abs_shap": 0.0391,
+        "share_pct": 1.39,
+        "modality": "pollutant_or_lag"
+      }
+    ]
+  },
+  "pollutant_forecasters": {
+    "PM2.5": {
+      "selected_strategy": "blend_hgb_cb",
+      "train_samples": 11709,
+      "val_samples": 2402,
+      "test_samples": 5964,
+      "val_rmse_selected": 17.523,
+      "val_rmse_persistence": 20.515,
+      "mae": 12.48,
+      "rmse": 20.26,
+      "persistence_rmse": 21.78,
+      "r2": 0.8217,
+      "skill_vs_persistence_pct": 6.99,
+      "unit": "ug/m3",
+      "validation_candidates": [
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 17.523,
+          "val_mae": 11.268
+        },
+        {
+          "candidate": "catboost",
+          "val_rmse": 17.553,
+          "val_mae": 11.328
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 17.856,
+          "val_mae": 11.427
+        },
+        {
+          "candidate": "persistence",
+          "val_rmse": 20.515,
+          "val_mae": 12.024
+        }
+      ]
+    },
+    "PM10": {
+      "selected_strategy": "catboost",
+      "train_samples": 6888,
+      "val_samples": 1990,
+      "test_samples": 5596,
+      "val_rmse_selected": 37.091,
+      "val_rmse_persistence": 42.198,
+      "mae": 22.66,
+      "rmse": 33.83,
+      "persistence_rmse": 36.25,
+      "r2": 0.7836,
+      "skill_vs_persistence_pct": 6.7,
+      "unit": "ug/m3",
+      "validation_candidates": [
+        {
+          "candidate": "catboost",
+          "val_rmse": 37.091,
+          "val_mae": 23.037
+        },
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 37.257,
+          "val_mae": 23.01
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 38.075,
+          "val_mae": 23.381
+        },
+        {
+          "candidate": "persistence",
+          "val_rmse": 42.198,
+          "val_mae": 24.286
+        }
+      ]
+    },
+    "NO2": {
+      "selected_strategy": "catboost",
+      "train_samples": 11965,
+      "val_samples": 2414,
+      "test_samples": 5898,
+      "val_rmse_selected": 12.229,
+      "val_rmse_persistence": 12.811,
+      "mae": 4.55,
+      "rmse": 7.8,
+      "persistence_rmse": 7.28,
+      "r2": 0.8703,
+      "skill_vs_persistence_pct": -7.18,
+      "unit": "ug/m3",
+      "validation_candidates": [
+        {
+          "candidate": "catboost",
+          "val_rmse": 12.229,
+          "val_mae": 6.029
+        },
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 12.441,
+          "val_mae": 6.037
+        },
+        {
+          "candidate": "persistence",
+          "val_rmse": 12.811,
+          "val_mae": 6.048
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 12.819,
+          "val_mae": 6.136
+        }
+      ]
+    },
+    "SO2": {
+      "selected_strategy": "persistence",
+      "train_samples": 11798,
+      "val_samples": 2379,
+      "test_samples": 5935,
+      "val_rmse_selected": 6.228,
+      "val_rmse_persistence": 6.228,
+      "mae": 2.23,
+      "rmse": 4.88,
+      "persistence_rmse": 4.88,
+      "r2": 0.9005,
+      "skill_vs_persistence_pct": 0.0,
+      "unit": "ug/m3",
+      "validation_candidates": [
+        {
+          "candidate": "persistence",
+          "val_rmse": 6.228,
+          "val_mae": 2.902
+        },
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 6.586,
+          "val_mae": 3.226
+        },
+        {
+          "candidate": "catboost",
+          "val_rmse": 6.634,
+          "val_mae": 3.271
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 6.669,
+          "val_mae": 3.261
+        }
+      ]
+    },
+    "CO": {
+      "selected_strategy": "catboost",
+      "train_samples": 11962,
+      "val_samples": 2408,
+      "test_samples": 5867,
+      "val_rmse_selected": 2.895,
+      "val_rmse_persistence": 3.388,
+      "mae": 0.51,
+      "rmse": 2.34,
+      "persistence_rmse": 2.2,
+      "r2": 0.6964,
+      "skill_vs_persistence_pct": -6.17,
+      "unit": "mg/m3",
+      "validation_candidates": [
+        {
+          "candidate": "catboost",
+          "val_rmse": 2.895,
+          "val_mae": 0.647
+        },
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 2.983,
+          "val_mae": 0.638
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 3.212,
+          "val_mae": 0.667
+        },
+        {
+          "candidate": "persistence",
+          "val_rmse": 3.388,
+          "val_mae": 0.637
+        }
+      ]
+    },
+    "O3": {
+      "selected_strategy": "catboost",
+      "train_samples": 11646,
+      "val_samples": 2427,
+      "test_samples": 5797,
+      "val_rmse_selected": 9.96,
+      "val_rmse_persistence": 10.645,
+      "mae": 5.76,
+      "rmse": 8.65,
+      "persistence_rmse": 9.08,
+      "r2": 0.7819,
+      "skill_vs_persistence_pct": 4.8,
+      "unit": "ug/m3",
+      "validation_candidates": [
+        {
+          "candidate": "catboost",
+          "val_rmse": 9.96,
+          "val_mae": 6.381
+        },
+        {
+          "candidate": "blend_hgb_cb",
+          "val_rmse": 10.025,
+          "val_mae": 6.408
+        },
+        {
+          "candidate": "hgb",
+          "val_rmse": 10.165,
+          "val_mae": 6.505
+        },
+        {
+          "candidate": "persistence",
+          "val_rmse": 10.645,
+          "val_mae": 6.476
+        }
+      ]
+    }
+  },
+  "dominant_pollutant_evaluation": {
+    "evaluated_samples": 6032,
+    "top1_accuracy_pct": 76.79,
+    "top2_hit_rate_pct": 93.37,
+    "persistence_top1_accuracy_pct": 81.48,
+    "macro_f1_pct": 58.42,
+    "labels": [
+      "PM2.5",
+      "PM10",
+      "NO2",
+      "SO2",
+      "CO",
+      "O3"
+    ],
+    "confusion_matrix": [
+      [
+        1685,
+        350,
+        1,
+        0,
+        96,
+        5
+      ],
+      [
+        331,
+        2309,
+        1,
+        0,
+        128,
+        15
+      ],
+      [
+        12,
+        14,
+        43,
+        1,
+        5,
+        0
+      ],
+      [
+        5,
+        2,
+        1,
+        4,
+        21,
+        0
+      ],
+      [
+        38,
+        101,
+        1,
+        1,
+        531,
+        4
+      ],
+      [
+        46,
+        173,
+        0,
+        0,
+        48,
+        60
+      ]
+    ],
+    "per_pollutant": [
+      {
+        "pollutant": "PM2.5",
+        "support": 2137,
+        "precision_pct": 79.59,
+        "recall_pct": 78.85
+      },
+      {
+        "pollutant": "PM10",
+        "support": 2784,
+        "precision_pct": 78.3,
+        "recall_pct": 82.94
+      },
+      {
+        "pollutant": "NO2",
+        "support": 75,
+        "precision_pct": 91.49,
+        "recall_pct": 57.33
+      },
+      {
+        "pollutant": "SO2",
+        "support": 33,
+        "precision_pct": 66.67,
+        "recall_pct": 12.12
+      },
+      {
+        "pollutant": "CO",
+        "support": 676,
+        "precision_pct": 64.05,
+        "recall_pct": 78.55
+      },
+      {
+        "pollutant": "O3",
+        "support": 327,
+        "precision_pct": 71.43,
+        "recall_pct": 18.35
+      }
+    ],
+    "note": "Computed using daily city_day pollutant averages; actual 8h peak CO/O3 sub-indices can differ from 24h daily mean CO/O3."
+  },
+  "multi_horizon_evaluation": [
+    {
+      "horizon_days": 1,
+      "horizon": "Day +1",
+      "test_samples": 6038,
+      "conformal_cal_samples": 2300,
+      "direct_mae": 17.62,
+      "direct_rmse": 27.59,
+      "direct_r2": 0.9095,
+      "persistence_rmse": 36.92,
+      "seasonal_baseline_rmse": 92.84,
+      "val_skill_vs_persistence_pct": 25.23,
+      "test_skill_vs_persistence_pct": 25.28,
+      "test_skill_vs_seasonal_pct": 70.28,
+      "conformal_80_coverage_pct": 80.18,
+      "conformal_80_width_aqi": 53.05,
+      "conformal_90_coverage_pct": 90.53,
+      "conformal_90_width_aqi": 75.45,
+      "validated_enabled": true,
+      "recursive_rmse": 27.59
+    },
+    {
+      "horizon_days": 2,
+      "horizon": "Day +2",
+      "test_samples": 5947,
+      "conformal_cal_samples": 2249,
+      "direct_mae": 29.45,
+      "direct_rmse": 44.75,
+      "direct_r2": 0.7613,
+      "persistence_rmse": 51.94,
+      "seasonal_baseline_rmse": 92.61,
+      "val_skill_vs_persistence_pct": 20.77,
+      "test_skill_vs_persistence_pct": 13.84,
+      "test_skill_vs_seasonal_pct": 51.68,
+      "conformal_80_coverage_pct": 77.43,
+      "conformal_80_width_aqi": 80.42,
+      "conformal_90_coverage_pct": 88.43,
+      "conformal_90_width_aqi": 112.35,
+      "validated_enabled": true,
+      "recursive_rmse": 44.44
+    },
+    {
+      "horizon_days": 3,
+      "horizon": "Day +3",
+      "test_samples": 5892,
+      "conformal_cal_samples": 2217,
+      "direct_mae": 33.99,
+      "direct_rmse": 50.23,
+      "direct_r2": 0.6975,
+      "persistence_rmse": 59.3,
+      "seasonal_baseline_rmse": 92.38,
+      "val_skill_vs_persistence_pct": 21.62,
+      "test_skill_vs_persistence_pct": 15.29,
+      "test_skill_vs_seasonal_pct": 45.63,
+      "conformal_80_coverage_pct": 77.68,
+      "conformal_80_width_aqi": 95.02,
+      "conformal_90_coverage_pct": 87.78,
+      "conformal_90_width_aqi": 123.01,
+      "validated_enabled": true,
+      "recursive_rmse": 53.31
+    },
+    {
+      "horizon_days": 4,
+      "horizon": "Day +4",
+      "test_samples": 5850,
+      "conformal_cal_samples": 2189,
+      "direct_mae": 37.78,
+      "direct_rmse": 54.76,
+      "direct_r2": 0.6403,
+      "persistence_rmse": 62.78,
+      "seasonal_baseline_rmse": 92.29,
+      "val_skill_vs_persistence_pct": 21.18,
+      "test_skill_vs_persistence_pct": 12.77,
+      "test_skill_vs_seasonal_pct": 40.66,
+      "conformal_80_coverage_pct": 76.15,
+      "conformal_80_width_aqi": 101.43,
+      "conformal_90_coverage_pct": 86.87,
+      "conformal_90_width_aqi": 132.7,
+      "validated_enabled": true,
+      "recursive_rmse": 58.48
+    },
+    {
+      "horizon_days": 5,
+      "horizon": "Day +5",
+      "test_samples": 5814,
+      "conformal_cal_samples": 2167,
+      "direct_mae": 39.79,
+      "direct_rmse": 57.0,
+      "direct_r2": 0.6123,
+      "persistence_rmse": 63.88,
+      "seasonal_baseline_rmse": 92.23,
+      "val_skill_vs_persistence_pct": 20.49,
+      "test_skill_vs_persistence_pct": 10.78,
+      "test_skill_vs_seasonal_pct": 38.2,
+      "conformal_80_coverage_pct": 76.06,
+      "conformal_80_width_aqi": 106.83,
+      "conformal_90_coverage_pct": 86.98,
+      "conformal_90_width_aqi": 139.35,
+      "validated_enabled": true,
+      "recursive_rmse": 60.7
+    },
+    {
+      "horizon_days": 6,
+      "horizon": "Day +6",
+      "test_samples": 5784,
+      "conformal_cal_samples": 2142,
+      "direct_mae": 40.76,
+      "direct_rmse": 58.11,
+      "direct_r2": 0.6015,
+      "persistence_rmse": 64.81,
+      "seasonal_baseline_rmse": 92.41,
+      "val_skill_vs_persistence_pct": 18.92,
+      "test_skill_vs_persistence_pct": 10.34,
+      "test_skill_vs_seasonal_pct": 37.12,
+      "conformal_80_coverage_pct": 74.6,
+      "conformal_80_width_aqi": 105.45,
+      "conformal_90_coverage_pct": 86.88,
+      "conformal_90_width_aqi": 141.25,
+      "validated_enabled": true,
+      "recursive_rmse": 61.36
+    },
+    {
+      "horizon_days": 7,
+      "horizon": "Day +7",
+      "test_samples": 5759,
+      "conformal_cal_samples": 2124,
+      "direct_mae": 41.87,
+      "direct_rmse": 59.13,
+      "direct_r2": 0.5875,
+      "persistence_rmse": 65.76,
+      "seasonal_baseline_rmse": 92.59,
+      "val_skill_vs_persistence_pct": 15.99,
+      "test_skill_vs_persistence_pct": 10.08,
+      "test_skill_vs_seasonal_pct": 36.13,
+      "conformal_80_coverage_pct": 73.55,
+      "conformal_80_width_aqi": 107.66,
+      "conformal_90_coverage_pct": 85.87,
+      "conformal_90_width_aqi": 139.43,
+      "validated_enabled": true,
+      "recursive_rmse": 62.4
+    }
+  ],
+  "seasonal_evaluation": [
+    {
+      "season": "Monsoon",
+      "samples": 699,
+      "mae": 12.43,
+      "rmse": 22.48,
+      "persistence_rmse": 26.2,
+      "skill_pct": 14.2,
+      "accuracy_general_pct": 91.27
+    },
+    {
+      "season": "Post-Monsoon",
+      "samples": 1231,
+      "mae": 21.01,
+      "rmse": 32.36,
+      "persistence_rmse": 46.04,
+      "skill_pct": 29.7,
+      "accuracy_general_pct": 86.03
+    },
+    {
+      "season": "Summer",
+      "samples": 2094,
+      "mae": 13.76,
+      "rmse": 20.86,
+      "persistence_rmse": 22.92,
+      "skill_pct": 9.0,
+      "accuracy_general_pct": 90.45
+    },
+    {
+      "season": "Winter",
+      "samples": 2014,
+      "mae": 21.35,
+      "rmse": 31.86,
+      "persistence_rmse": 44.81,
+      "skill_pct": 28.9,
+      "accuracy_general_pct": 87.24
+    }
+  ],
+  "city_wise_summary": [
+    {
+      "city": "Ahmedabad",
+      "train_samples": 700,
+      "val_samples": 240,
+      "test_samples": 248,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 28,
+        "moderate": 127,
+        "high": 93
+      },
+      "high_risk_support": 93,
+      "mae": 42.01,
+      "rmse": 62.71,
+      "persistence_rmse": 79.92,
+      "r2": 0.8274,
+      "skill_pct": 21.5,
+      "accuracy_general_pct": 82.66,
+      "accuracy_sensitive_pct": 81.05,
+      "macro_f1_general_pct": 80.23,
+      "high_risk_precision_general_pct": 87.36,
+      "high_risk_recall_general_pct": 81.72,
+      "high_risk_precision_sensitive_pct": 80.2,
+      "high_risk_recall_sensitive_pct": 87.1,
+      "confusion_matrix_general": [
+        [
+          20,
+          8,
+          0
+        ],
+        [
+          7,
+          109,
+          11
+        ],
+        [
+          0,
+          17,
+          76
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          20,
+          8,
+          0
+        ],
+        [
+          7,
+          100,
+          20
+        ],
+        [
+          0,
+          12,
+          81
+        ]
+      ]
+    },
+    {
+      "city": "Aizawl",
+      "train_samples": 0,
+      "val_samples": 0,
+      "test_samples": 100,
+      "coverage_tier": "test_only_limited",
+      "class_support": {
+        "low": 100,
+        "moderate": 0,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 24.4,
+      "rmse": 26.65,
+      "persistence_rmse": 7.94,
+      "r2": -0.8392,
+      "skill_pct": -235.5,
+      "accuracy_general_pct": 100.0,
+      "accuracy_sensitive_pct": 100.0,
+      "macro_f1_general_pct": 100.0,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          100,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          100,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Amaravati",
+      "train_samples": 258,
+      "val_samples": 206,
+      "test_samples": 260,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 214,
+        "moderate": 46,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 12.82,
+      "rmse": 16.71,
+      "persistence_rmse": 19.69,
+      "r2": 0.8023,
+      "skill_pct": 15.2,
+      "accuracy_general_pct": 90.0,
+      "accuracy_sensitive_pct": 90.0,
+      "macro_f1_general_pct": 84.14,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          196,
+          18,
+          0
+        ],
+        [
+          8,
+          38,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          196,
+          18,
+          0
+        ],
+        [
+          8,
+          38,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Amritsar",
+      "train_samples": 488,
+      "val_samples": 260,
+      "test_samples": 250,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 130,
+        "moderate": 109,
+        "high": 11
+      },
+      "high_risk_support": 11,
+      "mae": 23.0,
+      "rmse": 39.8,
+      "persistence_rmse": 53.14,
+      "r2": 0.6966,
+      "skill_pct": 25.1,
+      "accuracy_general_pct": 83.2,
+      "accuracy_sensitive_pct": 83.6,
+      "macro_f1_general_pct": 74.53,
+      "high_risk_precision_general_pct": 71.43,
+      "high_risk_recall_general_pct": 45.45,
+      "high_risk_precision_sensitive_pct": 70.0,
+      "high_risk_recall_sensitive_pct": 63.64,
+      "confusion_matrix_general": [
+        [
+          113,
+          17,
+          0
+        ],
+        [
+          17,
+          90,
+          2
+        ],
+        [
+          1,
+          5,
+          5
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          113,
+          17,
+          0
+        ],
+        [
+          17,
+          89,
+          3
+        ],
+        [
+          1,
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "city": "Bengaluru",
+      "train_samples": 1321,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 233,
+        "moderate": 41,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 7.16,
+      "rmse": 9.76,
+      "persistence_rmse": 11.89,
+      "r2": 0.7677,
+      "skill_pct": 18.0,
+      "accuracy_general_pct": 90.88,
+      "accuracy_sensitive_pct": 90.88,
+      "macro_f1_general_pct": 80.69,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          224,
+          9,
+          0
+        ],
+        [
+          16,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          224,
+          9,
+          0
+        ],
+        [
+          16,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Bhopal",
+      "train_samples": 0,
+      "val_samples": 5,
+      "test_samples": 256,
+      "coverage_tier": "generalization_validated",
+      "class_support": {
+        "low": 60,
+        "moderate": 192,
+        "high": 4
+      },
+      "high_risk_support": 4,
+      "mae": 17.79,
+      "rmse": 25.42,
+      "persistence_rmse": 35.41,
+      "r2": 0.7943,
+      "skill_pct": 28.2,
+      "accuracy_general_pct": 89.06,
+      "accuracy_sensitive_pct": 89.06,
+      "macro_f1_general_pct": 57.51,
+      "high_risk_precision_general_pct": 0.0,
+      "high_risk_recall_general_pct": 0.0,
+      "high_risk_precision_sensitive_pct": 33.33,
+      "high_risk_recall_sensitive_pct": 25.0,
+      "confusion_matrix_general": [
+        [
+          45,
+          15,
+          0
+        ],
+        [
+          8,
+          183,
+          1
+        ],
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          45,
+          15,
+          0
+        ],
+        [
+          8,
+          182,
+          2
+        ],
+        [
+          0,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "city": "Brajrajnagar",
+      "train_samples": 230,
+      "val_samples": 182,
+      "test_samples": 156,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 29,
+        "moderate": 127,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 18.22,
+      "rmse": 23.83,
+      "persistence_rmse": 36.73,
+      "r2": 0.7028,
+      "skill_pct": 35.1,
+      "accuracy_general_pct": 89.74,
+      "accuracy_sensitive_pct": 89.74,
+      "macro_f1_general_pct": 82.59,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          20,
+          9,
+          0
+        ],
+        [
+          7,
+          120,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          20,
+          9,
+          0
+        ],
+        [
+          7,
+          120,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Chandigarh",
+      "train_samples": 0,
+      "val_samples": 16,
+      "test_samples": 268,
+      "coverage_tier": "generalization_validated",
+      "class_support": {
+        "low": 177,
+        "moderate": 88,
+        "high": 3
+      },
+      "high_risk_support": 3,
+      "mae": 15.91,
+      "rmse": 22.28,
+      "persistence_rmse": 32.8,
+      "r2": 0.8605,
+      "skill_pct": 32.1,
+      "accuracy_general_pct": 87.31,
+      "accuracy_sensitive_pct": 87.69,
+      "macro_f1_general_pct": 57.73,
+      "high_risk_precision_general_pct": 0.0,
+      "high_risk_recall_general_pct": 0.0,
+      "high_risk_precision_sensitive_pct": 50.0,
+      "high_risk_recall_sensitive_pct": 33.33,
+      "confusion_matrix_general": [
+        [
+          157,
+          20,
+          0
+        ],
+        [
+          10,
+          77,
+          1
+        ],
+        [
+          0,
+          3,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          157,
+          20,
+          0
+        ],
+        [
+          10,
+          77,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "city": "Chennai",
+      "train_samples": 1286,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 222,
+        "moderate": 51,
+        "high": 1
+      },
+      "high_risk_support": 1,
+      "mae": 13.0,
+      "rmse": 20.0,
+      "persistence_rmse": 26.68,
+      "r2": 0.7385,
+      "skill_pct": 25.0,
+      "accuracy_general_pct": 87.23,
+      "accuracy_sensitive_pct": 87.23,
+      "macro_f1_general_pct": 50.79,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": 0.0,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": 0.0,
+      "confusion_matrix_general": [
+        [
+          213,
+          9,
+          0
+        ],
+        [
+          25,
+          26,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          213,
+          9,
+          0
+        ],
+        [
+          25,
+          26,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Coimbatore",
+      "train_samples": 0,
+      "val_samples": 72,
+      "test_samples": 199,
+      "coverage_tier": "generalization_validated",
+      "class_support": {
+        "low": 186,
+        "moderate": 13,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 8.47,
+      "rmse": 10.98,
+      "persistence_rmse": 10.45,
+      "r2": 0.7195,
+      "skill_pct": -5.1,
+      "accuracy_general_pct": 95.48,
+      "accuracy_sensitive_pct": 95.48,
+      "macro_f1_general_pct": 77.38,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          184,
+          2,
+          0
+        ],
+        [
+          7,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          184,
+          2,
+          0
+        ],
+        [
+          7,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Delhi",
+      "train_samples": 1426,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 26,
+        "moderate": 172,
+        "high": 76
+      },
+      "high_risk_support": 76,
+      "mae": 23.86,
+      "rmse": 31.07,
+      "persistence_rmse": 45.69,
+      "r2": 0.9293,
+      "skill_pct": 32.0,
+      "accuracy_general_pct": 87.59,
+      "accuracy_sensitive_pct": 86.5,
+      "macro_f1_general_pct": 82.54,
+      "high_risk_precision_general_pct": 85.71,
+      "high_risk_recall_general_pct": 94.74,
+      "high_risk_precision_sensitive_pct": 80.65,
+      "high_risk_recall_sensitive_pct": 98.68,
+      "confusion_matrix_general": [
+        [
+          19,
+          7,
+          0
+        ],
+        [
+          11,
+          149,
+          12
+        ],
+        [
+          0,
+          4,
+          72
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          19,
+          7,
+          0
+        ],
+        [
+          11,
+          143,
+          18
+        ],
+        [
+          0,
+          1,
+          75
+        ]
+      ]
+    },
+    {
+      "city": "Ernakulam",
+      "train_samples": 0,
+      "val_samples": 0,
+      "test_samples": 132,
+      "coverage_tier": "test_only_limited",
+      "class_support": {
+        "low": 93,
+        "moderate": 39,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 8.33,
+      "rmse": 10.53,
+      "persistence_rmse": 8.67,
+      "r2": 0.5527,
+      "skill_pct": -21.5,
+      "accuracy_general_pct": 79.55,
+      "accuracy_sensitive_pct": 79.55,
+      "macro_f1_general_pct": 72.45,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          86,
+          7,
+          0
+        ],
+        [
+          20,
+          19,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          86,
+          7,
+          0
+        ],
+        [
+          20,
+          19,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Gurugram",
+      "train_samples": 718,
+      "val_samples": 268,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 31,
+        "moderate": 193,
+        "high": 50
+      },
+      "high_risk_support": 50,
+      "mae": 23.16,
+      "rmse": 32.09,
+      "persistence_rmse": 46.14,
+      "r2": 0.8969,
+      "skill_pct": 30.4,
+      "accuracy_general_pct": 87.23,
+      "accuracy_sensitive_pct": 86.86,
+      "macro_f1_general_pct": 81.8,
+      "high_risk_precision_general_pct": 85.71,
+      "high_risk_recall_general_pct": 84.0,
+      "high_risk_precision_sensitive_pct": 80.36,
+      "high_risk_recall_sensitive_pct": 90.0,
+      "confusion_matrix_general": [
+        [
+          23,
+          8,
+          0
+        ],
+        [
+          12,
+          174,
+          7
+        ],
+        [
+          0,
+          8,
+          42
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          23,
+          8,
+          0
+        ],
+        [
+          12,
+          170,
+          11
+        ],
+        [
+          0,
+          5,
+          45
+        ]
+      ]
+    },
+    {
+      "city": "Guwahati",
+      "train_samples": 0,
+      "val_samples": 202,
+      "test_samples": 270,
+      "coverage_tier": "generalization_validated",
+      "class_support": {
+        "low": 104,
+        "moderate": 114,
+        "high": 52
+      },
+      "high_risk_support": 52,
+      "mae": 24.68,
+      "rmse": 35.38,
+      "persistence_rmse": 54.51,
+      "r2": 0.8972,
+      "skill_pct": 35.1,
+      "accuracy_general_pct": 85.93,
+      "accuracy_sensitive_pct": 87.04,
+      "macro_f1_general_pct": 84.08,
+      "high_risk_precision_general_pct": 81.82,
+      "high_risk_recall_general_pct": 69.23,
+      "high_risk_precision_sensitive_pct": 79.25,
+      "high_risk_recall_sensitive_pct": 80.77,
+      "confusion_matrix_general": [
+        [
+          96,
+          8,
+          0
+        ],
+        [
+          6,
+          100,
+          8
+        ],
+        [
+          0,
+          16,
+          36
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          96,
+          8,
+          0
+        ],
+        [
+          6,
+          97,
+          11
+        ],
+        [
+          0,
+          10,
+          42
+        ]
+      ]
+    },
+    {
+      "city": "Hyderabad",
+      "train_samples": 1287,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 186,
+        "moderate": 88,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 9.85,
+      "rmse": 12.99,
+      "persistence_rmse": 15.87,
+      "r2": 0.8658,
+      "skill_pct": 18.2,
+      "accuracy_general_pct": 95.26,
+      "accuracy_sensitive_pct": 95.26,
+      "macro_f1_general_pct": 94.54,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          180,
+          6,
+          0
+        ],
+        [
+          7,
+          81,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          180,
+          6,
+          0
+        ],
+        [
+          7,
+          81,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Jaipur",
+      "train_samples": 514,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 95,
+        "moderate": 177,
+        "high": 2
+      },
+      "high_risk_support": 2,
+      "mae": 13.11,
+      "rmse": 19.83,
+      "persistence_rmse": 27.25,
+      "r2": 0.7468,
+      "skill_pct": 27.2,
+      "accuracy_general_pct": 86.5,
+      "accuracy_sensitive_pct": 86.5,
+      "macro_f1_general_pct": 73.44,
+      "high_risk_precision_general_pct": 50.0,
+      "high_risk_recall_general_pct": 50.0,
+      "high_risk_precision_sensitive_pct": 50.0,
+      "high_risk_recall_sensitive_pct": 50.0,
+      "confusion_matrix_general": [
+        [
+          72,
+          23,
+          0
+        ],
+        [
+          12,
+          164,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          72,
+          23,
+          0
+        ],
+        [
+          12,
+          164,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "city": "Jorapokhar",
+      "train_samples": 216,
+      "val_samples": 190,
+      "test_samples": 214,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 24,
+        "moderate": 187,
+        "high": 3
+      },
+      "high_risk_support": 3,
+      "mae": 20.88,
+      "rmse": 29.09,
+      "persistence_rmse": 37.2,
+      "r2": 0.6659,
+      "skill_pct": 21.8,
+      "accuracy_general_pct": 90.19,
+      "accuracy_sensitive_pct": 90.19,
+      "macro_f1_general_pct": 63.17,
+      "high_risk_precision_general_pct": 50.0,
+      "high_risk_recall_general_pct": 33.33,
+      "high_risk_precision_sensitive_pct": 50.0,
+      "high_risk_recall_sensitive_pct": 66.67,
+      "confusion_matrix_general": [
+        [
+          11,
+          13,
+          0
+        ],
+        [
+          5,
+          181,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          11,
+          13,
+          0
+        ],
+        [
+          5,
+          180,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "city": "Kochi",
+      "train_samples": 0,
+      "val_samples": 0,
+      "test_samples": 143,
+      "coverage_tier": "test_only_limited",
+      "class_support": {
+        "low": 79,
+        "moderate": 64,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 12.29,
+      "rmse": 22.49,
+      "persistence_rmse": 23.03,
+      "r2": 0.5018,
+      "skill_pct": 2.4,
+      "accuracy_general_pct": 86.71,
+      "accuracy_sensitive_pct": 86.71,
+      "macro_f1_general_pct": 86.45,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          72,
+          7,
+          0
+        ],
+        [
+          12,
+          52,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          72,
+          7,
+          0
+        ],
+        [
+          12,
+          52,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Kolkata",
+      "train_samples": 191,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 118,
+        "moderate": 154,
+        "high": 2
+      },
+      "high_risk_support": 2,
+      "mae": 19.42,
+      "rmse": 27.26,
+      "persistence_rmse": 36.64,
+      "r2": 0.8855,
+      "skill_pct": 25.6,
+      "accuracy_general_pct": 91.24,
+      "accuracy_sensitive_pct": 90.15,
+      "macro_f1_general_pct": 76.15,
+      "high_risk_precision_general_pct": 28.57,
+      "high_risk_recall_general_pct": 100.0,
+      "high_risk_precision_sensitive_pct": 20.0,
+      "high_risk_recall_sensitive_pct": 100.0,
+      "confusion_matrix_general": [
+        [
+          108,
+          10,
+          0
+        ],
+        [
+          9,
+          140,
+          5
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          108,
+          10,
+          0
+        ],
+        [
+          9,
+          137,
+          8
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "city": "Lucknow",
+      "train_samples": 1289,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 66,
+        "moderate": 146,
+        "high": 62
+      },
+      "high_risk_support": 62,
+      "mae": 23.16,
+      "rmse": 30.09,
+      "persistence_rmse": 44.99,
+      "r2": 0.9137,
+      "skill_pct": 33.1,
+      "accuracy_general_pct": 84.67,
+      "accuracy_sensitive_pct": 81.02,
+      "macro_f1_general_pct": 84.23,
+      "high_risk_precision_general_pct": 77.63,
+      "high_risk_recall_general_pct": 95.16,
+      "high_risk_precision_sensitive_pct": 68.18,
+      "high_risk_recall_sensitive_pct": 96.77,
+      "confusion_matrix_general": [
+        [
+          49,
+          17,
+          0
+        ],
+        [
+          5,
+          124,
+          17
+        ],
+        [
+          0,
+          3,
+          59
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          49,
+          17,
+          0
+        ],
+        [
+          5,
+          113,
+          28
+        ],
+        [
+          0,
+          2,
+          60
+        ]
+      ]
+    },
+    {
+      "city": "Mumbai",
+      "train_samples": 200,
+      "val_samples": 272,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 141,
+        "moderate": 133,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 12.87,
+      "rmse": 18.47,
+      "persistence_rmse": 24.33,
+      "r2": 0.8896,
+      "skill_pct": 24.1,
+      "accuracy_general_pct": 93.43,
+      "accuracy_sensitive_pct": 93.43,
+      "macro_f1_general_pct": 93.43,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          132,
+          9,
+          0
+        ],
+        [
+          9,
+          124,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          132,
+          9,
+          0
+        ],
+        [
+          9,
+          124,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Patna",
+      "train_samples": 767,
+      "val_samples": 264,
+      "test_samples": 264,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 33,
+        "moderate": 157,
+        "high": 74
+      },
+      "high_risk_support": 74,
+      "mae": 19.92,
+      "rmse": 28.94,
+      "persistence_rmse": 39.21,
+      "r2": 0.9265,
+      "skill_pct": 26.2,
+      "accuracy_general_pct": 87.12,
+      "accuracy_sensitive_pct": 86.74,
+      "macro_f1_general_pct": 84.36,
+      "high_risk_precision_general_pct": 89.47,
+      "high_risk_recall_general_pct": 91.89,
+      "high_risk_precision_sensitive_pct": 83.91,
+      "high_risk_recall_sensitive_pct": 98.65,
+      "confusion_matrix_general": [
+        [
+          28,
+          5,
+          0
+        ],
+        [
+          15,
+          134,
+          8
+        ],
+        [
+          0,
+          6,
+          68
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          28,
+          5,
+          0
+        ],
+        [
+          15,
+          128,
+          14
+        ],
+        [
+          0,
+          1,
+          73
+        ]
+      ]
+    },
+    {
+      "city": "Shillong",
+      "train_samples": 0,
+      "val_samples": 21,
+      "test_samples": 141,
+      "coverage_tier": "generalization_validated",
+      "class_support": {
+        "low": 132,
+        "moderate": 9,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 14.72,
+      "rmse": 18.46,
+      "persistence_rmse": 15.28,
+      "r2": 0.6331,
+      "skill_pct": -20.8,
+      "accuracy_general_pct": 95.74,
+      "accuracy_sensitive_pct": 95.74,
+      "macro_f1_general_pct": 82.2,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          129,
+          3,
+          0
+        ],
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          129,
+          3,
+          0
+        ],
+        [
+          3,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Talcher",
+      "train_samples": 176,
+      "val_samples": 186,
+      "test_samples": 163,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 41,
+        "moderate": 92,
+        "high": 30
+      },
+      "high_risk_support": 30,
+      "mae": 21.58,
+      "rmse": 36.61,
+      "persistence_rmse": 41.3,
+      "r2": 0.8527,
+      "skill_pct": 11.3,
+      "accuracy_general_pct": 84.66,
+      "accuracy_sensitive_pct": 84.66,
+      "macro_f1_general_pct": 83.91,
+      "high_risk_precision_general_pct": 83.87,
+      "high_risk_recall_general_pct": 86.67,
+      "high_risk_precision_sensitive_pct": 81.82,
+      "high_risk_recall_sensitive_pct": 90.0,
+      "confusion_matrix_general": [
+        [
+          32,
+          9,
+          0
+        ],
+        [
+          7,
+          80,
+          5
+        ],
+        [
+          0,
+          4,
+          26
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          32,
+          9,
+          0
+        ],
+        [
+          7,
+          79,
+          6
+        ],
+        [
+          0,
+          3,
+          27
+        ]
+      ]
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "train_samples": 480,
+      "val_samples": 243,
+      "test_samples": 274,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 260,
+        "moderate": 14,
+        "high": 0
+      },
+      "high_risk_support": 0,
+      "mae": 8.3,
+      "rmse": 15.34,
+      "persistence_rmse": 16.47,
+      "r2": 0.4398,
+      "skill_pct": 6.9,
+      "accuracy_general_pct": 92.7,
+      "accuracy_sensitive_pct": 92.7,
+      "macro_f1_general_pct": 59.62,
+      "high_risk_precision_general_pct": null,
+      "high_risk_recall_general_pct": null,
+      "high_risk_precision_sensitive_pct": null,
+      "high_risk_recall_sensitive_pct": null,
+      "confusion_matrix_general": [
+        [
+          251,
+          9,
+          0
+        ],
+        [
+          11,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          251,
+          9,
+          0
+        ],
+        [
+          11,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "city": "Visakhapatnam",
+      "train_samples": 555,
+      "val_samples": 219,
+      "test_samples": 234,
+      "coverage_tier": "trained_city",
+      "class_support": {
+        "low": 150,
+        "moderate": 82,
+        "high": 2
+      },
+      "high_risk_support": 2,
+      "mae": 17.43,
+      "rmse": 23.65,
+      "persistence_rmse": 34.09,
+      "r2": 0.7669,
+      "skill_pct": 30.6,
+      "accuracy_general_pct": 83.33,
+      "accuracy_sensitive_pct": 83.76,
+      "macro_f1_general_pct": 54.79,
+      "high_risk_precision_general_pct": 0.0,
+      "high_risk_recall_general_pct": 0.0,
+      "high_risk_precision_sensitive_pct": 50.0,
+      "high_risk_recall_sensitive_pct": 50.0,
+      "confusion_matrix_general": [
+        [
+          132,
+          18,
+          0
+        ],
+        [
+          18,
+          63,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "confusion_matrix_sensitive": [
+        [
+          132,
+          18,
+          0
+        ],
+        [
+          18,
+          63,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "decision_engine_audit": {
+    "disagreement_rates": {
+      "total_samples": 6038,
+      "general_tier_disagreement_count": 307,
+      "general_tier_disagreement_pct": 5.08,
+      "sensitive_tier_disagreement_count": 361,
+      "sensitive_tier_disagreement_pct": 5.98,
+      "note": "Percentage of held-out Test days where map_risk_tier(predicted_aqi) disagrees with thresholded classifier risk tier."
+    },
+    "healthy_adult_walking": {
+      "profile": "healthy_adult",
+      "activity": "walking",
+      "total_evaluated": 6038,
+      "recommendation_distribution": {
+        "GO OUTDOORS": 2802,
+        "GO WITH CAUTION": 2179,
+        "LIMIT OUTDOOR ACTIVITIES": 575,
+        "STAY INDOORS IF POSSIBLE": 482
+      },
+      "by_actual_cpcb_tier": {
+        "actual_low_0_100": {
+          "GO OUTDOORS": 2585,
+          "GO WITH CAUTION": 372,
+          "LIMIT OUTDOOR ACTIVITIES": 1,
+          "STAY INDOORS IF POSSIBLE": 0
+        },
+        "actual_moderate_poor_101_300": {
+          "GO OUTDOORS": 216,
+          "GO WITH CAUTION": 1802,
+          "LIMIT OUTDOOR ACTIVITIES": 511,
+          "STAY INDOORS IF POSSIBLE": 86
+        },
+        "actual_very_poor_severe_301_500": {
+          "GO OUTDOORS": 1,
+          "GO WITH CAUTION": 5,
+          "LIMIT OUTDOOR ACTIVITIES": 63,
+          "STAY INDOORS IF POSSIBLE": 396
+        }
+      },
+      "reconciliation_triggers": {
+        "classifier_higher_than_regression_escalations": 55,
+        "regression_higher_than_classifier_overrides": 14,
+        "conformal_upper_bound_escalations": 0
+      },
+      "safety_metrics": {
+        "severe_days_support": 465,
+        "severe_days_limit_or_stay_indoors_pct": 98.71,
+        "severe_days_stay_indoors_pct": 85.16,
+        "severe_days_erroneously_go_outdoors": 1,
+        "clean_days_support": 2958,
+        "clean_days_stay_indoors_false_alarm_pct": 0.0
+      }
+    },
+    "asthma_jogging": {
+      "profile": "asthma",
+      "activity": "jogging",
+      "total_evaluated": 6038,
+      "recommendation_distribution": {
+        "GO OUTDOORS": 190,
+        "GO WITH CAUTION": 2612,
+        "LIMIT OUTDOOR ACTIVITIES": 2179,
+        "STAY INDOORS IF POSSIBLE": 1057
+      },
+      "by_actual_cpcb_tier": {
+        "actual_low_0_100": {
+          "GO OUTDOORS": 190,
+          "GO WITH CAUTION": 2395,
+          "LIMIT OUTDOOR ACTIVITIES": 372,
+          "STAY INDOORS IF POSSIBLE": 1
+        },
+        "actual_moderate_poor_101_300": {
+          "GO OUTDOORS": 0,
+          "GO WITH CAUTION": 216,
+          "LIMIT OUTDOOR ACTIVITIES": 1802,
+          "STAY INDOORS IF POSSIBLE": 597
+        },
+        "actual_very_poor_severe_301_500": {
+          "GO OUTDOORS": 0,
+          "GO WITH CAUTION": 1,
+          "LIMIT OUTDOOR ACTIVITIES": 5,
+          "STAY INDOORS IF POSSIBLE": 459
+        }
+      },
+      "reconciliation_triggers": {
+        "classifier_higher_than_regression_escalations": 120,
+        "regression_higher_than_classifier_overrides": 3,
+        "conformal_upper_bound_escalations": 104
+      },
+      "safety_metrics": {
+        "severe_days_support": 465,
+        "severe_days_limit_or_stay_indoors_pct": 99.78,
+        "severe_days_stay_indoors_pct": 98.71,
+        "severe_days_erroneously_go_outdoors": 0,
+        "clean_days_support": 2958,
+        "clean_days_stay_indoors_false_alarm_pct": 0.03
+      }
+    }
+  },
+  "cpcb_vs_cams_validation": {
+    "available": true,
+    "cpcb_date_range": [
+      "2015-01-01",
+      "2020-07-01"
+    ],
+    "cams_date_range": [
+      "2025-10-01",
+      "2026-12-13"
+    ],
+    "cpcb_rows": 24850,
+    "cams_rows": 11414,
+    "risk_tier_shift_pct": {
+      "cpcb_low_0_100": 38.49,
+      "cams_low_0_100": 20.83,
+      "cpcb_high_risk_gt300": 14.79,
+      "cams_high_risk_gt300": 8.59
+    },
+    "pollutant_comparison": [
+      {
+        "metric": "AQI",
+        "unit": "index",
+        "cpcb_n": 24850,
+        "cpcb_mean": 160.92,
+        "cpcb_median": 118.0,
+        "cpcb_p90": 341.0,
+        "cams_n": 11414,
+        "cams_mean": 168.4,
+        "cams_median": 156.5,
+        "cams_p90": 283.9,
+        "mean_shift_cams_minus_cpcb": 7.48,
+        "ks_statistic": 0.2294,
+        "wasserstein_distance": 34.03
+      },
+      {
+        "metric": "PM2.5",
+        "unit": "ug/m3",
+        "cpcb_n": 24172,
+        "cpcb_mean": 67.48,
+        "cpcb_median": 48.78,
+        "cpcb_p90": 140.28,
+        "cams_n": 11414,
+        "cams_mean": 43.76,
+        "cams_median": 34.05,
+        "cams_p90": 89.11,
+        "mean_shift_cams_minus_cpcb": -23.72,
+        "ks_statistic": 0.1836,
+        "wasserstein_distance": 23.72
+      },
+      {
+        "metric": "PM10",
+        "unit": "ug/m3",
+        "cpcb_n": 17764,
+        "cpcb_mean": 118.45,
+        "cpcb_median": 96.18,
+        "cpcb_p90": 232.32,
+        "cams_n": 11414,
+        "cams_mean": 69.11,
+        "cams_median": 42.48,
+        "cams_p90": 124.92,
+        "mean_shift_cams_minus_cpcb": -49.35,
+        "ks_statistic": 0.4084,
+        "wasserstein_distance": 60.26
+      },
+      {
+        "metric": "NO2",
+        "unit": "ug/m3",
+        "cpcb_n": 24459,
+        "cpcb_mean": 28.98,
+        "cpcb_median": 22.1,
+        "cpcb_p90": 58.79,
+        "cams_n": 11414,
+        "cams_mean": 15.91,
+        "cams_median": 12.22,
+        "cams_p90": 31.71,
+        "mean_shift_cams_minus_cpcb": -13.07,
+        "ks_statistic": 0.293,
+        "wasserstein_distance": 13.12
+      },
+      {
+        "metric": "SO2",
+        "unit": "ug/m3",
+        "cpcb_n": 24245,
+        "cpcb_mean": 14.36,
+        "cpcb_median": 9.22,
+        "cpcb_p90": 29.1,
+        "cams_n": 11414,
+        "cams_mean": 14.15,
+        "cams_median": 9.72,
+        "cams_p90": 31.07,
+        "mean_shift_cams_minus_cpcb": -0.21,
+        "ks_statistic": 0.0938,
+        "wasserstein_distance": 2.78
+      },
+      {
+        "metric": "CO",
+        "unit": "mg/m3",
+        "cpcb_n": 24405,
+        "cpcb_mean": 2.35,
+        "cpcb_median": 0.93,
+        "cpcb_p90": 2.67,
+        "cams_n": 11414,
+        "cams_mean": 0.48,
+        "cams_median": 0.39,
+        "cams_p90": 0.83,
+        "mean_shift_cams_minus_cpcb": -1.87,
+        "ks_statistic": 0.5329,
+        "wasserstein_distance": 1.88
+      },
+      {
+        "metric": "O3",
+        "unit": "ug/m3",
+        "cpcb_n": 24043,
+        "cpcb_mean": 34.91,
+        "cpcb_median": 31.25,
+        "cpcb_p90": 62.52,
+        "cams_n": 11414,
+        "cams_mean": 87.28,
+        "cams_median": 87.46,
+        "cams_p90": 118.7,
+        "mean_shift_cams_minus_cpcb": 52.37,
+        "ks_statistic": 0.7379,
+        "wasserstein_distance": 52.37
+      }
+    ],
+    "seasonal_comparison": [
+      {
+        "season": "Winter",
+        "cpcb_mean_aqi": 212.4,
+        "cpcb_pct_above_200": 43.0,
+        "cams_mean_aqi": 191.8,
+        "cams_pct_above_200": 32.8,
+        "mean_bias_cams_minus_cpcb": -20.6
+      },
+      {
+        "season": "Summer",
+        "cpcb_mean_aqi": 143.6,
+        "cpcb_pct_above_200": 19.9,
+        "cams_mean_aqi": 190.4,
+        "cams_pct_above_200": 30.7,
+        "mean_bias_cams_minus_cpcb": 46.8
+      },
+      {
+        "season": "Monsoon",
+        "cpcb_mean_aqi": 114.1,
+        "cpcb_pct_above_200": 10.6,
+        "cams_mean_aqi": 135.4,
+        "cams_pct_above_200": 16.1,
+        "mean_bias_cams_minus_cpcb": 21.3
+      },
+      {
+        "season": "Post-Monsoon",
+        "cpcb_mean_aqi": 203.4,
+        "cpcb_pct_above_200": 40.5,
+        "cams_mean_aqi": 165.1,
+        "cams_pct_above_200": 24.0,
+        "mean_bias_cams_minus_cpcb": -38.3
+      }
+    ],
+    "city_comparison": [
+      {
+        "city": "Ahmedabad",
+        "cpcb_mean_aqi": 356.0,
+        "cams_mean_aqi": 133.0,
+        "bias_cams_minus_cpcb": -223.0,
+        "cpcb_pct_hr_above_300": 64.0,
+        "cams_pct_hr_above_300": 0.2
+      },
+      {
+        "city": "Aizawl",
+        "cpcb_mean_aqi": 34.8,
+        "cams_mean_aqi": 104.7,
+        "bias_cams_minus_cpcb": 69.9,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.2
+      },
+      {
+        "city": "Amaravati",
+        "cpcb_mean_aqi": 95.3,
+        "cams_mean_aqi": 135.2,
+        "bias_cams_minus_cpcb": 39.9,
+        "cpcb_pct_hr_above_300": 1.0,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Amritsar",
+        "cpcb_mean_aqi": 119.2,
+        "cams_mean_aqi": 218.0,
+        "bias_cams_minus_cpcb": 98.8,
+        "cpcb_pct_hr_above_300": 4.8,
+        "cams_pct_hr_above_300": 17.1
+      },
+      {
+        "city": "Bengaluru",
+        "cpcb_mean_aqi": 94.3,
+        "cams_mean_aqi": 125.2,
+        "bias_cams_minus_cpcb": 30.8,
+        "cpcb_pct_hr_above_300": 0.3,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Bhopal",
+        "cpcb_mean_aqi": 132.8,
+        "cams_mean_aqi": 130.5,
+        "bias_cams_minus_cpcb": -2.4,
+        "cpcb_pct_hr_above_300": 1.4,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Brajrajnagar",
+        "cpcb_mean_aqi": 150.3,
+        "cams_mean_aqi": 192.8,
+        "bias_cams_minus_cpcb": 42.5,
+        "cpcb_pct_hr_above_300": 5.0,
+        "cams_pct_hr_above_300": 10.5
+      },
+      {
+        "city": "Chandigarh",
+        "cpcb_mean_aqi": 96.5,
+        "cams_mean_aqi": 196.4,
+        "bias_cams_minus_cpcb": 99.9,
+        "cpcb_pct_hr_above_300": 1.0,
+        "cams_pct_hr_above_300": 2.1
+      },
+      {
+        "city": "Chennai",
+        "cpcb_mean_aqi": 114.5,
+        "cams_mean_aqi": 128.3,
+        "bias_cams_minus_cpcb": 13.8,
+        "cpcb_pct_hr_above_300": 0.9,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Coimbatore",
+        "cpcb_mean_aqi": 73.0,
+        "cams_mean_aqi": 121.5,
+        "bias_cams_minus_cpcb": 48.5,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Delhi",
+        "cpcb_mean_aqi": 258.1,
+        "cams_mean_aqi": 269.1,
+        "bias_cams_minus_cpcb": 11.0,
+        "cpcb_pct_hr_above_300": 38.0,
+        "cams_pct_hr_above_300": 36.2
+      },
+      {
+        "city": "Ernakulam",
+        "cpcb_mean_aqi": 92.4,
+        "cams_mean_aqi": 133.7,
+        "bias_cams_minus_cpcb": 41.3,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.5
+      },
+      {
+        "city": "Gurugram",
+        "cpcb_mean_aqi": 223.7,
+        "cams_mean_aqi": 314.2,
+        "bias_cams_minus_cpcb": 90.5,
+        "cpcb_pct_hr_above_300": 30.5,
+        "cams_pct_hr_above_300": 51.5
+      },
+      {
+        "city": "Guwahati",
+        "cpcb_mean_aqi": 138.5,
+        "cams_mean_aqi": 128.7,
+        "bias_cams_minus_cpcb": -9.8,
+        "cpcb_pct_hr_above_300": 12.9,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Hyderabad",
+        "cpcb_mean_aqi": 109.0,
+        "cams_mean_aqi": 147.7,
+        "bias_cams_minus_cpcb": 38.7,
+        "cpcb_pct_hr_above_300": 0.9,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Jaipur",
+        "cpcb_mean_aqi": 133.7,
+        "cams_mean_aqi": 164.7,
+        "bias_cams_minus_cpcb": 31.0,
+        "cpcb_pct_hr_above_300": 1.1,
+        "cams_pct_hr_above_300": 2.7
+      },
+      {
+        "city": "Jorapokhar",
+        "cpcb_mean_aqi": 158.7,
+        "cams_mean_aqi": 185.4,
+        "bias_cams_minus_cpcb": 26.7,
+        "cpcb_pct_hr_above_300": 6.7,
+        "cams_pct_hr_above_300": 4.1
+      },
+      {
+        "city": "Kochi",
+        "cpcb_mean_aqi": 104.3,
+        "cams_mean_aqi": 133.7,
+        "bias_cams_minus_cpcb": 29.4,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.5
+      },
+      {
+        "city": "Kolkata",
+        "cpcb_mean_aqi": 140.6,
+        "cams_mean_aqi": 201.2,
+        "bias_cams_minus_cpcb": 60.6,
+        "cpcb_pct_hr_above_300": 10.5,
+        "cams_pct_hr_above_300": 17.5
+      },
+      {
+        "city": "Lucknow",
+        "cpcb_mean_aqi": 217.5,
+        "cams_mean_aqi": 201.6,
+        "bias_cams_minus_cpcb": -15.8,
+        "cpcb_pct_hr_above_300": 30.8,
+        "cams_pct_hr_above_300": 12.1
+      },
+      {
+        "city": "Mumbai",
+        "cpcb_mean_aqi": 105.4,
+        "cams_mean_aqi": 199.7,
+        "bias_cams_minus_cpcb": 94.4,
+        "cpcb_pct_hr_above_300": 0.1,
+        "cams_pct_hr_above_300": 36.7
+      },
+      {
+        "city": "Patna",
+        "cpcb_mean_aqi": 240.1,
+        "cams_mean_aqi": 219.2,
+        "bias_cams_minus_cpcb": -20.9,
+        "cpcb_pct_hr_above_300": 37.4,
+        "cams_pct_hr_above_300": 15.9
+      },
+      {
+        "city": "Shillong",
+        "cpcb_mean_aqi": 53.8,
+        "cams_mean_aqi": 123.3,
+        "bias_cams_minus_cpcb": 69.5,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Talcher",
+        "cpcb_mean_aqi": 172.7,
+        "cams_mean_aqi": 202.9,
+        "bias_cams_minus_cpcb": 30.2,
+        "cpcb_pct_hr_above_300": 17.3,
+        "cams_pct_hr_above_300": 14.6
+      },
+      {
+        "city": "Thiruvananthapuram",
+        "cpcb_mean_aqi": 75.9,
+        "cams_mean_aqi": 125.6,
+        "bias_cams_minus_cpcb": 49.7,
+        "cpcb_pct_hr_above_300": 0.0,
+        "cams_pct_hr_above_300": 0.0
+      },
+      {
+        "city": "Visakhapatnam",
+        "cpcb_mean_aqi": 117.3,
+        "cams_mean_aqi": 141.9,
+        "bias_cams_minus_cpcb": 24.7,
+        "cpcb_pct_hr_above_300": 1.5,
+        "cams_pct_hr_above_300": 1.1
+      }
+    ],
+    "scientific_interpretation": "Open-Meteo Copernicus CAMS resolves 0.1\u20130.4 deg gridded regional background rather than localized urban kerbside CAAQM spikes. Consequently, CAMS displays systematically smoothed PM10/AQI upper tails relative to CPCB stations (lower severe >300 prevalence) while O3 surface estimates reflect regional photochemistry. Additionally, 2015-2020 ground records and 2025-2026 CAMS estimates do not overlap in time without configured OPENAQ_API_KEY/XKDR_API_KEY ground feeds."
+  },
+  "fresh_holdout_evaluation": {
+    "available": true,
+    "date_range": [
+      "2025-10-08",
+      "2026-12-12"
+    ],
+    "aligned_samples": 11206,
+    "cities_count": 26,
+    "source": "Open-Meteo CAMS + ERA5 Reanalysis (untouched 2025-2026 domain-shift holdout)",
+    "regression": {
+      "mae": 29.04,
+      "rmse": 41.54,
+      "persistence_mae": 24.04,
+      "persistence_rmse": 38.06,
+      "r2": 0.7333,
+      "skill_vs_persistence_pct": -9.14,
+      "mean_prediction_bias_aqi": -16.63
+    },
+    "classification": {
+      "persistence": {
+        "accuracy": 87.83,
+        "balanced_accuracy": 81.65,
+        "macro_f1": 81.64,
+        "weighted_f1": 87.83,
+        "macro_precision": 81.63,
+        "macro_recall": 81.65,
+        "high_risk_precision": 70.92,
+        "high_risk_recall": 70.92,
+        "high_risk_f1": 70.92,
+        "high_risk_fnr": 29.08,
+        "high_risk_fpr": 2.79,
+        "roc_auc_macro_ovr": null,
+        "brier_score": null
+      },
+      "general": {
+        "accuracy": 85.01,
+        "balanced_accuracy": 74.74,
+        "macro_f1": 76.15,
+        "weighted_f1": 84.7,
+        "macro_precision": 81.19,
+        "macro_recall": 74.74,
+        "high_risk_precision": 81.83,
+        "high_risk_recall": 47.35,
+        "high_risk_f1": 59.99,
+        "high_risk_fnr": 52.65,
+        "high_risk_fpr": 1.01,
+        "roc_auc_macro_ovr": 0.9385,
+        "brier_score": 0.2357
+      },
+      "sensitive": {
+        "accuracy": 85.2,
+        "balanced_accuracy": 78.05,
+        "macro_f1": 78.06,
+        "weighted_f1": 85.21,
+        "macro_precision": 79.35,
+        "macro_recall": 78.05,
+        "high_risk_precision": 75.16,
+        "high_risk_recall": 58.37,
+        "high_risk_f1": 65.71,
+        "high_risk_fnr": 41.63,
+        "high_risk_fpr": 1.85,
+        "roc_auc_macro_ovr": 0.9385,
+        "brier_score": 0.2357
+      }
+    },
+    "conformal_80_cov_pct": 63.38,
+    "conformal_80_width_aqi": 58.64,
+    "conformal_90_cov_pct": 77.98,
+    "conformal_90_width_aqi": 83.62,
+    "horizons": [
+      {
+        "horizon": "Day +1",
+        "samples": 11206,
+        "rmse": 41.54,
+        "persistence_rmse": 38.06,
+        "skill_pct": -9.14,
+        "conformal_80_cov_pct": 63.38,
+        "conformal_80_width": 58.64
+      },
+      {
+        "horizon": "Day +2",
+        "samples": 11180,
+        "rmse": 49.2,
+        "persistence_rmse": 50.17,
+        "skill_pct": 1.93,
+        "conformal_80_cov_pct": 74.07,
+        "conformal_80_width": 89.67
+      },
+      {
+        "horizon": "Day +3",
+        "samples": 11154,
+        "rmse": 53.44,
+        "persistence_rmse": 56.05,
+        "skill_pct": 4.65,
+        "conformal_80_cov_pct": 78.0,
+        "conformal_80_width": 105.84
+      },
+      {
+        "horizon": "Day +4",
+        "samples": 11128,
+        "rmse": 55.87,
+        "persistence_rmse": 59.38,
+        "skill_pct": 5.92,
+        "conformal_80_cov_pct": 78.33,
+        "conformal_80_width": 112.58
+      },
+      {
+        "horizon": "Day +5",
+        "samples": 11102,
+        "rmse": 58.08,
+        "persistence_rmse": 61.36,
+        "skill_pct": 5.35,
+        "conformal_80_cov_pct": 78.82,
+        "conformal_80_width": 117.95
+      },
+      {
+        "horizon": "Day +6",
+        "samples": 11076,
+        "rmse": 60.64,
+        "persistence_rmse": 62.89,
+        "skill_pct": 3.59,
+        "conformal_80_cov_pct": 75.96,
+        "conformal_80_width": 115.69
+      },
+      {
+        "horizon": "Day +7",
+        "samples": 11050,
+        "rmse": 62.0,
+        "persistence_rmse": 63.41,
+        "skill_pct": 2.22,
+        "conformal_80_cov_pct": 75.38,
+        "conformal_80_width": 115.34
+      }
+    ],
+    "dominant_pollutant_accuracy": {
+      "evaluated_samples": 11206,
+      "top1_accuracy_pct": 71.8,
+      "top2_hit_rate_pct": 87.1,
+      "persistence_top1_accuracy_pct": 90.76,
+      "macro_f1_pct": 51.96,
+      "labels": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "CO",
+        "O3"
+      ],
+      "confusion_matrix": [
+        [
+          2068,
+          149,
+          2,
+          45,
+          75
+        ],
+        [
+          70,
+          589,
+          0,
+          20,
+          21
+        ],
+        [
+          2,
+          4,
+          16,
+          4,
+          4
+        ],
+        [
+          2,
+          3,
+          0,
+          13,
+          4
+        ],
+        [
+          1101,
+          1072,
+          9,
+          573,
+          5360
+        ]
+      ],
+      "per_pollutant": [
+        {
+          "pollutant": "PM2.5",
+          "support": 2339,
+          "precision_pct": 63.77,
+          "recall_pct": 88.41
+        },
+        {
+          "pollutant": "PM10",
+          "support": 700,
+          "precision_pct": 32.42,
+          "recall_pct": 84.14
+        },
+        {
+          "pollutant": "SO2",
+          "support": 30,
+          "precision_pct": 59.26,
+          "recall_pct": 53.33
+        },
+        {
+          "pollutant": "CO",
+          "support": 22,
+          "precision_pct": 1.98,
+          "recall_pct": 59.09
+        },
+        {
+          "pollutant": "O3",
+          "support": 8115,
+          "precision_pct": 98.1,
+          "recall_pct": 66.05
+        }
+      ],
+      "note": "Computed using daily city_day pollutant averages; actual 8h peak CO/O3 sub-indices can differ from 24h daily mean CO/O3."
+    },
+    "decision_engine_audit": {
+      "disagreement_rates": {
+        "total_samples": 11206,
+        "general_tier_disagreement_count": 590,
+        "general_tier_disagreement_pct": 5.27,
+        "sensitive_tier_disagreement_count": 734,
+        "sensitive_tier_disagreement_pct": 6.55,
+        "note": "Percentage of held-out Test days where map_risk_tier(predicted_aqi) disagrees with thresholded classifier risk tier."
+      },
+      "healthy_adult_walking": {
+        "profile": "healthy_adult",
+        "activity": "walking",
+        "total_evaluated": 11206,
+        "recommendation_distribution": {
+          "GO OUTDOORS": 2373,
+          "GO WITH CAUTION": 6711,
+          "LIMIT OUTDOOR ACTIVITIES": 1529,
+          "STAY INDOORS IF POSSIBLE": 593
+        },
+        "by_actual_cpcb_tier": {
+          "actual_low_0_100": {
+            "GO OUTDOORS": 1912,
+            "GO WITH CAUTION": 365,
+            "LIMIT OUTDOOR ACTIVITIES": 2,
+            "STAY INDOORS IF POSSIBLE": 0
+          },
+          "actual_moderate_poor_101_300": {
+            "GO OUTDOORS": 461,
+            "GO WITH CAUTION": 6281,
+            "LIMIT OUTDOOR ACTIVITIES": 1090,
+            "STAY INDOORS IF POSSIBLE": 115
+          },
+          "actual_very_poor_severe_301_500": {
+            "GO OUTDOORS": 0,
+            "GO WITH CAUTION": 65,
+            "LIMIT OUTDOOR ACTIVITIES": 437,
+            "STAY INDOORS IF POSSIBLE": 478
+          }
+        },
+        "reconciliation_triggers": {
+          "classifier_higher_than_regression_escalations": 53,
+          "regression_higher_than_classifier_overrides": 26,
+          "conformal_upper_bound_escalations": 0
+        },
+        "safety_metrics": {
+          "severe_days_support": 980,
+          "severe_days_limit_or_stay_indoors_pct": 93.37,
+          "severe_days_stay_indoors_pct": 48.78,
+          "severe_days_erroneously_go_outdoors": 0,
+          "clean_days_support": 2279,
+          "clean_days_stay_indoors_false_alarm_pct": 0.0
+        }
+      },
+      "asthma_jogging": {
+        "profile": "asthma",
+        "activity": "jogging",
+        "total_evaluated": 11206,
+        "recommendation_distribution": {
+          "GO OUTDOORS": 19,
+          "GO WITH CAUTION": 2354,
+          "LIMIT OUTDOOR ACTIVITIES": 6711,
+          "STAY INDOORS IF POSSIBLE": 2122
+        },
+        "by_actual_cpcb_tier": {
+          "actual_low_0_100": {
+            "GO OUTDOORS": 19,
+            "GO WITH CAUTION": 1893,
+            "LIMIT OUTDOOR ACTIVITIES": 365,
+            "STAY INDOORS IF POSSIBLE": 2
+          },
+          "actual_moderate_poor_101_300": {
+            "GO OUTDOORS": 0,
+            "GO WITH CAUTION": 461,
+            "LIMIT OUTDOOR ACTIVITIES": 6281,
+            "STAY INDOORS IF POSSIBLE": 1205
+          },
+          "actual_very_poor_severe_301_500": {
+            "GO OUTDOORS": 0,
+            "GO WITH CAUTION": 0,
+            "LIMIT OUTDOOR ACTIVITIES": 65,
+            "STAY INDOORS IF POSSIBLE": 915
+          }
+        },
+        "reconciliation_triggers": {
+          "classifier_higher_than_regression_escalations": 222,
+          "regression_higher_than_classifier_overrides": 1,
+          "conformal_upper_bound_escalations": 318
+        },
+        "safety_metrics": {
+          "severe_days_support": 980,
+          "severe_days_limit_or_stay_indoors_pct": 100.0,
+          "severe_days_stay_indoors_pct": 93.37,
+          "severe_days_erroneously_go_outdoors": 0,
+          "clean_days_support": 2279,
+          "clean_days_stay_indoors_false_alarm_pct": 0.09
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "protocol_version": "1.0.0",
+  "created_at_utc": "2026-12-27T05:03:28.447679+00:00",
+  "status": "PRE_REGISTERED_AWAITING_APPROVAL_TO_ENABLE_PERSISTENT_COLLECTION",
+  "auto_promotion_allowed": false,
+  "horizon": "23:00 IST -> Day +1 (strict <=22:59:59 IST observation cutoff)",
+  "ground_truth_gate": {
+    "canonical_source": "CPCB hourly ground observations (data.gov.in OGD / verified XKDR CPCB)",
+    "min_distinct_ist_hours": 16,
+    "min_pollutants_including_pm": 3,
+    "exclude_replay_modeled_simulated": true
+  },
+  "candidates": {
+    "V3.8.1_2300_Clean": {
+      "role": "Frozen Next-Day Champion",
+      "artifact_path": "reports/v38_opt/v38_2300_bundle.joblib",
+      "sha256": "a83adb99325ac40f6b0a5e5a8d454b1bfa3b705abd9a483f3065b5cab6c547ce",
+      "features_total": 252,
+      "thresholds": {
+        "t_general": 0.57,
+        "t_sensitive": 0.025
+      },
+      "live_feature_readiness": "PARTIAL_BLOCKED_FEATURE_PIPELINE",
+      "feature_breakdown": {
+        "v38_v310_hourly": 150,
+        "fc_t1_nwp": 16,
+        "spatial_peer": 17,
+        "firms_fire": 13,
+        "cams_t0": 6,
+        "era5_lag5": 3,
+        "lags_calendar_other": 47
+      },
+      "verified_live_parity_in_existing_db": 0.091,
+      "operational_blockers": [
+        "macOS launchd com.airseva.collector exits 78 (TCC PermissionError on ~/Desktop/anty/.venv/pyvenv.cfg)",
+        "Live builder src/v312_prospective_eval.py::_build_city_causal_row populates ~23-50 of 252 features (FIRMS active fire 13f, spatial peer 20-22h 17f, ERA5 lag-5 3f, and full lag1-30 history not yet wired live)"
+      ]
+    },
+    "E1_GrandHybrid_Fixed_Causal": {
+      "role": "Frozen Experimental Challenger",
+      "composite_sha256": "81c97e32f4ba3549c930ca0579743d8598127d903c0b49273c15a38405e5035d",
+      "n_component_files": 17,
+      "component_hashes": {
+        "v2_model_metadata.json": "8cd337b74bc8ed29408f2cdc6124793537729466fc0c33f8c7a3d590d8a91c96",
+        "P4b_Dist_MultiQ_Causal160.cbm": "5a0b4d86b5d2ff050fa90737151a244f56fd932cb410ad33495fffc2272ca25b",
+        "P5a_Causal_PM25.cbm": "502e9313fee88560e55d22ba500bc5d20624524cdb24a97097307bba0361883d",
+        "P5a_Causal_PM10.cbm": "c078e538c2e6fbccb94580fffa7d1634a2afb3b30fd31a716f03213f8dba2a18",
+        "P5a_Causal_O3.cbm": "f88fdb3ba7eecb3a1da4a45d146c83ba0b99f70d36566ef1d6955ef74d9cc815",
+        "P5a_Causal_NO2.cbm": "e2b8bcebcd14d114dba1273a6853c65ec5eeba77a0af88a1961ea0f859d59718",
+        "M1_Fixed_MT_Trans72_Causal_seed101.pt": "edc66bf845da8bd6c8cead6de0083b5756a86b4b810c990f8d060c7aeac808e3",
+        "M1_Fixed_MT_Trans72_Causal_seed202.pt": "408fdd473cb242629dfc3f30a2250a43dbc36374c08ae1d628657bc3fbe90273",
+        "M1_Fixed_MT_Trans72_Causal_seed42.pt": "2eb6b9ec2ce347c2106eb1cb95bd6b55ddf83d646d1f38472b36412071b7aaa5",
+        "M2_Fixed_MT_Trans72_TailWt_Causal_seed101.pt": "6a744001891bd8289d1d7e721bf505d366508c0da38dbe21ef4a561259600518",
+        "M2_Fixed_MT_Trans72_TailWt_Causal_seed202.pt": "71d161b3141ac2ea534317382effffc41e58581621c1bdc1e0d7e00de3ca7df4",
+        "M2_Fixed_MT_Trans72_TailWt_Causal_seed42.pt": "7d9bb2b6f44a2b6f55c10d7b175aad12a241df184dee106dc34d5aee2396c9cb",
+        "M3_Fixed_MT_Trans72_Anchor_Causal_seed101.pt": "beac7289a8e8263dfae595073af9af70fdafd5f8cb4008d41c9f1e4f1653ec45",
+        "M3_Fixed_MT_Trans72_Anchor_Causal_seed202.pt": "3b2a5b89df91d77e040aeb5d61abbcd4eedf2a3b16dcbb0205b4bbf1ad4fcc43",
+        "M3_Fixed_MT_Trans72_Anchor_Causal_seed42.pt": "760cb2886dcf1fd3f73db929cad08b7e2cfd99579df085327731ccc5763fd2fa",
+        "M4_Fixed_MT_TCN168_Anchor_Causal_seed101.pt": "d929f72f67ac9ab277f9870dd54095b771389987cc07029ecbb33b2bbdf46e17",
+        "M4_Fixed_MT_TCN168_Anchor_Causal_seed42.pt": "38ec4eb9cfbf71f034d9645e255c40ffc81acc299afe3da1714423148d41745a"
+      },
+      "ensemble_weights": {
+        "N0_V381_Champion": 0.1767,
+        "P5a_Causal_Copula_Ref": 0.0984,
+        "P7a_Ens_Causal_Phys_Ref": 0.3136,
+        "M1_Fixed_MT_Trans72_Causal_Cls": 0.0006,
+        "M2_Fixed_MT_Trans72_TailWt_Causal_Cls": 0.1748,
+        "M3_Fixed_MT_Trans72_Anchor_Causal_Cls": 0.0,
+        "M4_Fixed_MT_TCN168_Anchor_Causal_Cls": 0.2359,
+        "M3_GaussCopula": 0.0,
+        "M4_GaussCopula": 0.0,
+        "M4_StudentTCopula": 0.0
+      },
+      "features_total": 384,
+      "additional_inputs": "168h (7-day) continuous hourly tensor (M4 TCN168: 23.59%) + 72h tensor (M1/M2 Trans72: 17.54%)",
+      "live_feature_readiness": "BLOCKED_NOT_LIVE_READY",
+      "feature_breakdown": {
+        "v38_v310_hourly": 171,
+        "t1sp_bg291_unused_stations": 109,
+        "fc_t1_nwp": 16,
+        "firms_fire": 13,
+        "cams_t0": 6,
+        "era5_lag5": 3,
+        "lags_calendar_other": 66
+      },
+      "operational_blockers": [
+        "macOS launchd com.airseva.collector exits 78 (TCC PermissionError under ~/Desktop)",
+        "109 t1sp_* features require live hourly ingestion of 401 unused bg291 regional stations (collector currently gathers city hubs only)",
+        "M4 (23.59% weight) requires 168 continuous observed hours; M2/M1 (17.54%) require 72 continuous hours",
+        "Dual-runtime requirement: PyTorch 2.8.0 (.dl_venv) + CatBoost (AirSeva/.venv); not bundled in Flask production image",
+        "13 FIRMS active-fire and 3 ERA5 lag-5 causal extractors not yet wired into live runtime"
+      ]
+    },
+    "V3.9_RT_Snapshot_Hybrid": {
+      "role": "Deployed Live Operational Service Tier (Evaluated Separately)",
+      "artifact_path": "reports/v39_opt/v39_rt_hybrid_bundle.joblib",
+      "sha256": "351b300844271d98df3edcf1ebfe2324b9e2a991043fd4b37494dbbee4ed1821",
+      "features_total": 143,
+      "live_feature_readiness": "LIVE_OPERATIONAL_READY",
+      "note": "Separate live snapshot tier; NEVER relabeled as frozen V3.8.1_2300_Clean or E1_GrandHybrid_Fixed_Causal."
+    },
+    "V3.8.1_Ops_Clean": {
+      "role": "Operational Fallback Tier (Evaluated Separately)",
+      "artifact_path": "reports/v38_opt/v38_ops_live_bundle.joblib",
+      "sha256": "405108b68300875d52f2f1708e4d05ac803126eb90d07ef2a03b49feee8659f2",
+      "features_total": 99,
+      "live_feature_readiness": "LIVE_FALLBACK_READY",
+      "note": "Emergency fallback when live snapshot/lag coverage is incomplete."
+    },
+    "V3.12_Residual_Challenger_Existing_Shadow": {
+      "role": "Existing Frozen Shadow Challenger (Preserved)",
+      "artifact_path": "reports/v312_cams_ads/residual_exp/v312_res_challenger_bundle.joblib",
+      "sha256": "4e7ce16298d91d930036e2e3ef930828611928d0e5790a170ab42d0c338983bf",
+      "live_feature_readiness": "SHADOW_WARMUP_PARTIAL"
+    }
+  },
+  "monitoring_milestones": [
+    {
+      "verified_pairs": 25,
+      "purpose": "Pipeline sanity & latency audit (monitoring only, NOT promotion)"
+    },
+    {
+      "verified_pairs": 50,
+      "purpose": "Calibration & missingness check (monitoring only, NOT promotion)"
+    },
+    {
+      "verified_pairs": 100,
+      "purpose": "Regional coverage & error-band check (monitoring only, NOT promotion)"
+    },
+    {
+      "verified_pairs": 200,
+      "purpose": "Interim paired CI report (monitoring only, NOT promotion)"
+    }
+  ],
+  "pre_registered_winner_criteria": {
+    "min_verified_paired_city_dates": 1000,
+    "min_distinct_calendar_days": 60,
+    "min_distinct_cities": 15,
+    "min_indian_regions": 4,
+    "min_verified_high_risk_gt300_events": 30,
+    "min_distinct_seasons": 2,
+    "min_required_feature_parity_fraction": 0.9,
+    "dependence_accounting": "Paired 7-day calendar block bootstrap (B=2,000) accounting for cross-city same-day spatial correlation and multi-day episode autocorrelation",
+    "safety_non_regression": {
+      "sensitive_recall_delta_pp_min": -1.0,
+      "hr_precision_min_pct": 80.0,
+      "api_success_rate_min_pct": 95.0,
+      "inference_p95_sec_max": 5.0,
+      "peak_rss_gb_max": 2.0
+    },
+    "suppress_live_percentages_below_verified_pairs": 25
+  }
+}

@@ -1,0 +1,6 @@
+source,live_availability_pct_5cities,requires_api_key,credentials_present,status_note
+Open-Meteo Weather+BLH+SubDayNWP,100.0,False,True,Operational via quota-aware SQLite cache.
+Open-Meteo CAMS+Dust+AOD,100.0,False,True,Operational via quota-aware SQLite cache.
+FMI SILAM Global CTM (t+1),100.0,False,True,Operational via quota-aware SQLite cache.
+NASA FIRMS 7d NRT Active Fires,100.0,False,True,Operational via quota-aware SQLite cache.
+CPCB Real-Time OGD API,0.0,True,False,BLOCKED: DATA_GOV_IN_API_KEY unconfigured (0 chars in .env).

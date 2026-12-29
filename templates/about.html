@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — About &amp; Scientific Methodology{% endblock %}
+
+{% block content %}
+<section class="hero-strip">
+  <div>
+    <span class="eyebrow">AirSeva V3.12 &bull; Provenance, Governance &amp; Methodology</span>
+    <h1 id="main-content" tabindex="-1">About &amp; Scientific Methodology</h1>
+    <p class="hero-desc">
+      How AirSeva separates ground monitoring truth from atmospheric models, guards against temporal leakage, freezes model governance, and translates AQI forecasts into non-clinical outdoor exposure guidance.
+    </p>
+  </div>
+</section>
+
+<div class="about-grid">
+  <article class="card">
+    <h2>1. Frozen Final Model Governance</h2>
+    <ul>
+      <li><strong>Historical Next-Day Benchmark Champion &mdash; <code>V3.8.1_2300_Clean</code> (252 features):</strong> Strict <code>&le;22:59:59 IST</code> cutoff, zero hour-23 leakage, zero delayed Day-t ERA5 reanalysis. Frozen on <code>2024 Val</code> (Dev <code>2025–2026</code>: <code>R&sup2; = 0.8425, RMSE = 25.44, Accuracy = 89.77%, Macro F1 = 83.20%</code>).</li>
+      <li><strong>Current Operational Real-Time Model &mdash; <code>V3.9_RT_Snapshot_Hybrid</code> (143 features):</strong> Live ground-anchored snapshot + Open-Meteo CAMS/NWP + FIRMS (Dev <code>2025–2026</code>: <code>R&sup2; = 0.8050, RMSE = 28.30, Accuracy = 88.01%, HR Precision = 87.34%, ROC-AUC = 0.9719</code>).</li>
+      <li><strong>Operational Fallback &mdash; <code>V3.8.1_Ops_Clean</code> (99 features):</strong> Used only when real-time CPCB snapshot telemetry is unavailable (strictly labeled modeled estimate, never ground truth).</li>
+      <li><strong>Shadow Challenger &mdash; <code>V3.12_Residual_Challenger</code> (<code>Blend50_ResCAMS_Exc25</code>):</strong> Predicts <code>ΔAQI = Tomorrow_AQI − v38_aqi_00_22</code> using CPCB, weather, and Copernicus ADS CAMS forecast changes. Retained in shadow mode pending independent prospective live validation.</li>
+      <li><strong>Morning &amp; Midday Services &mdash; <code>V3.9_0600_Clean</code> &amp; <code>V3.9_1200_Clean</code>:</strong> Audited zero-ERA5 same-day models (Dev <code>R&sup2; = 0.9023</code> morning, <code>0.9443</code> midday). Shorter horizons are strictly separated from 23:00 IST next-day forecasts.</li>
+      <li><strong>Archived Research &amp; Closed Branches:</strong> <code>E1 Hybrid</code>, <code>V3.8.2</code> Knowledge Distillation pilot, <code>S0_DropRobust</code> ablation, and retired legacy models (<code>V3.0</code>, <code>V3.3</code>, <code>V3.7</code>) remain preserved separately in the research archive without production promotion.</li>
+    </ul>
+    <p class="muted-note">Full class-wise diagnostics, recall values, confusion matrices, and unsuccessful experiments are published openly in the <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.</p>
+  </article>
+
+  <article class="card">
+    <h2>2. Multi-Source Data Lineage</h2>
+    <ul>
+      <li><strong>xKDR India CPCB Ground Archive (2015–2026):</strong> 143 monthly Parquet shards (<code>152.47M+</code> hourly rows, 197 stations, 27 cities including <code>Vijayawada</code>), aggregated using official Indian CPCB NAQI rules (&ge;16/24h particulates/NO<sub>2</sub>/SO<sub>2</sub>/NH<sub>3</sub>, peak 8h rolling &ge;6/8h CO/O<sub>3</sub>, capped <code>[0, 500]</code>).</li>
+      <li><strong>Authenticated Real-Time CPCB (<code>data.gov.in</code> OGD):</strong> Incremental hourly city &amp; station store (<code>v39_cpcb_hourly_store</code>, <code>v311_cpcb_station_obs</code>) with sub-index inversion and <code>&ge;16h</code> completeness gate before reconciling pending predictions.</li>
+      <li><strong>Copernicus ADS CAMS (<code>00Z t+1</code> India Subset):</strong> 42 lean Parquet chunks (<code>20/20</code> <code>sfc</code> quarters <code>2022–2026-11-07</code>; <code>19/20</code> <code>ml137</code> quarters &mdash; <code>2022Q2</code> genuinely <code>NaN</code>).</li>
+      <li><strong>Open-Meteo NWP/CAMS, FMI SILAM v6.1 &amp; NASA FIRMS VIIRS:</strong> Pre-issued weather forecasts, boundary layer height, dust/AOD, CTM runs, and upwind active-fire smoke transport features.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>3. Zero-Leakage, Uncertainty &amp; Advisory Policy</h2>
+    <ul>
+      <li><strong>Strict Chronological Splits &amp; Prospective Logging:</strong> Train (<code>&le;2023-12-23</code>), <code>Val-Opt 2024</code> (calibration/Platt), disjoint <code>Val-Cal-Ext 2024</code> (thresholds &amp; split-conformal intervals), frozen Dev Benchmark (<code>2025–2026</code>), and live <code>is_backtest=0</code> prospective shadow ledger (<code>v312_prospective_shadow_log</code>).</li>
+      <li><strong>Zero Fabrication &amp; Zero SMOTE:</strong> Missing observations remain <code>NaN</code>; no synthetic oversampling (SMOTE/ADASYN/GAN) exists anywhere in training or evaluation pipelines.</li>
+      <li><strong>Stateless Non-Clinical Guidance:</strong> Health profile, activity, and duration parameters tailor outdoor precautions without persisting personal health data and never claim medical diagnosis or guaranteed safety.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>4. Future Enhancements &amp; Technical Documentation</h2>
+    <ul>
+      <li><strong>Ongoing Live Validation:</strong> Accumulate complete (<code>&ge;16h/day</code>) prospective forecast–observation pairs to evaluate live operational accuracy independently of <code>2025–2026</code> historical benchmarks.</li>
+      <li><strong>Extreme-Pollution Forecasting:</strong> Investigate adaptive uncertainty bands for volatile high-pollution days, finer ozone peak modeling, and denser multi-station coverage outside major metros.</li>
+      <li><strong>Clinical &amp; Linguistic Review:</strong> Complete expert medical and language review for Health Knowledge Base entries and Hindi/Telugu advisory text.</li>
+      <li><strong>Full Technical Record:</strong> Complete evaluation metrics, class-wise diagnostics, unresolved empirical limitations, and archived research experiments are published openly in the <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.</li>
+    </ul>
+    <p class="muted-note">AirSeva provides city-level environmental decision support, clearly distinguishes modeled estimates from ground readings, and is not a medical diagnosis or guarantee of safety.</p>
+
+    <h3>References &amp; Author</h3>
+    <ul class="ref-list">
+      <li>Central Pollution Control Board (CPCB India) &mdash; <em>National Air Quality Index (NAQI) Technical Report</em>.</li>
+      <li>xKDR Forum &mdash; <em>India Air Quality Database</em> &amp; Copernicus Atmosphere Monitoring Service (CAMS).</li>
+      <li>FMI SILAM Global CTM, NASA FIRMS VIIRS &amp; WHO (2021) Global Air Quality Guidelines.</li>
+      <li><strong>Project Author:</strong> Syed Nagulmeera, B.Tech CSE (AIML), SRM University AP.</li>
+    </ul>
+  </article>
+</div>
+{% endblock %}

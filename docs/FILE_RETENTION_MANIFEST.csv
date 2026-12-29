@@ -1,0 +1,664 @@
+relative_path,size_bytes,classification,included_in_release_zip,reason
+.dockerignore,481,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+.env,287,Sensitive/private file,no,Private credentials or local machine LaunchAgent; excluded
+.env.example,660,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+.github/workflows/ci.yml,3046,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+.gitignore,1100,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+.pytest_cache/.gitignore,37,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+.pytest_cache/CACHEDIR.TAG,191,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+.pytest_cache/README.md,302,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+.pytest_cache/v/cache/lastfailed,713,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+.pytest_cache/v/cache/nodeids,7166,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+ARCHITECTURE.md,7568,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+CLASSIFICATION_OPTIMIZATION_REPORT.md,14744,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+Dockerfile,842,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+FINAL_ENHANCEMENT_REPORT.md,10144,Research-only artifact,no,Not required for lightweight public source release
+FINAL_ENVIRONMENTAL_INTELLIGENCE_REPORT.md,11199,Research-only artifact,no,Not required for lightweight public source release
+FINAL_QA_AUDIT_REPORT.md,13664,Research-only artifact,no,Not required for lightweight public source release
+LICENSE,1297,Required documentation,yes,"Core repository documentation, license, or model manifest"
+PHASE11_COMPLETION_REPORT.md,11856,Research-only artifact,no,Not required for lightweight public source release
+PHASE11_HEALTH_360_REPORT.md,10048,Research-only artifact,no,Not required for lightweight public source release
+PHASE8_FINAL_REPORT.md,5121,Research-only artifact,no,Not required for lightweight public source release
+PHASE9_REPORT.md,13606,Research-only artifact,no,Not required for lightweight public source release
+Procfile,108,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+README.md,19466,Required documentation,yes,"Core repository documentation, license, or model manifest"
+THIRD_PARTY_NOTICES.md,3134,Required documentation,yes,"Core repository documentation, license, or model manifest"
+V310_NEXTDAY_RECALL_OPTIMIZATION_REPORT.md,16411,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V311_CONTINUOUS_COLLECTION_AND_ROOT_CAUSE_REPORT.md,11595,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V312_FINAL_EXPERIMENTS_AND_PROSPECTIVE_REPORT.md,15939,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V32_OPTIMIZATION_REPORT.md,14372,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V33_OPTIMIZATION_REPORT.md,13137,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V34_REPORT.md,11822,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V35_FINAL_REPORT.md,15496,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V36_FINAL_REPORT.md,16605,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V37_NEXTDAY_OPTIMIZATION_REPORT.md,18772,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V38_OPERATIONAL_RELIABILITY_REPORT.md,16153,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+V39_FINAL_OPERATIONAL_REPORT.md,16059,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+__pycache__/app.cpython-311.pyc,254828,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+__pycache__/config.cpython-311.pyc,8457,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+app.py,180688,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+artifacts/champion_registry.json,2004,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/city_metrics.csv,6147,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/city_metrics.json,27342,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/classification_comparison.csv,1442,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/horizon_metrics.csv,1070,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/metrics_summary.json,97280,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/pollutant_metrics.csv,625,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/regression_comparison.csv,578,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/seasonal_metrics.csv,240,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/evaluation/threshold_sweep.csv,1018,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/metadata/city_history_snapshots.json,115115,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/v2_champion_backup/classification/airseva_classifier_bundle.joblib,1430401,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+artifacts/v2_champion_backup/evaluation/city_metrics.csv,6147,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/city_metrics.json,27342,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/classification_comparison.csv,1442,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/horizon_metrics.csv,1070,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/metrics_summary.json,97280,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/pollutant_metrics.csv,625,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/regression_comparison.csv,578,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/seasonal_metrics.csv,240,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/evaluation/threshold_sweep.csv,1018,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/metadata/city_history_snapshots.json,115115,Research-only artifact,no,Archived backup metadata
+artifacts/v2_champion_backup/pollutants/airseva_pollutant_bundle.joblib,488241,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+artifacts/v2_champion_backup/regression/airseva_multi_horizon_bundle.joblib,1555409,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+artifacts/v2_champion_backup/regression/airseva_regressor_bundle.joblib,735277,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+artifacts/v3_champion/v3_cams_specialist_bundle.joblib,9918600,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+artifacts/v3_champion/v3_city_history_snapshots.json,396632,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/v3_champion/v3_classifier_bundle.joblib,27519360,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+artifacts/v3_champion/v3_evaluation_summary.json,54084,Required reproducibility artifact,yes,Model registry or evaluation metadata
+artifacts/v3_champion/v3_regressor_bundle.joblib,68494889,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+config.py,7862,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+data/health_kb/conditions_kb.json,46112,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+data/ops_cache/api_cache.sqlite,3543040,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/ops_cache/collector.err.log,31037,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+data/ops_cache/collector.out.log,0,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+data/processed/fresh_holdout_2025_2026_daily.csv,1715727,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/open_meteo_cams_2022_2026.parquet,1636241,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/recent_daily_observations.csv,94945,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v311_collector_runs.parquet,7556,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v311_cpcb_genuine_trends.parquet,12418,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v311_cpcb_station_obs.parquet,32246,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v311_ctm_forecast_archive.parquet,25836,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v311_silam_ctm_sep_dec_2026.parquet,113787,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v312_prospective_shadow_log.parquet,28938,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v33_cams_dust_aod_2022_2026.parquet,400110,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v33_dataset_coverage_report.json,1067,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v34_silam_ctm_sep_nov_2026.parquet,113787,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v39_cpcb_incremental_store.parquet,37236,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v39_unseen12b_24h_to_22_kinetics.parquet,516205,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v3_cpcb_cams_domain_report.json,4359,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/v3_supervised_summary.json,444,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/xkdr_cpcb_daily_v3.parquet,26669465,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/xkdr_daily_summary.json,662,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/xkdr_ground_met_v3.parquet,4509158,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/processed/xkdr_validation_report.json,63704,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/raw/city_day.csv,2574056,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/raw/city_weather_2015_2020.csv,4256738,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/raw/provenance_manifest.json,3847,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/raw/stations.csv,14237,Research-only artifact,no,Third-party raw/processed dataset (not redistributed; see THIRD_PARTY_NOTICES.md)
+data/silam_cache/silam_t1_2026-09-08.parquet,9263,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-09.parquet,9226,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-10.parquet,9256,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-11.parquet,9250,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-12.parquet,9245,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-13.parquet,9217,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-14.parquet,9223,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-15.parquet,9233,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-16.parquet,9253,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-17.parquet,9262,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-18.parquet,9271,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-19.parquet,9268,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-20.parquet,9238,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-21.parquet,9272,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-22.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-23.parquet,9211,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-24.parquet,9232,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-25.parquet,9181,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-26.parquet,9188,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-27.parquet,9186,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-28.parquet,9274,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-29.parquet,9249,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-09-30.parquet,9246,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-01.parquet,9325,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-02.parquet,9272,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-03.parquet,9252,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-04.parquet,9242,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-05.parquet,9261,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-06.parquet,9239,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-07.parquet,9262,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-08.parquet,9253,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-09.parquet,9244,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-10.parquet,9242,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-11.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-12.parquet,9281,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-13.parquet,9277,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-14.parquet,9210,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-15.parquet,9255,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-16.parquet,9255,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-17.parquet,9258,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-18.parquet,9275,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-19.parquet,9264,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-20.parquet,9271,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-21.parquet,9257,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-22.parquet,9272,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-23.parquet,9271,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-24.parquet,9262,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-25.parquet,9267,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-26.parquet,9253,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-27.parquet,9309,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-28.parquet,9294,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-29.parquet,9268,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-30.parquet,9256,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-10-31.parquet,9260,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-01.parquet,9245,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-02.parquet,9287,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-03.parquet,9293,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-04.parquet,9311,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-05.parquet,9254,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-06.parquet,9287,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-07.parquet,9304,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-08.parquet,9271,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-09.parquet,9299,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-10.parquet,9280,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-11.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-12.parquet,9313,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-13.parquet,9277,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-14.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-15.parquet,9251,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-16.parquet,9241,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-17.parquet,9294,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-18.parquet,9279,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-19.parquet,9276,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-20.parquet,9277,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-21.parquet,9293,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-22.parquet,9241,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-23.parquet,9297,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-24.parquet,9264,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-25.parquet,9271,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-26.parquet,9344,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-27.parquet,9302,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-28.parquet,9265,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-29.parquet,9268,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-11-30.parquet,9293,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-01.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-02.parquet,9270,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-03.parquet,9290,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-04.parquet,9299,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-05.parquet,9275,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-06.parquet,9278,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-07.parquet,9261,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-08.parquet,9283,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-09.parquet,9287,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-10.parquet,9313,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-11.parquet,9291,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-12.parquet,9267,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-13.parquet,9272,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-14.parquet,9250,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-15.parquet,9266,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-16.parquet,9282,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-17.parquet,9302,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/silam_cache/silam_t1_2026-12-18.parquet,9296,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v36_nwp_aft_eve_2022_2026.parquet,524198,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1518_b1.parquet,205574,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1518_b2.parquet,198049,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1518_b3.parquet,192628,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1922_b1.parquet,203288,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1922_b2.parquet,197933,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_1922_b3.parquet,192733,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_2326_b1.parquet,166891,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_2326_b2.parquet,159839,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/blh_v33_2326_b3.parquet,156696,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/era5_daily_b1.parquet,331694,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/era5_daily_b2.parquet,326977,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/era5_daily_b3.parquet,332754,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/era5_daily_vijayawada_full.parquet,111462,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/hist_fc_b1.parquet,162026,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/hist_fc_b2.parquet,159439,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_backfill/hist_fc_b3.parquet,162483,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+data/wx_cache/v3_weather_2015_2026.parquet,1260820,Regenerable cache,no,Ephemeral runtime API/weather/CTM cache
+database/airseva.db,1617920,Sensitive/private file,no,Local runtime SQLite DB/WAL state; excluded (recreated fresh on startup)
+database/airseva.db-shm,32768,Sensitive/private file,no,Local runtime SQLite DB/WAL state; excluded (recreated fresh on startup)
+database/airseva.db-wal,0,Sensitive/private file,no,Local runtime SQLite DB/WAL state; excluded (recreated fresh on startup)
+database/v33_prospective_verification.db,585728,Sensitive/private file,no,Local runtime SQLite DB/WAL state; excluded (recreated fresh on startup)
+docker-compose.yml,1055,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+docs/CLINICAL_REVIEW_CHECKLIST.md,11216,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/COLLECTOR_RELIABILITY_RUNBOOK.md,5943,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md,23714,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+docs/DATA_INTEGRITY_REPORT.md,5401,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/DATA_SETUP_AND_LICENSING.md,4190,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/DB_CHECKSUM_FORENSICS.md,3576,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/DEMO_VIDEO_WALKTHROUGH.md,5582,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/DEPLOYMENT.md,4765,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/DEPLOYMENT_GUIDE.md,5901,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/FILE_RETENTION_MANIFEST.csv,77977,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/FINAL_360_AUDIT_REPORT.md,8843,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/FINAL_RELEASE_READINESS_REPORT.md,8491,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/FINAL_TEST_RESULTS.md,5611,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/GITHUB_RELEASE_READINESS.md,6202,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/HEALTH_KNOWLEDGE_BASE.md,8088,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/KNOWN_LIMITATIONS.md,5076,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/LIMITATIONS_AND_FUTURE_RESEARCH.md,14354,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/LIVE_NATIVE_TRAINING_PLAN.md,12951,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/OPERATIONAL_DATA_SOURCE_FEASIBILITY_REPORT.md,10987,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/OPERATIONAL_MODEL_IMPROVEMENT_AUDIT.md,12005,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/PERFORMANCE_AUDIT_REPORT.md,4143,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/PROSPECTIVE_LIVE_VALIDATION_PROTOCOL.md,8215,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+docs/SCIENTIFIC_INTEGRITY_REPORT.md,5034,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/SECURITY_AUDIT_REPORT.md,6138,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/V382_KD_FEASIBILITY_AUDIT.md,19639,Required documentation,yes,"Technical, security, scientific, or release documentation"
+docs/figures/01_actual_vs_predicted_aqi.png,311734,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/02_regression_r2_rmse_mae.png,205766,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/03_3class_accuracy_macro_f1_balacc.png,187910,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/04_residual_distribution_and_bands.png,124823,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/05_confusion_matrices_counts.png,109122,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/06_historical_prediction_trend.png,353827,Required documentation,yes,Public README screenshot / recall-free figure
+docs/figures/07_forecast_horizon_progression.png,144756,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/analytics_desktop.png,142784,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/dashboard_desktop.png,198623,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/dashboard_mobile.png,95851,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/evaluation_desktop.png,221381,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/evaluation_mobile.png,170757,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/intro_3d_scene4.png,232822,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/intro_static_fallback.png,135392,Required documentation,yes,Public README screenshot / recall-free figure
+docs/screenshots/planner_mobile.png,129753,Required documentation,yes,Public README screenshot / recall-free figure
+notebooks/AirSeva_Model_Evaluation.ipynb,11881,Required reproducibility artifact,yes,Reproducibility notebook
+render.yaml,789,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+reports/classification_opt/baseline_task1_task2_audit.json,81654,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/baseline_threshold_sweep_005_095.csv,75993,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/feature_ablation_results.csv,1043,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/task4_model_comparison_val2024.csv,1976,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/task4_val_cal_ext_threshold_sweep.csv,40429,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/task5_model_comparison_test.csv,3862,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/classification_opt/task5_task6_final_evaluation.json,58427,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/figures/01_historical_aqi_trends.png,211038,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/02_actual_vs_predicted_aqi.png,119741,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/03_future_7day_forecast_benchmark.png,71014,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/04_pollutant_distributions.png,33890,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/05_model_comparison.png,56210,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/06_residual_error_distribution.png,33423,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/07_walk_forward_learning_curve.png,46676,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/08_confusion_matrices.png,69239,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/09_city_wise_performance.png,68424,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/10_seasonal_performance.png,29409,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/11_shap_feature_importance.png,59142,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/12_cams_domain_calibration.png,41912,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/classification_comparison.png,202495,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/cls_ablation_and_tradeoff.png,237100,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/cls_baseline_confusion_error_anatomy.png,108198,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/cls_baseline_pr_roc_curves.png,303619,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/cls_v31_confusion_matrices.png,73036,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/cls_v3_vs_v31_pr_roc_curves.png,223138,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/confusion_matrices.png,177222,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/fc_01_actual_vs_predicted_aqi.png,311734,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_02_regression_r2_rmse_mae.png,205766,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_03_3class_accuracy_macro_f1_balacc.png,187910,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_04_residual_distribution_and_bands.png,124823,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_05_confusion_matrices_counts.png,109122,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_06_historical_prediction_trend.png,353827,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/fc_07_forecast_horizon_progression.png,144756,Required documentation,yes,Recall-free public figure for /evaluation
+reports/figures/multi_horizon_benchmark.png,185964,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/shap_global_importance.png,172883,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/threshold_optimization.png,229392,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v310_feature_importance_and_seasons.png,100938,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v310_pr_roc_pareto_comparison.png,195299,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v312_opt1_o3_and_pm25_onset.png,184368,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v32_prospective_confusion_matrices.png,83391,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v32_prospective_pr_roc.png,192220,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v34_morning_precision_recall_frontier.png,140422,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v34_silam_ctm_operational_benchmark.png,78870,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v35_horizon_progression_2300_0600_1200.png,93340,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v35_operational_source_tier_benchmark.png,99506,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v36_pr_roc_comparison.png,205716,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v37_pr_roc_comparison.png,228383,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v37_residuals_and_shap.png,118603,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v38_operational_and_recall.png,129334,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v38_pr_roc_comparison.png,241381,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/figures/v39_pr_roc_comparison.png,142518,Research-only artifact,no,Legacy phase chart (some contain recall curves; kept in local archive only)
+reports/final_consolidation/final_consolidation_summary.json,19273,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/prospective_e1_v381/prospective_protocol_and_manifest.json,7900,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v310_recall_opt/v310_city_wise_test2526.csv,1367,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_evaluation_report.json,118821,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_feature_ablation.csv,282,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_feature_importance_top50.csv,1760,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_fn_by_city_val2024.csv,1534,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_model_comparison.csv,15942,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_pareto_frontier_test2526.csv,2363,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v310_recall_opt/v310_precision_matched_comparison.csv,10136,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_seasonal_test2526.csv,259,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_specialist_signals.csv,1479,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_task1_fn_diagnostics.json,16207,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v310_recall_opt/v310_val2024_fn_fp_cases.csv,62945,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v311_ctm_and_collector/v311_boundary_errors_test2526.csv,402,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v311_ctm_and_collector/v311_delhi_city_boundary_diagnostics.json,9809,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v311_ctm_and_collector/v311_delhi_vs_cities_diagnostics.csv,2645,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v311_ctm_and_collector/v311_silam_ctm_evaluation.json,2004,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v311_ctm_and_collector/v311_summer_monsoon_hr_events_test2526.csv,9648,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_aqi_comparison.csv,2916,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_o3_hr19_cases.csv,1975,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_o3_regression.csv,1294,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_pm25_onset_specialist.csv,1354,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_precision_matched.csv,1964,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/opt1/v312_opt1_summary.json,38149,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/residual_exp/v312_challenger_manifest.json,1289,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v312_cams_ads/residual_exp/v312_res_challenger_bundle.joblib,1127505,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+reports/v312_cams_ads/residual_exp/v312_res_cls_metrics.csv,2533,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/residual_exp/v312_res_delta_metrics.csv,3435,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/residual_exp/v312_res_precision_matched.csv,1883,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/residual_exp/v312_res_summary.json,39965,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v312_cams_ads/residual_exp/v312_res_top25_importances.csv,930,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/v312_init_aqi_comparison.csv,3417,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/v312_init_pm25_onset_results.csv,2905,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/v312_init_precision_matched.csv,676,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/v312_init_summary.json,33641,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_cams_ads/v312_init_top_cams_pm25_importances.csv,1091,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v312_prospective/v312_dashboard_curves.json,202692,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v312_prospective/v312_prospective_live_status.json,15706,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v32_opt/v32_city_prospective_2026.csv,806,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v32_opt/v32_comparison_all_windows.csv,3657,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v32_opt/v32_feature_ablation_val2024.csv,470,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v32_opt/v32_final_evaluation.json,52528,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_ablation_and_training_summary.json,6013,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_cams_specialist_report.json,19001,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_city_wise_2025_2026.csv,1951,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_diagnostics_summary.json,10026,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_feature_ablation.csv,1766,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_final_verification_report.json,40225,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_horizon_conformal_eval.csv,1412,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_horizon_conformal_eval.json,6126,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_live_operational_snapshot.json,24050,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_model_comparison_table.csv,3596,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v33_opt/v33_season_wise_2025_2026.csv,406,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_0600_val_threshold_sweep.csv,1505,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_ctm_evaluation.json,4671,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_ctm_evaluation_oct15_nov08.csv,962,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_live_ctm_probe.json,7190,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_morning_comparison.json,29463,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v34_opt/v34_verification_summary.json,3489,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v35_opt/v35_cams_silam_fusion.joblib,1336,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+reports/v35_opt/v35_hazard_and_intraday_report.json,40401,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v35_opt/v35_operational_source_comparison.csv,1678,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v35_opt/v35_operational_source_comparison.json,9026,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v35_opt/v35_prospective_and_parity_summary.json,5744,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v35_opt/v35_realtime_cpcb_hybrid.joblib,644,Research-only artifact,no,Legacy/shadow challenger model preserved in local archive
+reports/v36_opt/v36_evaluation_report.json,40563,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v36_opt/v36_pr_sweep_val2024.csv,1338,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v36_opt/v36_val_fn_anatomy.json,7484,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v36_opt/v36_val_fn_fp_cases.csv,8402,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_city_wise_test_all_2025_2026.csv,1668,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_city_wise_unseen12b_cpcb_2025_2026.csv,835,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_evaluation_report.json,62754,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_model_comparison.csv,2344,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_operational_comparison.csv,1241,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_operational_parity_report.json,12335,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_pr_sweep_val2024.csv,1409,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_task1_val_diagnostics.json,12453,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v37_opt/v37_val_fn_fp_cases.csv,356995,Research-only artifact,no,Historical optimization artifact preserved locally
+reports/v38_opt/v381_city_history_snapshots.json,449329,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v38_opt/v38_2300_bundle.joblib,58290277,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+reports/v38_opt/v38_evaluation_report.json,53034,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v38_opt/v38_model_comparison.csv,2716,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v38_opt/v38_operational_reliability_summary.json,6693,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v38_opt/v38_ops_comparison.csv,1238,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v38_opt/v38_ops_live_bundle.joblib,14562194,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+reports/v38_opt/v38_pr_sweep_val2024.csv,1441,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v38_opt/v38_precision_matched_comparison.csv,1290,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v38_opt/v38_source_feature_availability.csv,537,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_0600_clean_bundle.joblib,65804970,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+reports/v39_opt/v39_1200_clean_bundle.joblib,79136154,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+reports/v39_opt/v39_city_wise_eval.csv,1207,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_confusion_matrices.json,12448,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_cpcb_city_coverage.csv,3970,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_cpcb_connectivity_report.json,38428,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_evaluation_report.json,35899,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_feature_parity_report.json,3107,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_model_comparison.csv,6267,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_pr_pareto_curve.csv,3854,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_rt_hybrid_bundle.joblib,17568683,Required model artifact,no,Packaged separately in AirSeva_Model_Artifacts.zip (exact relative path + SHA-256)
+reports/v39_opt/v39_rt_operational_comparison.csv,1388,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_rt_operational_summary.json,6998,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_task6_morning_intraday_audit.csv,2838,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+reports/v39_opt/v39_task6_morning_intraday_audit.json,9600,Required reproducibility artifact,yes,Allowlisted by /reports/download/<filename> (must ship for 0 broken links)
+reports/v39_opt/v39_temporal_leakage_audit.json,2619,Required reproducibility artifact,yes,Evaluation metadata consumed by /evaluation UI
+requirements-dev.txt,34,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+requirements-research.txt,85,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+requirements.txt,165,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+runtime.txt,15,Required application file,yes,"Core entrypoint, dependency pin, or deployment config"
+scripts/__pycache__/analyze_v3_classification_baseline.cpython-311.pyc,34566,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v32_models_and_validation.cpython-311.pyc,33123,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v32_prospective_evaluation.cpython-311.pyc,49454,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v33_ablations_and_models.cpython-311.pyc,40858,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v33_final_verification.cpython-311.pyc,39004,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v34_morning_models.cpython-311.pyc,47089,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v35_hazard_and_intraday.cpython-311.pyc,43428,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v36_experiments.cpython-311.pyc,68939,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v38_experiments.cpython-311.pyc,98862,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v39_morning_intraday_clean.cpython-311.pyc,57044,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v3_classification_experiments.cpython-311.pyc,33823,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/__pycache__/run_v3_final_cls_eval.cpython-311.pyc,44932,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+scripts/analyze_v310_fn_and_inputs.py,20109,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/analyze_v311_delhi_vs_cities_and_boundaries.py,13964,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/analyze_v36_fn_and_pr.py,7371,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/analyze_v37_2300_diagnostics.py,12591,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/analyze_v3_classification_baseline.py,21924,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/archive_and_eval_v311_silam.py,8089,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/backfill_era5_blh.py,8382,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/build_v36_unseen_holdout.py,52804,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/build_v37_unseen_holdout.py,37670,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/build_v38_unseen_holdout.py,3479,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/com.airseva.collector.plist,1050,Sensitive/private file,no,Private credentials or local machine LaunchAgent; excluded
+scripts/com.airseva.collector.plist.example,1149,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/complete_v33_datasets.py,14238,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/download_v312_cams_ads.py,16828,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/download_v34_datasets.py,11679,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/download_xkdr.py,2073,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/eval_v310_from_bundle.py,38197,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/export_v312_eval_dashboard_data.py,17347,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/freeze_v312_challenger_bundle.py,13424,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/generate_notebook.py,9882,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_hourly_collector.py,17734,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_morning_forecast_update.py,2009,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v310_recall_optimization.py,60104,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v312_cams_ads_eval.py,46497,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v312_opt1_o3_pm25_onset.py,41183,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v312_pm25_onset_init.py,25555,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v312_prospective_cycle.py,1975,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v312_residual_delta_exp.py,25153,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v32_models_and_validation.py,19781,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v32_prospective_evaluation.py,29993,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v32_regional_and_station_eval.py,18484,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v33_ablations_and_models.py,26039,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v33_diagnostics.py,9312,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v33_final_verification.py,24621,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v33_horizons_conformal.py,7192,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v33_live_operational_check.py,3987,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v34_ctm_evaluation.py,12089,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v34_morning_models.py,31399,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v34_verification_and_figures.py,8209,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v35_hazard_and_intraday.py,28462,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v35_operational_eval.py,13545,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v35_prospective_and_figures.py,9943,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v36_experiments.py,45993,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v37_experiments.py,69016,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v37_operational_check.py,17003,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v38_experiments.py,66342,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v39_experiments.py,41717,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v39_morning_intraday_clean.py,34246,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v3_classification_experiments.py,23688,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v3_final_cls_eval.py,29420,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/run_v3_mlops_cycle.py,2125,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/setup_collector_launchd.sh,2275,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/update_datasets.py,6739,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+scripts/verify_models.py,1674,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+src/__init__.py,31,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/__pycache__/__init__.cpython-311.pyc,205,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/advisory.cpython-311.pyc,22518,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/calendar_service.cpython-311.pyc,32173,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/condition_kb.cpython-311.pyc,25838,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/data_loader.cpython-311.pyc,7026,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/data_quality.cpython-311.pyc,4112,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/database.cpython-311.pyc,23621,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/environmental_intelligence.cpython-311.pyc,42737,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/explainability.cpython-311.pyc,15689,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/feature_engineering.cpython-311.pyc,24064,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/forecast_service.cpython-311.pyc,40136,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/health_intelligence.cpython-311.pyc,73697,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/location_service.cpython-311.pyc,15101,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/pollutant_forecaster.cpython-311.pyc,16830,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/predictor.cpython-311.pyc,81705,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/preprocessing.cpython-311.pyc,14559,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/prospective_e1_v381.cpython-311.pyc,61888,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/security.cpython-311.pyc,10674,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/station_playback.cpython-311.pyc,43331,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/uncertainty.cpython-311.pyc,7901,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v311_continuous_collector.cpython-311.pyc,48774,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v312_prospective_eval.cpython-311.pyc,64777,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v32_spatial_station_pipeline.cpython-311.pyc,32016,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v33_cams_specialist.cpython-311.pyc,55605,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v33_fire_pipeline.cpython-311.pyc,24096,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v33_live_helpers.cpython-311.pyc,23702,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v34_cpcb_realtime.cpython-311.pyc,43834,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v34_ctm_fetcher.cpython-311.pyc,20536,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v34_morning_updater.cpython-311.pyc,17893,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v35_operational_router.cpython-311.pyc,14287,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v36_intraday_features.cpython-311.pyc,32665,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v37_nextday_features.cpython-311.pyc,42362,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v381_live_feature_extractor.cpython-311.pyc,101609,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v38_api_cache.cpython-311.pyc,15426,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v38_operational_model.cpython-311.pyc,63085,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v39_rt_hybrid_model.cpython-311.pyc,92374,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v3_cls_features.cpython-311.pyc,25381,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v3_data_pipeline.cpython-311.pyc,26604,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v3_monitoring.cpython-311.pyc,35540,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v3_train_pipeline.cpython-311.pyc,72104,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/v3_weather_pipeline.cpython-311.pyc,22126,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/voice_assistant.cpython-311.pyc,82844,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/voice_speech_normalizer.cpython-311.pyc,26704,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/weather_fetcher.cpython-311.pyc,45428,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/__pycache__/xkdr_ingestion.cpython-311.pyc,30973,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+src/advisory.py,23263,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/bg292_pilot_archiver.py,6798,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/calendar_service.py,29567,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/condition_kb.py,17891,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/data_loader.py,5402,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/data_quality.py,3601,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/database.py,17381,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/environmental_intelligence.py,39780,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/evaluation_audits.py,13952,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/explainability.py,8535,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/feature_engineering.py,12324,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/forecast_service.py,33160,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/health_intelligence.py,70835,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/location_service.py,9050,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/pollutant_forecaster.py,10833,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/predictor.py,62728,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/preprocessing.py,10741,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/prospective_e1_v381.py,40862,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/security.py,5976,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/station_playback.py,35165,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/threshold_optimizer.py,9764,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/train_pipeline.py,45348,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/uncertainty.py,4589,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v310_nocturnal_features.py,21673,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v311_continuous_collector.py,34337,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v312_cams_ads_features.py,35080,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v312_prospective_eval.py,40549,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v32_spatial_station_pipeline.py,21526,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v33_cams_specialist.py,30213,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v33_feature_builder.py,12375,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v33_fire_pipeline.py,13590,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v33_live_helpers.py,15835,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v33_overnight_0600_pipeline.py,5690,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v34_cpcb_realtime.py,31176,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v34_ctm_fetcher.py,11265,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v34_morning_features.py,18605,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v34_morning_updater.py,14754,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v35_intraday_1200_pipeline.py,12725,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v35_operational_router.py,10009,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v36_intraday_features.py,20279,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v37_nextday_features.py,26745,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v381_live_feature_extractor.py,62660,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v38_api_cache.py,9401,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v38_operational_model.py,38138,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v38_strict22_pipeline.py,36819,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v39_rt_hybrid_model.py,53538,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v39_strict22_features.py,15649,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_charts.py,13054,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_cls_features.py,16491,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_data_pipeline.py,15709,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_domain_shift.py,12286,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_feature_engineering.py,12635,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_finalize_models.py,13764,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_monitoring.py,23341,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_train_pipeline.py,47370,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/v3_weather_pipeline.py,12152,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/voice_assistant.py,60566,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/voice_speech_normalizer.py,27108,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/weather_fetcher.py,32478,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+src/xkdr_ingestion.py,20913,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/analytics.css,13170,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/bento_theme.css,18785,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/dashboard_map.css,30123,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/evaluation.css,22362,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/health_360.css,16132,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/interactive_enhancements.css,15761,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/intro.css,8427,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/planner.css,15473,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/report_print.css,4319,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/risk_avatar.css,7712,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/style.css,33691,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/voice_assistant.css,9689,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/css/weather_intel.css,2716,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/data/india_outline.json,3554,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/analytics.js,35256,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/bento_weather.js,13829,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/common.js,16081,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/evaluation.js,40330,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/forecast_page.js,28064,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/health_360.js,35264,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/intro3d.js,22737,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/map_dashboard.js,83679,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/map_playback.js,13334,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/multi_profile_sync.js,3723,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/phase9_dashboard.js,8819,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/phase9_planner.js,19392,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/planner.js,44987,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/pollutant_explorer.js,13588,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/risk_avatar.js,20560,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+static/js/voice_assistant.js,19291,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/about.html,7346,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/analytics.html,10286,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/base.html,10597,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/dashboard.html,38696,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/error.html,557,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/evaluation.html,56052,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/forecast.html,14547,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/health_intelligence.html,18851,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/planner.html,22413,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/reliability.html,4444,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+templates/report_print.html,7726,Required application file,yes,"Core Flask backend, frontend UI/JS/CSS, CI workflow, or Health KB"
+tests/__pycache__/_baseline_check.cpython-311.pyc,4345,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/conftest.cpython-311-pytest-9.0.3.pyc,1724,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_airseva.cpython-311-pytest-9.0.3.pyc,419143,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_environmental_intelligence.cpython-311-pytest-9.0.3.pyc,50306,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_final_enhancements.cpython-311-pytest-9.0.3.pyc,52458,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_forecast_planner_ux.cpython-311-pytest-9.0.3.pyc,24565,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_manual_review_fixes.cpython-311-pytest-9.0.3.pyc,51996,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_multi_condition_kb.cpython-311-pytest-9.0.3.pyc,52437,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_phase11_completion.cpython-311-pytest-9.0.3.pyc,32624,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_phase11_health.cpython-311-pytest-9.0.3.pyc,56698,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_phase9.cpython-311-pytest-9.0.3.pyc,58322,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_prospective_e1_v381.cpython-311-pytest-9.0.3.pyc,38998,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/__pycache__/test_voice_assistant.cpython-311-pytest-9.0.3.pyc,72180,Regenerable cache,no,"Bytecode, test cache, or runtime log"
+tests/_baseline_check.py,2411,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/conftest.py,827,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_airseva.py,97688,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_environmental_intelligence.py,10884,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_final_enhancements.py,8369,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_forecast_planner_ux.py,5674,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_manual_review_fixes.py,9737,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_multi_condition_kb.py,12812,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_phase11_completion.py,11009,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_phase11_health.py,13961,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_phase9.py,11968,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_prospective_e1_v381.py,13433,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"
+tests/test_voice_assistant.py,14776,Required reproducibility artifact,yes,"Automated test suite, model verifier, or pipeline script"

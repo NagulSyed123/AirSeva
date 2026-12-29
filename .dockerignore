@@ -1,0 +1,32 @@
+# Secrets & credentials — NEVER bake into Docker images
+.env
+.env.*
+!.env.example
+.cdsapirc
+*.pem
+*.key
+
+# Local databases & runtime logs
+database/*.db
+database/*.db-wal
+database/*.db-shm
+data/ops_cache/*.log
+*.log
+
+# Heavy local research caches & archives
+data/xkdr_cache/
+data/wx_cache/
+data/processed/_city_hourly_shards/
+artifacts/v3_challenger/
+*.zip
+
+# Dev tooling & caches
+.git
+.gitignore
+.playwright-mcp/
+.pytest_cache/
+__pycache__/
+*.pyc
+catboost_info/
+.DS_Store
+tests/

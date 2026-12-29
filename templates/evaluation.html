@@ -1,0 +1,766 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Model Insights &amp; ML Evaluation Dashboard{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/evaluation.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set curves = eval_v312.v312_dashboard_curves %}
+{% set dev_sp = curves.splits.dev_bench_2025_2026 if curves and curves.splits else {} %}
+{% set champ = eval_v312.headline_models[0] %}
+{% set chal = eval_v312.headline_models[1] %}
+{% set morn = eval_v312.headline_models[2] %}
+{% set mid = eval_v312.headline_models[3] %}
+{% set fc = eval_v312.final_consolidation or {} %}
+{% set sc = eval_v312.v312_prospective_live.shadow_counts %}
+{% set col = eval_v312.collector_status %}
+
+<section class="hero-strip eval-hero">
+  <div class="eval-hero-copy">
+    <div class="eval-hero-badges">
+      <span class="eval-badge champ">Champion: V3.8.1_2300_Clean (252f)</span>
+      <span class="eval-badge chal">Shadow: V3.12_Residual_Challenger</span>
+      <span class="eval-badge hist">Services: V3.9_0600_Clean &amp; V3.9_1200_Clean</span>
+      <span class="eval-badge live">Shadow Pending: {{ sc.pending_pairs }}</span>
+    </div>
+    <h1 id="main-content" tabindex="-1">Genuine Model Evaluation &amp; Research Insights</h1>
+    <p class="hero-desc">
+      Consolidated, zero-leakage ML evaluation covering <strong>Classification Accuracy, Macro F1, Balanced Accuracy, Precision, R&sup2;, MAE, RMSE, and ROC-AUC</strong>.
+      Frozen <strong>2025–2026 Historical Development Benchmarks</strong> remain strictly separated from <strong>prospective live verification (is_backtest=0)</strong>.
+    </p>
+    <div class="eval-cta-row">
+      <a class="btn btn-primary" href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">
+        Read Complete Technical Evaluation Report
+      </a>
+      <a class="btn btn-secondary" href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md') }}" download>
+        Download Full Report (.md)
+      </a>
+    </div>
+  </div>
+  <div class="kpi-strip eval-kpi-strip">
+    <div class="kpi-pill"><span class="kpi-label">Champion R&sup2; / RMSE</span><strong class="kpi-val">{{ champ.r2 }} / {{ champ.rmse }}</strong></div>
+    <div class="kpi-pill"><span class="kpi-label">Consolidated Ens R&sup2;*</span><strong class="kpi-val">0.8411 / 25.53</strong></div>
+    <div class="kpi-pill"><span class="kpi-label">3-Class Accuracy*</span><strong class="kpi-val">89.81%</strong></div>
+    <div class="kpi-pill"><span class="kpi-label">Macro F1 / ROC-AUC*</span><strong class="kpi-val">83.22% / 0.9682</strong></div>
+  </div>
+</section>
+
+<!-- Strict Separation & Interpretation Banner -->
+<section class="separation-bar" aria-label="Benchmark separation and interpretation notices">
+  <div class="sep-card dev">
+    <strong>Frozen Historical Benchmarks (Separate from Prospective Live Monitoring)</strong>
+    <p>Original frozen snapshot: <code>N=15,429</code> (<code>V3.8.1</code> / <code>V3.12</code> / <code>V3.9</code>). Recovered consolidation panel (*): <code>N=15,715</code> (25 active cities). All selections and calibration used <code>2024 Val</code> only.</p>
+  </div>
+  <div class="sep-card live-box">
+    <strong>Live Prospective Verification (is_backtest = 0)</strong>
+    <p><strong>{{ sc.verified_live_pairs }}</strong> verified &bull; <strong>{{ sc.pending_pairs }}</strong> pending paired shadow rows (<code>&ge;16</code> distinct IST hours required before reconciliation; never mixed with 2025–2026).</p>
+  </div>
+</section>
+
+<section class="card eval-notice-card" aria-label="Metric interpretation and missed-event disclosures">
+  <p class="muted-note">
+    <strong>Key interpretation notices:</strong>
+    <strong>R&sup2; is NOT classification accuracy</strong> &mdash; <code>R&sup2;</code> measures the proportion of AQI variance explained, while <em>3-class accuracy</em> (<code>~89.8%</code>) measures matching broad risk tiers (<code>&le;100</code> / <code>101–300</code> / <code>&gt;300 AQI</code>), and exact numerical errors are <code>MAE ~14.1–14.7 AQI</code> / <code>RMSE ~25.2–25.9 AQI</code>.
+    <strong>High-risk pollution events (&gt;300 AQI) can be missed</strong>, especially near category boundaries, during sudden spikes, outside Delhi, in summer/monsoon, or during peak ozone episodes.
+    For complete class-wise metrics, recall values, row-normalized confusion matrices, unsuccessful experiments, and empirical limitations, open the
+    <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.
+  </p>
+</section>
+
+<!-- Accessible 5-Tab Research Dashboard -->
+<div class="eval-tabs">
+  <div class="eval-tablist" role="tablist" aria-label="Model Insights Sections">
+    <button type="button" role="tab" id="tab-overview" data-panel="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+    <button type="button" role="tab" id="tab-compare" data-panel="panel-compare" aria-selected="false" tabindex="-1">Performance Charts</button>
+    <button type="button" role="tab" id="tab-explain" data-panel="panel-explain" aria-selected="false" tabindex="-1">Explainability &amp; Regions</button>
+    <button type="button" role="tab" id="tab-methodology" data-panel="panel-methodology" aria-selected="false" tabindex="-1">Dataset &amp; Reports</button>
+    <button type="button" role="tab" id="tab-live" data-panel="panel-live" aria-selected="false" tabindex="-1">Live Monitoring ({{ sc.pending_pairs }})</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TAB 1: OVERVIEW (Architecture, Pipeline, Focus Metrics Tables)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+    <div class="eval-panel-inner">
+
+      <!-- 1A. Model Overview & Architecture Cards -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Active Model Architecture &amp; Deployment Registry</h2>
+          <span class="tag-pill">champion_replaced = false &bull; Checksums: {{ fc.checksums_verified or '19/19' }}</span>
+        </div>
+        <div class="arch-grid">
+          <article class="arch-card champ">
+            <div class="arch-head">
+              <span class="eval-badge champ">Historical Benchmark Champion</span>
+              <span class="arch-horizon">23:00 IST &rarr; Day +1</span>
+            </div>
+            <h3>V3.8.1_2300_Clean</h3>
+            <p>Historical next-day benchmark champion enforcing a strict <code>22:59:59 IST</code> cutoff with zero hour-23 or delayed <code>&lt;5d</code> ERA5 features.</p>
+            <dl class="arch-meta">
+              <div><dt>Features</dt><dd>252 clean</dd></div>
+              <div><dt>Ensemble</dt><dd>92.0% CB + 8.0% HGBR</dd></div>
+              <div><dt>Training</dt><dd>&le;2023-12-23 (N=53,207)</dd></div>
+              <div><dt>Frozen R&sup2; / MAE</dt><dd>{{ champ.r2 }} / {{ champ.mae }}</dd></div>
+            </dl>
+          </article>
+
+          <article class="arch-card chal">
+            <div class="arch-head">
+              <span class="eval-badge chal">Shadow Challenger</span>
+              <span class="arch-horizon">23:00 IST &rarr; Day +1</span>
+            </div>
+            <h3>V3.12_Residual_Challenger</h3>
+            <p>Frozen experimental model predicting <code>&Delta;AQI</code> using Copernicus ADS <code>00Z t+1</code> CAMS changes, blended 50/50 with V3.8.1.</p>
+            <dl class="arch-meta">
+              <div><dt>Features</dt><dd>252 + 126 &Delta;AQI</dd></div>
+              <div><dt>Ensemble</dt><dd>CB 900 + HistGB 450</dd></div>
+              <div><dt>Frozen R&sup2; / RMSE</dt><dd>{{ chal.r2 }} / {{ chal.rmse }}</dd></div>
+              <div><dt>Status</dt><dd>Shadow only (Not Deployed)</dd></div>
+            </dl>
+          </article>
+
+          <article class="arch-card ops">
+            <div class="arch-head">
+              <span class="eval-badge live">Current Operational Model</span>
+              <span class="arch-horizon">Live / Snapshot</span>
+            </div>
+            <h3>V3.9 RT Snapshot Hybrid</h3>
+            <p>Routes eligible real-time snapshots (<code>RT-CPCB</code> + Open-Meteo CAMS + NWP + FIRMS) when full 22h ground series are unavailable.</p>
+            <dl class="arch-meta">
+              <div><dt>2025–26 Test</dt><dd>R&sup2; 0.805 / RMSE 28.30</dd></div>
+              <div><dt>Sep–Nov 2026</dt><dd>R&sup2; 0.822 / RMSE 21.02</dd></div>
+              <div><dt>+SILAM CTM</dt><dd>Oct–Nov R&sup2; 0.8544</dd></div>
+              <div><dt>Fallback</dt><dd>V3.8.1 Ops Clean (99f)</dd></div>
+            </dl>
+          </article>
+
+          <article class="arch-card svc">
+            <div class="arch-head">
+              <span class="eval-badge hist">Active Service</span>
+              <span class="arch-horizon">06:00 IST &rarr; Same Day</span>
+            </div>
+            <h3>V3.9_0600_Clean</h3>
+            <p>Morning issuance-window service incorporating completed overnight <code>00–05h IST</code> ground observations with zero delayed ERA5 features.</p>
+            <dl class="arch-meta">
+              <div><dt>Features</dt><dd>377 zero-ERA5</dd></div>
+              <div><dt>Dev R&sup2; / RMSE</dt><dd>{{ morn.r2 }} / {{ morn.rmse }}</dd></div>
+              <div><dt>Skill vs Persist</dt><dd>+{{ morn.skill_pct }}%</dd></div>
+              <div><dt>Horizon Note</dt><dd>Same-day (not Day +1)</dd></div>
+            </dl>
+          </article>
+
+          <article class="arch-card svc">
+            <div class="arch-head">
+              <span class="eval-badge hist">Active Service</span>
+              <span class="arch-horizon">12:00 IST &rarr; Same Day</span>
+            </div>
+            <h3>V3.9_1200_Clean</h3>
+            <p>Intraday/midday service incorporating <code>00–11h IST</code> ground readings and daytime meteorology with zero delayed ERA5 features.</p>
+            <dl class="arch-meta">
+              <div><dt>Features</dt><dd>465 zero-ERA5</dd></div>
+              <div><dt>Dev R&sup2; / RMSE</dt><dd>{{ mid.r2 }} / {{ mid.rmse }}</dd></div>
+              <div><dt>Skill vs Persist</dt><dd>+{{ mid.skill_pct }}%</dd></div>
+              <div><dt>Horizon Note</dt><dd>Same-day (not Day +1)</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- 1B. Production Headline Metrics (Frozen N=15,429 — ZERO recall digits) -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Production Model Suite &mdash; Frozen Dev Benchmark (N=15,429)</h2>
+          <span class="tag-pill">R&sup2; is NOT classification accuracy</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="cap-frozen" class="eval-table-wrap">
+          <table class="data-table metrics-table">
+            <caption id="cap-frozen" class="visually-hidden">Production regression and classification metrics on frozen 2025–2026 benchmark</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model / Role</th>
+                <th scope="col">Horizon</th>
+                <th scope="col">R&sup2; <button type="button" class="tip-btn" interestfor="tip-r2" popovertarget="tip-r2" popovertargetaction="show" aria-label="About R squared">?</button><div id="tip-r2" popover="hint" class="metric-tip">Higher is better (max 1.0). Proportion of AQI variance explained relative to the mean; NOT percentage accuracy.</div></th>
+                <th scope="col">MAE <button type="button" class="tip-btn" interestfor="tip-mae" popovertarget="tip-mae" popovertargetaction="show" aria-label="About MAE">?</button><div id="tip-mae" popover="hint" class="metric-tip">Lower is better. Mean absolute error in CPCB AQI units.</div></th>
+                <th scope="col">RMSE <button type="button" class="tip-btn" interestfor="tip-rmse" popovertarget="tip-rmse" popovertargetaction="show" aria-label="About RMSE">?</button><div id="tip-rmse" popover="hint" class="metric-tip">Lower is better. Root mean squared error; penalizes large misses more strongly than MAE.</div></th>
+                <th scope="col">Skill vs Persist</th>
+                <th scope="col">Accuracy % <button type="button" class="tip-btn" interestfor="tip-acc" popovertarget="tip-acc" popovertargetaction="show" aria-label="About Accuracy">?</button><div id="tip-acc" popover="hint" class="metric-tip">Higher is better. 3-class share correct (Low / Mod / High risk bands).</div></th>
+                <th scope="col">Macro F1 % <button type="button" class="tip-btn" interestfor="tip-mf1" popovertarget="tip-mf1" popovertargetaction="show" aria-label="About Macro F1">?</button><div id="tip-mf1" popover="hint" class="metric-tip">Higher is better. Unweighted mean F1 score across all 3 risk tiers.</div></th>
+                <th scope="col">Balanced Acc %</th>
+                <th scope="col">Precision % <button type="button" class="tip-btn" interestfor="tip-prec" popovertarget="tip-prec" popovertargetaction="show" aria-label="About Precision">?</button><div id="tip-prec" popover="hint" class="metric-tip">Higher is better. Share of predicted High-Risk (&gt;300 AQI) alerts that actually exceeded 300 AQI.</div></th>
+                <th scope="col">ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in eval_v312.headline_models %}
+              <tr class="{% if m.highlight == 'champion' %}highlight-champ{% elif m.highlight == 'challenger' %}highlight-chal{% endif %}">
+                <th scope="row">{{ m.model }}<br><span class="muted-note">{{ m.role }} ({{ m.features }}f)</span></th>
+                <td>{{ m.horizon }}</td>
+                <td><strong>{{ m.r2 }}</strong></td>
+                <td>{{ m.mae }}</td>
+                <td>{{ m.rmse }}</td>
+                <td>{% if m.skill_pct is not none %}+{{ m.skill_pct }}%{% else %}N/R{% endif %}</td>
+                <td>{{ m.accuracy }}%</td>
+                <td>{{ m.macro_f1 }}%</td>
+                <td>{{ m.balanced_accuracy }}%</td>
+                <td>{{ m.hr_precision }}%</td>
+                <td>{{ m.roc_auc if m.roc_auc is not none else 'N/R' }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted-note">
+          <code>N/R</code> = not saved in that frozen JSON artifact. Morning (06:00) and Midday (12:00) evaluate shorter same-day horizons and cannot be equated with 23:00 Day +1.
+          Day +1 Persistence baseline RMSE = <code>31.99</code> (<code>R&sup2;=0.7509</code>).
+          Additional class-wise and binary safety metrics are documented in the <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.
+        </p>
+      </section>
+
+      <!-- 1C. Consolidated Research Leaderboard (Recovered Dev N=15,715 — ZERO recall digits!) -->
+      {% if fc.regression_leaderboard %}
+      <section class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>Consolidated Regression (Research, Not Deployed)</h2>
+            <span class="tag-pill">N=15,715 &bull; 23:00 IST</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cap-fc-reg" class="eval-table-wrap">
+            <table class="data-table">
+              <caption id="cap-fc-reg" class="visually-hidden">Consolidated next-day AQI regression leaderboard</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">R&sup2;</th><th scope="col">RMSE</th><th scope="col">MAE</th><th scope="col">Bias</th></tr></thead>
+              <tbody>
+                {% for r in fc.regression_leaderboard[:10] %}
+                <tr class="{% if r.model == 'V3.8.1' %}highlight-champ{% elif r.model == fc.best_reg_val_opt %}highlight-chal{% endif %}">
+                  <th scope="row">{{ r.model }}</th>
+                  <td><strong>{{ '%.4f'|format(r.r2) }}</strong></td>
+                  <td>{{ '%.2f'|format(r.rmse) }}</td>
+                  <td>{{ '%.2f'|format(r.mae) }}</td>
+                  <td>{{ '%+.2f'|format(r.bias) }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted-note">Paired 7-day block bootstrap vs <code>V3.8.1</code>: <code>R_Ens_RMSE_RegBias</code> achieves <code>&Delta;R&sup2; = +0.0041 [+0.0015, +0.0063]</code>, <code>&Delta;RMSE = -0.32 [-0.51, -0.12]</code> (<code>p=0.004</code>). Historical benchmark champion remains active pending prospective validation.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Consolidated 3-Class Models (Research, Not Deployed)</h2>
+            <span class="tag-pill">&le;100 / 101–300 / &gt;300</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cap-fc-cls" class="eval-table-wrap">
+            <table class="data-table">
+              <caption id="cap-fc-cls" class="visually-hidden">Consolidated 3-class risk-tier leaderboard</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Acc %</th><th scope="col">Macro F1 %</th><th scope="col">Bal Acc %</th><th scope="col">Prec %</th><th scope="col">ROC OvR</th></tr></thead>
+              <tbody>
+                {% for c in fc.classification_3class_leaderboard[:9] %}
+                <tr class="{% if c.model == 'C3_V381_ChampRef_t57' %}highlight-champ{% elif c.model == 'C3_CB384_MultiClass' %}highlight-chal{% endif %}">
+                  <th scope="row">{{ c.model }}</th>
+                  <td><strong>{{ '%.2f'|format(c.accuracy_3class * 100) }}%</strong></td>
+                  <td>{{ '%.2f'|format(c.macro_f1 * 100) }}%</td>
+                  <td>{{ '%.2f'|format(c.balanced_accuracy * 100) }}%</td>
+                  <td>{{ '%.2f'|format(c.hr_precision * 100) }}%</td>
+                  <td>{{ '%.4f'|format(c.roc_auc_macro_ovr) if c.roc_auc_macro_ovr is not none else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted-note">Paired bootstrap vs <code>C3_V381_ChampRef_t57</code>: <code>C3_Protected_V381T2_Opt01</code> improves Accuracy by <code>+0.53 pp [+0.25, +0.80]</code> (<code>p=0.004</code>) and Macro F1 by <code>+0.34 pp</code> (<code>p=0.006</code>).</p>
+        </article>
+      </section>
+      {% endif %}
+
+      <!-- 1D. Interactive 6-Stage ML Pipeline Diagram -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Interactive End-to-End Inference Pipeline</h2>
+          <span class="tag-pill">Select any stage to inspect details</span>
+        </div>
+        <div class="pipeline-flow" role="group" aria-label="ML Pipeline Stages">
+          <button type="button" class="pipe-node" data-stage="ingest" aria-pressed="true"><span class="pipe-step">01</span><strong>Data Collection</strong><small>CPCB &bull; XKDR &bull; CAMS</small></button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipe-node" data-stage="preprocess" aria-pressed="false"><span class="pipe-step">02</span><strong>Preprocessing</strong><small>NAQI &amp; Completeness</small></button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipe-node" data-stage="features" aria-pressed="false"><span class="pipe-step">03</span><strong>Feature Engineering</strong><small>Strict Cutoff Gate</small></button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipe-node" data-stage="inference" aria-pressed="false"><span class="pipe-step">04</span><strong>Model Inference</strong><small>Champion + Shadow</small></button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipe-node" data-stage="uncertainty" aria-pressed="false"><span class="pipe-step">05</span><strong>Uncertainty</strong><small>Split-Conformal 80/90%</small></button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipe-node" data-stage="advisory" aria-pressed="false"><span class="pipe-step">06</span><strong>Risk Advisory</strong><small>General / Sensitive</small></button>
+        </div>
+        <div id="pipe-detail-box" class="pipe-detail" role="region" aria-live="polite">
+          <h3 id="pipe-detail-title">01 &mdash; Data Collection</h3>
+          <p id="pipe-detail-body">Ingests historical CPCB hourly observations from the XKDR archive (152.47M–182.28M rows across releases), live snapshots from data.gov.in OGD, Open-Meteo weather/NWP/CAMS proxy forecasts, Copernicus ADS 00Z t+1 CAMS (offline V3.12 research), FMI SILAM v6.1, and NASA FIRMS VIIRS active fires.</p>
+          <div id="pipe-detail-chips" class="pipe-chips">
+            <span class="tag-pill">Inputs: OGD API &bull; XKDR Parquet &bull; Open-Meteo</span>
+            <span class="tag-pill">Output: SQLite hourly &amp; station stores</span>
+            <span class="tag-pill">Guard: Zero credential leakage</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TAB 2: PERFORMANCE CHARTS (All 9 Visuals, ZERO Recall Digits)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden="until-found">
+    <div class="eval-panel-inner">
+
+      <!-- 2A. Actual vs Predicted & Historical Prediction Trend -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Actual vs Predicted AQI &amp; Historical Prediction Trend</h2>
+          <div class="chart-controls">
+            <button type="button" class="seg-btn" data-avp-split="dev_bench_2025_2026" aria-pressed="true">Dev 2025–2026</button>
+            <button type="button" class="seg-btn" data-avp-split="dev_unseen12b_2025_2026" aria-pressed="false">Unseen-12B</button>
+            <button type="button" class="seg-btn" data-avp-mode="scatter" aria-pressed="true">Scatter</button>
+            <button type="button" class="seg-btn" data-avp-mode="series" aria-pressed="false">Daily Trend</button>
+            <button type="button" class="seg-btn" data-avp-zoom="full" aria-pressed="true">0–500</button>
+            <button type="button" class="seg-btn" data-avp-zoom="mid" aria-pressed="false">0–300</button>
+            <button type="button" class="seg-btn" data-avp-zoom="hr" aria-pressed="false">200–500</button>
+            <select id="avp-city-select" aria-label="Select city for historical prediction trend" hidden></select>
+          </div>
+        </div>
+        <div class="chart-stage" id="chart-avp"><p class="muted-note">Loading genuine predictions from frozen bundles…</p></div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch sw-actual"></span>Actual CPCB AQI / Reference</span>
+          <span class="legend-item"><span class="legend-swatch sw-champ"></span>V3.8.1 Historical Champion</span>
+          <span class="legend-item"><span class="legend-swatch sw-chal"></span>V3.12 Residual Challenger</span>
+          <span class="legend-item"><span class="legend-swatch sw-band"></span>V3.12 80% Conformal Band</span>
+        </div>
+        <div class="chart-readout" id="readout-avp" role="status" aria-live="polite">Initializing…</div>
+      </section>
+
+      <!-- 2B. R² Comparison + MAE & RMSE Comparison -->
+      <section class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>R&sup2; Score Comparison (Variance Explained, &uarr;)</h2>
+            <span class="tag-pill">Dev N=15,715</span>
+          </div>
+          <div class="chart-stage" id="chart-r2-compare"></div>
+          <div class="chart-readout" id="readout-r2-compare" aria-live="polite">Hover any bar to inspect R&sup2;, MAE, and RMSE. Remember: R&sup2; is NOT classification accuracy.</div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <h2>MAE &amp; RMSE Error Comparison (AQI, &darr;)</h2>
+            <div class="chart-controls">
+              <button type="button" class="seg-btn" data-err-metric="rmse" aria-pressed="true">RMSE</button>
+              <button type="button" class="seg-btn" data-err-metric="mae" aria-pressed="false">MAE</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="chart-err-compare"></div>
+          <div class="chart-readout" id="readout-err-compare" aria-live="polite">Lower error is better. Hover bars for exact AQI error and mean bias.</div>
+        </article>
+      </section>
+
+      <!-- 2C. Classification Accuracy, Macro F1 & Balanced Accuracy + 3-Class Raw-Count Confusion Matrices -->
+      <section class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>3-Class Accuracy, Macro F1 &amp; Balanced Acc (&uarr;)</h2>
+            <div class="chart-controls">
+              <button type="button" class="seg-btn" data-cls-metric="accuracy_3class" aria-pressed="true">Accuracy</button>
+              <button type="button" class="seg-btn" data-cls-metric="macro_f1" aria-pressed="false">Macro F1</button>
+              <button type="button" class="seg-btn" data-cls-metric="balanced_accuracy" aria-pressed="false">Balanced Acc</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="chart-cls-compare"></div>
+          <div class="chart-readout" id="readout-cls-compare" aria-live="polite">Consolidated research models vs V3.8.1 reference (tiers: &le;100 / 101–300 / &gt;300 AQI).</div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>3-Class Confusion Matrices (Raw Counts)</h2>
+            <div class="chart-controls">
+              <select id="cm-challenger-select" aria-label="Select research challenger confusion matrix">
+                <option value="C3_CB384_MultiClass">CB-384 MultiClass (89.81%)</option>
+                <option value="C3_Protected_V381T2_Opt01">Protected V3.8.1-T2 + Opt01 (89.81%)</option>
+                <option value="C3_Protected_E1T2_Opt01">Protected E1-T2 + Opt01 (89.80%)</option>
+                <option value="C3_Stack_ValCal_MacroF1">3-Class Stack Macro-F1 (89.60%)</option>
+                <option value="C3_RBest_RegMapped">R-Best Reg-Mapped (89.53%)</option>
+              </select>
+            </div>
+          </div>
+          <div id="cm-matrices-wrap" class="cm-grid-wrap"></div>
+          <p class="muted-note">Raw integer counts shown here; row-normalized class percentages and recall metrics live in the <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.</p>
+        </article>
+      </section>
+
+      <!-- 2D. Residual Error Distribution & Forecast Horizon Separation -->
+      <section class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>Residual Error Distribution (Pred &minus; Actual)</h2>
+            <div class="chart-controls">
+              <button type="button" class="seg-btn" data-res-split="dev_bench_2025_2026" aria-pressed="true">Dev 2025–2026</button>
+              <button type="button" class="seg-btn" data-res-split="dev_unseen12b_2025_2026" aria-pressed="false">Unseen-12B</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="chart-residuals"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch sw-champ"></span>V3.8.1 Historical Champion</span>
+            <span class="legend-item"><span class="legend-swatch sw-chal"></span>V3.12 Residual Challenger</span>
+          </div>
+          <div class="chart-readout" id="readout-residuals" aria-live="polite">Hover any error bin to compare counts. Centered near 0 with heavier tails on sudden spikes.</div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Performance Across Forecast Horizons</h2>
+            <span class="tag-pill">Do NOT equate horizons</span>
+          </div>
+          <div class="chart-stage" id="chart-horizons"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch sw-champ"></span>3-Class Accuracy %</span>
+            <span class="legend-item"><span class="legend-swatch sw-chal"></span>Macro F1 %</span>
+          </div>
+          <div class="chart-readout" id="readout-horizons" aria-live="polite">Shorter same-day windows (06:00 &amp; 12:00 IST) observe overnight/morning readings unavailable at 23:00 IST.</div>
+        </article>
+      </section>
+
+      <!-- 2E. Consolidated Publication Figures (Strictly No-Recall Public Set) -->
+      <section class="card">
+        <h2>Consolidated Evaluation Figures (Public Technical Set)</h2>
+        <div class="figures-grid">
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_01_actual_vs_predicted_aqi.png') }}" alt="Actual versus predicted AQI density scatter plots" loading="lazy"><figcaption>Actual vs Predicted Next-Day AQI (N=15,715)</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_02_regression_r2_rmse_mae.png') }}" alt="Regression R squared, RMSE, and MAE comparison" loading="lazy"><figcaption>Regression Leaderboard: R&sup2;, RMSE &amp; MAE</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_03_3class_accuracy_macro_f1_balacc.png') }}" alt="3-class accuracy, Macro F1, and Balanced Accuracy comparison" loading="lazy"><figcaption>3-Class Accuracy, Macro F1 &amp; Balanced Accuracy</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_04_residual_distribution_and_bands.png') }}" alt="Residual error histogram and band-wise MAE" loading="lazy"><figcaption>Residual Distribution &amp; Error Heteroscedasticity</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_05_confusion_matrices_counts.png') }}" alt="3-class raw-count confusion matrices" loading="lazy"><figcaption>3-Class Confusion Matrices (Raw Counts)</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_06_historical_prediction_trend.png') }}" alt="Delhi and Mumbai daily prediction trends" loading="lazy"><figcaption>Historical Prediction Trend (Delhi &amp; Mumbai)</figcaption></figure>
+          <figure class="fig-card"><img src="{{ url_for('serve_figure', filename='fc_07_forecast_horizon_progression.png') }}" alt="Forecast horizon progression from 23:00 to 12:00 IST" loading="lazy"><figcaption>Separate Horizon Progression (23:00 / 06:00 / 12:00)</figcaption></figure>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TAB 3: EXPLAINABILITY & REGIONS (SHAP, Conformal, 25 Cities)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div role="tabpanel" id="panel-explain" aria-labelledby="tab-explain" hidden="until-found">
+    <div class="eval-panel-inner">
+      <section class="card">
+        <div class="card-header">
+          <h2>Top-15 Feature Drivers &amp; Verified TreeSHAP</h2>
+          <div class="chart-controls">
+            <button type="button" class="seg-btn" data-imp-src="v381_shap" aria-pressed="true">V3.8.1 TreeSHAP</button>
+            <button type="button" class="seg-btn" data-imp-src="v312_cb" aria-pressed="false">V3.12 Residual &Delta;AQI</button>
+            <button type="button" class="seg-btn" data-imp-src="v310_shap" aria-pressed="false">V3.10 TreeSHAP</button>
+          </div>
+        </div>
+        <p class="muted-note" id="imp-source-note">Loading verified deployed-ensemble SHAP attributions…</p>
+        <div id="imp-bars-wrap" class="imp-bars-list"></div>
+      </section>
+
+      <section class="two-col-grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>Split-Conformal Coverage by AQI Band</h2>
+            <div class="chart-controls">
+              <button type="button" class="seg-btn" data-conf-level="90" aria-pressed="true">90% Target</button>
+              <button type="button" class="seg-btn" data-conf-level="80" aria-pressed="false">80% Target</button>
+            </div>
+          </div>
+          <div class="chart-stage" id="chart-conformal"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch sw-champ"></span>V3.8.1 (&plusmn;{{ dev_sp.conformal_overall.v381_hw80 if dev_sp else 23.14 }} / &plusmn;{{ dev_sp.conformal_overall.v381_hw90 if dev_sp else 37.36 }})</span>
+            <span class="legend-item"><span class="legend-swatch sw-chal"></span>V3.12 (&plusmn;{{ dev_sp.conformal_overall.v312_hw80 if dev_sp else 22.25 }} / &plusmn;{{ dev_sp.conformal_overall.v312_hw90 if dev_sp else 35.94 }})</span>
+          </div>
+          <div class="chart-readout" id="readout-conformal" aria-live="polite">Nominal 90% coverage drops sharply above 200 AQI because constant-width intervals cannot adapt to spike volatility.</div>
+        </article>
+
+        <article class="card">
+          <h2>Seasonal R&sup2; &amp; RMSE (Dev 2025–2026)</h2>
+          {% if dev_sp %}
+          <div tabindex="0" role="region" aria-labelledby="cap-season" class="eval-table-wrap">
+            <table class="data-table">
+              <caption id="cap-season" class="visually-hidden">Seasonal regression metrics for V3.8.1 and V3.12</caption>
+              <thead><tr><th scope="col">Season</th><th scope="col">N</th><th scope="col">R&sup2; V3.8.1</th><th scope="col">R&sup2; V3.12</th><th scope="col">RMSE V3.8.1</th><th scope="col">RMSE V3.12</th></tr></thead>
+              <tbody>
+                {% for s in dev_sp.seasonal %}
+                <tr>
+                  <th scope="row">{{ s.season }}</th><td>{{ s.n }}</td>
+                  <td>{{ s.r2_v381 }}</td><td>{{ s.r2_v312 }}</td>
+                  <td>{{ s.rmse_v381 }}</td><td>{{ s.rmse_v312 }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endif %}
+          <p class="muted-note"><strong>Why Delhi Outperforms:</strong> Dense station coverage (<code>~38.3</code> stations) averages out single-sensor noise (<code>R&sup2; &approx; 0.91</code>), whereas sparse single-station cities exhibit sharper local variability.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>City-Wise R&sup2; Contrast &amp; Full 25-City Breakdown</h2>
+          <span class="tag-pill">Top 5 vs Bottom 5 cities by V3.8.1 R&sup2;</span>
+        </div>
+        <div class="chart-stage" id="chart-city-contrast"></div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch sw-champ"></span>V3.8.1 Historical Champion R&sup2;</span>
+          <span class="legend-item"><span class="legend-swatch sw-chal"></span>V3.12 Challenger R&sup2;</span>
+        </div>
+        <div class="card-header tbl-head-spacer">
+          <h3 class="subsec-title">All 25 Active Cities (Click Headers to Sort)</h3>
+          <span class="tag-pill">Dev 2025–2026</span>
+        </div>
+        <div id="city-sort-status" class="visually-hidden" role="status" aria-live="polite"></div>
+        {% if dev_sp %}
+        <div tabindex="0" role="region" aria-labelledby="cap-city" class="eval-table-wrap city-table-wrap">
+          <table id="tbl-cities" class="data-table sortable-eval" data-status-id="city-sort-status">
+            <caption id="cap-city" class="visually-hidden">City-wise V3.8.1 versus V3.12 R squared and RMSE across 25 active cities</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="text"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">City</button></th>
+                <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">N</button></th>
+                <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">R&sup2; V3.8.1</button></th>
+                <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">R&sup2; V3.12</button></th>
+                <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">RMSE V3.8.1</button></th>
+                <th scope="col" data-type="number"><button type="button" class="sort-btn" commandfor="tbl-cities" command="--sort" aria-description="Sortable">RMSE V3.12</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in dev_sp.city_wise %}
+              <tr>
+                <th scope="row" data-value="{{ c.city }}">{{ c.city }}</th>
+                <td data-value="{{ c.n }}">{{ c.n }}</td>
+                <td data-value="{{ c.r2_v381 }}">{{ c.r2_v381 }}</td>
+                <td data-value="{{ c.r2_v312 }}">{{ c.r2_v312 }}</td>
+                <td data-value="{{ c.rmse_v381 }}">{{ c.rmse_v381 }}</td>
+                <td data-value="{{ c.rmse_v312 }}">{{ c.rmse_v312 }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TAB 4: DATASET, MODEL HISTORY & TECHNICAL REPORTS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div role="tabpanel" id="panel-methodology" aria-labelledby="tab-methodology" hidden="until-found">
+    <div class="eval-panel-inner">
+      <section class="card">
+        <div class="card-header">
+          <h2>Genuine Data Sources &amp; Integrity Matrix</h2>
+          <span class="tag-pill">Zero Synthetic Training Data &bull; Zero SMOTE</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="cap-sources" class="eval-table-wrap">
+          <table class="data-table">
+            <caption id="cap-sources" class="visually-hidden">Air Seva dataset sources and operational roles</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Coverage &amp; Scale</th><th scope="col">Resolution</th><th scope="col">Role / Integrity Note</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">XKDR India Air Quality DB (CPCB)</th><td>143 monthly Parquet shards (2015–2026), <strong>152.47M</strong> production / <strong>182.28M</strong> recovered hourly rows</td><td>Hourly</td><td>Primary ground truth target; official CPCB NAQI aggregation rules enforced.</td></tr>
+              <tr><th scope="row">CPCB Real-Time OGD (data.gov.in)</th><td>Authenticated live snapshots across India hubs</td><td>Hourly snapshot</td><td>Live feed for collector &amp; V3.9 RT-Hybrid routing.</td></tr>
+              <tr><th scope="row">Copernicus ADS CAMS (00Z t+1)</th><td>SFC 20/20 quarters; ML137 19/20 quarters (2022Q2 genuinely NaN)</td><td>3-hourly</td><td>Offline V3.12 &Delta;AQI challenger research only.</td></tr>
+              <tr><th scope="row">Open-Meteo ERA5, NWP &amp; CAMS Proxy</th><td>117,842 ERA5 cache rows, 94.6% BLH, 2022–2026 NWP</td><td>Hourly / Daily</td><td>Meteorology, Boundary Layer Height &amp; live proxy.</td></tr>
+              <tr><th scope="row">FMI SILAM v6.1 &amp; NASA FIRMS VIIRS</th><td>Rolling SILAM catalog; 5.46M recovered VIIRS fire detections</td><td>Hourly / Daily</td><td>CTM supplemental diagnostics &amp; smoke advection.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="history-accordion" aria-label="Archived Model History">
+        <details>
+          <summary>Model History &mdash; Evolution Summary (V1 &rarr; V3.12 &amp; Consolidation)</summary>
+          <div class="history-body">
+            <p class="muted-note">Chronological summary focusing on overall regression &amp; 3-class performance. All retired versions and <code>16</code> archived research experiments (including unsuccessful runs) are detailed in the Complete Technical Evaluation Report.</p>
+            <div class="eval-table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Version / Model</th><th scope="col">Horizon</th><th scope="col">R&sup2;</th><th scope="col">RMSE</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">V1 Pollutants-Only</th><td>23:00 Day +1</td><td>0.8270</td><td>26.67</td><td>Retired baseline</td></tr>
+                  <tr><th scope="row">V2 Legacy (2015–2018)</th><td>23:00 Day +1</td><td>0.7486</td><td>32.14</td><td>Archived rollback</td></tr>
+                  <tr><th scope="row">V3.0 Full XKDR Archive</th><td>23:00 Day +1</td><td>0.8386</td><td>N/R</td><td>Retired (had hour-23 / ERA5)</td></tr>
+                  <tr class="highlight-champ"><th scope="row">V3.8.1_2300_Clean</th><td>23:00 Day +1</td><td>0.8425</td><td>25.44</td><td><strong>Historical Benchmark Champion</strong></td></tr>
+                  <tr><th scope="row">V3.9_RT_Snapshot_Hybrid</th><td>Live → Day +1</td><td>0.8050</td><td>28.30</td><td><strong>Current Operational Model</strong></td></tr>
+                  <tr><th scope="row">V3.9_0600_Clean</th><td>06:00 Same Day</td><td>0.9023</td><td>20.04</td><td>Active Morning Service</td></tr>
+                  <tr><th scope="row">V3.9_1200_Clean</th><td>12:00 Same Day</td><td>0.9443</td><td>15.13</td><td>Active Midday Service</td></tr>
+                  <tr class="highlight-chal"><th scope="row">V3.12_Residual_Challenger</th><td>23:00 Day +1</td><td>0.8457</td><td>25.18</td><td>Shadow Challenger (Frozen)</td></tr>
+                  <tr><th scope="row">Final Consolidation (R_Ens_Simplex_RMSE)</th><td>23:00 Day +1*</td><td>0.8411</td><td>25.53</td><td>Research Only (Not Deployed)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Technical Reports &amp; Evaluation Summaries (Allowlisted)</h2>
+          <span class="tag-pill">Strict allowlist &bull; Zero credentials or DBs</span>
+        </div>
+        <div class="reports-grid">
+          {% for rep in eval_v312.downloadable_reports %}
+          <a class="report-card" href="{{ url_for('download_report', filename=rep.filename) }}" download>
+            <div class="report-meta">
+              <span class="report-cat">{{ rep.category }}</span>
+              <span class="report-size">{{ rep.size_kb }} KB</span>
+            </div>
+            <strong>{{ rep.label }}</strong>
+            <code>{{ rep.filename }}</code>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TAB 5: LIVE MONITORING (Prospective Shadow Verification)
+       ═══════════════════════════════════════════════════════════════════ -->
+  <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" hidden="until-found">
+    <div class="eval-panel-inner">
+      <!-- Independent Prospective Live Champion vs Challenger (V3.8.1 vs E1) -->
+      {% set e1p = eval_v312.e1_prospective_live or {} %}
+      <section class="card" aria-label="Independent prospective live comparison V3.8.1 versus E1">
+        <div class="card-header">
+          <h2>Prospective Live Champion vs Challenger (<code>V3.8.1</code> vs <code>E1</code>)</h2>
+          <a class="btn btn-secondary" href="{{ url_for('download_report', filename='PROSPECTIVE_LIVE_VALIDATION_PROTOCOL.md', inline=1) }}" target="_blank" rel="noopener">Read Validation Protocol</a>
+        </div>
+        <p class="muted-note">
+          Independent pre-observation shadow evaluation (<code>is_live_prospective=1</code>, immutable append-only SQLite ledger). Strictly separated from frozen 2025–2026 historical benchmarks.
+          <strong>Live performance percentages remain suppressed until at least 25 verified paired city-dates accumulate.</strong>
+        </p>
+
+        <div class="arch-grid">
+          <article class="arch-card champ">
+            <div class="arch-head">
+              <span class="eval-badge champ">Champion</span>
+              <span class="arch-horizon">{{ e1p.champion_status or 'PARTIAL_BLOCKED_FEATURE_PIPELINE' }}</span>
+            </div>
+            <h3>V3.8.1_2300_Clean</h3>
+            <p>Frozen 252-feature ensemble. Full live shadow parity requires completing FIRMS (13f), spatial peer (17f), and ERA5 lag-5 (3f) feature pipelines.</p>
+          </article>
+          <article class="arch-card chal">
+            <div class="arch-head">
+              <span class="eval-badge chal">Challenger</span>
+              <span class="arch-horizon">{{ e1p.challenger_status or 'BLOCKED_NOT_LIVE_READY' }}</span>
+            </div>
+            <h3>E1_GrandHybrid_Fixed_Causal</h3>
+            <p>Frozen 17-file composite (<code>384</code> causal + <code>168h</code>/<code>72h</code> tensors). Blocked on live <code>401</code> <code>bg291</code> stations, <code>168h</code> continuity, and dual PyTorch runtime.</p>
+          </article>
+          <article class="arch-card ops">
+            <div class="arch-head">
+              <span class="eval-badge live">Separate Ops Tier</span>
+              <span class="arch-horizon">{{ e1p.deployed_ops_status or 'LIVE_OPERATIONAL_READY' }}</span>
+            </div>
+            <h3>V3.9_RT_Snapshot_Hybrid</h3>
+            <p>Actual deployed live snapshot service (<code>143f</code>). Evaluated separately &mdash; never relabeled as frozen V3.8.1 or E1.</p>
+          </article>
+          <article class="arch-card svc">
+            <div class="arch-head">
+              <span class="eval-badge hist">Fallback Tier</span>
+              <span class="arch-horizon">LIVE_FALLBACK_READY</span>
+            </div>
+            <h3>V3.8.1_Ops_Clean</h3>
+            <p>Emergency 99-feature fallback tier. Tracked separately (<strong id="e1-fb-issued">{{ e1p.fallback_ops_separate.issued if e1p.fallback_ops_separate else 0 }}</strong> issued) &mdash; never mixed into V3.8.1 or E1 scores.</p>
+          </article>
+        </div>
+
+        <div class="live-kpi-grid tbl-head-spacer">
+          <div class="kpi-pill"><span class="kpi-label">Total Issued</span><strong class="kpi-val" id="e1-issued">{{ e1p.counts.total_issued if e1p.counts else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Verified Pairs</span><strong class="kpi-val" id="e1-verified">{{ e1p.counts.verified_pairs if e1p.counts else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Pending Verification</span><strong class="kpi-val" id="e1-pending">{{ e1p.counts.pending_verification if e1p.counts else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Blocked / Failed</span><strong class="kpi-val" id="e1-blocked">{{ ((e1p.counts.blocked_feature_gap or 0) + (e1p.counts.failed_api or 0)) if e1p.counts else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Invalid Outcomes</span><strong class="kpi-val" id="e1-invalid">{{ e1p.counts.invalid_outcomes if e1p.counts else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">V3.9 Ops Issued</span><strong class="kpi-val" id="e1-ops-issued">{{ e1p.deployed_ops_separate.issued if e1p.deployed_ops_separate else 0 }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Live Period</span><strong class="kpi-val" id="e1-period">{% if e1p.live_evaluation_period and e1p.live_evaluation_period.start %}{{ e1p.live_evaluation_period.start }} &rarr; {{ e1p.live_evaluation_period.end }}{% else %}Not started{% endif %}</strong></div>
+        </div>
+
+        <div id="e1-comparison-state" class="notice-box warn live-gap" role="status" aria-live="polite">
+          {% if not e1p.counts or e1p.percentages_suppressed %}
+          <strong>Prospective Monitoring Active:</strong>
+          Live comparison metrics appear automatically once <code>&ge;25</code> identical verified (<code>&ge;16h</code> CPCB) city-date pairs accumulate.
+          Pre-registered winner review requires <code>&ge;1,000</code> pairs, <code>&ge;60</code> days, <code>&ge;15</code> cities across <code>&ge;4</code> regions, <code>&ge;30</code> high-risk events, and <code>&ge;2</code> seasons.
+          {% endif %}
+        </div>
+
+        <div class="two-col-grid tbl-head-spacer">
+          <div class="chart-stage">
+            <h3 class="subsec-title">Live Actual vs Predicted AQI (Verified Pairs Only)</h3>
+            <div id="chart-live-e1-avp"><p class="muted-note">Live comparison chart populates automatically as canonical &ge;16h CPCB ground observations arrive.</p></div>
+          </div>
+          <div class="adv-box">
+            <h3 class="subsec-title">Monitoring Milestones &amp; Validation Requirements</h3>
+            <ul class="bullet-list" id="e1-milestones-list">
+              <li><strong>25 verified pairs:</strong> Pipeline sanity &amp; latency check (monitoring only)</li>
+              <li><strong>50 verified pairs:</strong> Calibration &amp; missingness check (monitoring only)</li>
+              <li><strong>100 verified pairs:</strong> Regional coverage check (monitoring only)</li>
+              <li><strong>200 verified pairs:</strong> Interim paired 7-day block bootstrap CI report</li>
+              <li><strong>Winner Gate:</strong> &ge;1,000 pairs &bull; &ge;60 days &bull; &ge;15 cities &bull; &ge;4 regions &bull; &ge;30 HR events &bull; &ge;2 seasons (manual approval)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Legacy V3.12 Prospective Shadow Evaluation (<code>is_backtest = 0</code>)</h2>
+          <button type="button" id="btn-refresh-live" class="btn btn-secondary">Refresh Live Status</button>
+        </div>
+        <p id="live-refresh-status" class="muted-note" role="status" aria-live="polite">
+          Strictly separated from 2025–2026 development benchmarks. Reconciliation requires <strong>&ge;16 distinct observed IST hours</strong> on completed target days.
+        </p>
+        <div class="live-kpi-grid">
+          <div class="kpi-pill"><span class="kpi-label">Verified Live Pairs</span><strong class="kpi-val" id="live-verified-pairs">{{ sc.verified_live_pairs }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Pending Shadow Pairs</span><strong class="kpi-val" id="live-pending-pairs">{{ sc.pending_pairs }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Strict 23:00 Verified</span><strong class="kpi-val" id="live-strict-verified">{{ sc.strict_2300_verified }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Pre-23 Pending</span><strong class="kpi-val" id="live-pre23-pending">{{ sc.pre23_snapshot_pending }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Hourly City Rows</span><strong class="kpi-val" id="col-hourly-rows">{{ col.hourly_city_store.total_rows }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Raw Station Obs</span><strong class="kpi-val" id="col-station-rows">{{ col.station_obs_store.total_rows }}</strong></div>
+          <div class="kpi-pill"><span class="kpi-label">Days Needed for lag7</span><strong class="kpi-val" id="col-lag7-days">{{ col.genuine_trend_readiness.days_needed_for_lag7_retraining }}</strong></div>
+        </div>
+        {% if sc.verified_live_pairs == 0 %}
+        <div class="notice-box warn live-gap">
+          <strong>Prospective Monitoring Active:</strong> Live comparisons populate automatically as completed target days meet the <code>&ge;16</code> distinct observed IST hour threshold.
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>Pending Paired Shadow Forecasts (Identical Cutoffs)</h2>
+        <div tabindex="0" role="region" aria-labelledby="cap-shadow" class="eval-table-wrap">
+          <table class="data-table">
+            <caption id="cap-shadow" class="visually-hidden">Pending paired shadow predictions comparing V3.8.1 and V3.12</caption>
+            <thead><tr><th scope="col">City</th><th scope="col">Issue &rarr; Target</th><th scope="col">Cutoff Tag</th><th scope="col">Parity</th><th scope="col">t0 Hrs</th><th scope="col">V3.8.1 AQI</th><th scope="col">V3.12 AQI (&Delta;)</th><th scope="col">Actual (&ge;16h)</th></tr></thead>
+            <tbody>
+              {% for r in eval_v312.v312_prospective_live.recent_shadow_sample %}
+              <tr>
+                <th scope="row">{{ r.city }}</th>
+                <td>{{ r.issue_date_ist }} &rarr; {{ r.target_date_ist }}</td>
+                <td><code>{{ r.cutoff_tag }}</code></td>
+                <td><code>{{ r.parity_status }}</code></td>
+                <td>{{ r.ground_hours_obs_t0 }}</td>
+                <td>{{ r.v381_pred_aqi }}</td>
+                <td>{{ r.v312_pred_aqi }} ({{ '%+.1f'|format(r.v312_delta_hat) }})</td>
+                <td>{{ r.actual_aqi if r.actual_aqi is not none else 'Pending' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="8" class="muted-note">No paired shadow predictions logged yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/evaluation.js') }}" defer></script>
+{% endblock %}

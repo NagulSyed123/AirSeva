@@ -1,0 +1,25 @@
+# Render Blueprint — AirSeva V3.12 (Starter/Standard >=2GB RAM recommended; Free 512MB will OOM)
+# Requires external artifact mount or persistent disk for model bundles & SQLite.
+services:
+  - type: web
+    name: airseva-web
+    runtime: docker
+    plan: standard # 2 GB RAM minimum (measured post-cleanup cold RSS ~897 MB; needs headroom)
+    healthCheckPath: /health
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: AIRSEVA_AUTO_MORNING_SCHEDULER
+        value: "false"
+      - key: AIRSEVA_ADMIN_TOKEN
+        generateValue: true
+      - key: DATA_GOV_IN_API_KEY
+        sync: false
+      - key: XKDR_API_KEY
+        sync: false
+      - key: OPENAQ_API_KEY
+        sync: false
+    disk:
+      name: airseva-data
+      mountPath: /app/database
+      sizeGB: 5

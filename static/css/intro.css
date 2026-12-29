@@ -1,0 +1,359 @@
+/* AirSeva Phase 7 — Cinematic 3D Atmospheric Intro Styles (loaded only on /)
+   Midnight Navy · Restrained Teal · Crisp Off-White · Zero external CDNs · Strict CSP safe */
+
+.intro-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 34px;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+.intro-replay-btn:hover,
+.intro-replay-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Full-screen cinematic overlay (hidden initially so returning users never flash) */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background:
+    radial-gradient(ellipse 90% 58% at 54% 78%, rgb(20 96 122 / 0.48) 0%, rgb(9 24 44 / 0.78) 46%, #040a14 100%),
+    linear-gradient(180deg, #030812 0%, #071324 52%, #0c2739 76%, #040a14 100%);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  opacity: 1;
+  transition:
+    display,
+    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .intro-overlay {
+    opacity: 0;
+  }
+}
+
+.intro-overlay[hidden] {
+  display: none;
+  opacity: 0;
+}
+
+.intro-overlay.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Static artistic skyline fallback (always visible underneath canvas; takes full stage if Canvas/motion unavailable) */
+.intro-static-bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.intro-overlay.is-canvas-ready .intro-static-bg {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#intro-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+.intro-overlay.is-static #intro-canvas {
+  display: none;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 48%, transparent 32%, rgb(3 8 18 / 0.62) 100%),
+    linear-gradient(180deg, rgb(3 8 18 / 0.66) 0%, transparent 26%, rgb(3 8 18 / 0.2) 60%, rgb(3 8 18 / 0.9) 100%);
+}
+
+/* Top minimal header strip inside intro */
+.intro-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: clamp(0.9rem, 2.5vw, 1.45rem) clamp(1rem, 4vw, 2.5rem);
+}
+
+.intro-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #f1f5f9;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+}
+
+.intro-brand-mark {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 9px;
+  background: rgb(45 212 191 / 0.16);
+  border: 1px solid rgb(45 212 191 / 0.45);
+  color: #2dd4bf;
+  display: inline-grid;
+  place-items: center;
+}
+
+.intro-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.intro-ghost-btn {
+  min-block-size: 36px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgb(148 163 184 / 0.38);
+  background: rgb(7 16 30 / 0.56);
+  color: #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.intro-ghost-btn:hover,
+.intro-ghost-btn:focus-visible {
+  border-color: #2dd4bf;
+  color: #2dd4bf;
+  background: rgb(15 47 56 / 0.65);
+}
+
+/* Scene-staged center-left hero typography */
+.intro-content {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  max-inline-size: 760px;
+  padding: 1.5rem clamp(1.25rem, 5.5vw, 4rem) clamp(1.85rem, 6.5vh, 4rem);
+  color: #eef3f9;
+}
+
+.intro-kicker,
+.intro-headline,
+.intro-sub,
+.intro-cta-row,
+.intro-meta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-overlay[data-scene="1"] .intro-kicker,
+  .intro-overlay[data-scene="1"] .intro-headline,
+  .intro-overlay[data-scene="1"] .intro-sub,
+  .intro-overlay[data-scene="2"] .intro-headline,
+  .intro-overlay[data-scene="2"] .intro-sub {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  .intro-overlay[data-scene="1"] .intro-cta-row,
+  .intro-overlay[data-scene="2"] .intro-cta-row {
+    opacity: 0.72;
+    translate: 0 8px;
+  }
+
+  .intro-overlay[data-scene="3"] .intro-cta-row {
+    opacity: 0.92;
+    translate: 0 4px;
+  }
+
+  .intro-kicker,
+  .intro-headline,
+  .intro-sub,
+  .intro-cta-row {
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .intro-sub { transition-delay: 0.14s; }
+  .intro-cta-row { transition-delay: 0.22s; }
+
+  .intro-overlay.is-exiting .intro-content {
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity 0.32s ease, translate 0.32s ease;
+  }
+}
+
+.intro-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5eead4;
+  margin-block-end: 0.75rem;
+}
+
+.intro-kicker::before {
+  content: "";
+  inline-size: 20px;
+  block-size: 1.5px;
+  background: #2dd4bf;
+}
+
+.intro-headline {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6.8vw, 4.85rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #f8fafc;
+}
+
+.intro-sub {
+  margin: 0 0 1.65rem;
+  font-size: clamp(0.98rem, 1.8vw, 1.16rem);
+  line-height: 1.55;
+  color: #cbd5e1;
+  max-inline-size: 54ch;
+}
+
+.intro-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.intro-btn-primary {
+  min-block-size: 48px;
+  padding: 0.72rem 1.55rem;
+  border-radius: 12px;
+  border: 1px solid #2dd4bf;
+  background: #2dd4bf;
+  color: #042428;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.intro-btn-primary:hover,
+.intro-btn-primary:focus-visible {
+  background: #5eead4;
+  border-color: #5eead4;
+}
+
+.intro-btn-skip {
+  min-block-size: 48px;
+  padding: 0.72rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgb(203 213 225 / 0.36);
+  background: rgb(7 16 30 / 0.45);
+  color: #eef3f9;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.intro-btn-skip:hover,
+.intro-btn-skip:focus-visible {
+  border-color: #f8fafc;
+  background: rgb(15 23 42 / 0.65);
+}
+
+/* Minimal sequence progress hairline (compositor scaleX) + honest conceptual note */
+.intro-bottom-row {
+  margin-block-start: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.4rem;
+}
+
+.intro-progress-track {
+  inline-size: min(190px, 45vw);
+  block-size: 2px;
+  background: rgb(148 163 184 / 0.25);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.intro-progress-fill {
+  inline-size: 100%;
+  block-size: 100%;
+  background: #2dd4bf;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.intro-overlay.is-static .intro-progress-track {
+  display: none;
+}
+
+.intro-overlay[data-scene="1"] .intro-progress-fill { transform: scaleX(0.28); transition: transform 2.2s linear; }
+.intro-overlay[data-scene="2"] .intro-progress-fill { transform: scaleX(0.62); transition: transform 2.2s linear; }
+.intro-overlay[data-scene="3"] .intro-progress-fill { transform: scaleX(0.86); transition: transform 1.6s linear; }
+.intro-overlay[data-scene="4"] .intro-progress-fill { transform: scaleX(1); transition: transform 1.3s ease-out; }
+
+.intro-meta {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  letter-spacing: 0.015em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    transition-duration: 0.08s;
+  }
+  .intro-progress-fill {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-replay-label { display: none; }
+  .intro-replay-btn { padding: 0.25rem 0.5rem; }
+  .intro-topbar { padding: 0.9rem 1rem; }
+  .intro-ghost-btn { padding: 0.28rem 0.65rem; font-size: 0.74rem; }
+  .intro-content { padding: 1.25rem 1.25rem 2rem; }
+  .intro-cta-row { gap: 0.55rem; }
+  .intro-btn-primary, .intro-btn-skip { flex: 1 1 auto; text-align: center; justify-content: center; }
+}

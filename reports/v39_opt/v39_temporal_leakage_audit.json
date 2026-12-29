@@ -1,0 +1,74 @@
+{
+  "audit_scope": "All V3.8.1 & V3.9 deployed/evaluated bundles (service-window cutoff verified)",
+  "task6_legacy_removal": {
+    "v35_0600_legacy_delayed_era5": 44,
+    "v36_1200_legacy_delayed_era5": 44,
+    "v39_0600_clean_feats": 377,
+    "v39_1200_clean_feats": 465,
+    "post_cutoff_cpcb_leaks": 0,
+    "delayed_era5_reanalysis_in_v39": 0
+  },
+  "bundles": {
+    "v39_rt_hybrid": {
+      "bundle_path": "reports/v39_opt/v39_rt_hybrid_bundle.joblib",
+      "service_window": "23:00_IST_operational",
+      "feature_count": 143,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "excluded",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    },
+    "v38_ops_clean": {
+      "bundle_path": "reports/v38_opt/v38_ops_live_bundle.joblib",
+      "service_window": "23:00_IST_operational",
+      "feature_count": 99,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "excluded",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    },
+    "v39_0600_clean": {
+      "bundle_path": "reports/v39_opt/v39_0600_clean_bundle.joblib",
+      "service_window": "06:00_IST_same_day",
+      "feature_count": 377,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "excluded",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    },
+    "v39_1200_clean": {
+      "bundle_path": "reports/v39_opt/v39_1200_clean_bundle.joblib",
+      "service_window": "12:00_IST_intraday",
+      "feature_count": 465,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "excluded",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    },
+    "v38_2300_clean": {
+      "bundle_path": "reports/v38_opt/v38_2300_bundle.joblib",
+      "service_window": "23:00_IST_next_day",
+      "feature_count": 252,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "v38_gmet_rf_roll3_local_cpcb_gauge",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    },
+    "v39_2300_clean": {
+      "bundle_path": "reports/v39_opt/v39_2300_bundle.joblib",
+      "service_window": "23:00_IST_next_day",
+      "feature_count": 279,
+      "zero_delayed_era5_flag": true,
+      "cls_rain_washout_x_aqi_source": "v38_gmet_rf_roll3_local_cpcb_gauge",
+      "delayed_era5_violations": [],
+      "post_cutoff_violations": [],
+      "audit_passed": true
+    }
+  },
+  "all_bundles_passed": true
+}

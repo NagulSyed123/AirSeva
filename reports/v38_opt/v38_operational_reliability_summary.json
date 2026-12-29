@@ -1,0 +1,239 @@
+{
+  "elapsed_sec": 138.55,
+  "n_ops_features": 99,
+  "ops_weights": {
+    "hgb": 0.4,
+    "cb": 0.6,
+    "q50": 0.0
+  },
+  "t_general_val": 0.33,
+  "comparison": [
+    {
+      "window": "Test All 2025-2026 (CAMS Modeled)",
+      "model": "V3.3_CAMS_Specialist (93 feats w/ lag30)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.5759,
+      "rmse": 41.74,
+      "mae": 27.39,
+      "skill_vs_ground_persist_pct": -30.48,
+      "accuracy": 81.31,
+      "hr_precision": 44.37,
+      "hr_recall": 62.36,
+      "pr_auc": 0.5543,
+      "sens_rec": null
+    },
+    {
+      "window": "Test All 2025-2026 (CAMS Modeled)",
+      "model": "V3.8.1_Ops_Clean (99 feats, 0 ERA5, live-parity)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.5974,
+      "rmse": 40.67,
+      "mae": 26.05,
+      "skill_vs_ground_persist_pct": -27.13,
+      "accuracy": 82.1,
+      "hr_precision": 46.63,
+      "hr_recall": 61.69,
+      "pr_auc": 0.5667,
+      "sens_rec": 86.86
+    },
+    {
+      "window": "Sep-Nov 2026 (CAMS Modeled)",
+      "model": "V3.3_CAMS_Specialist (93 feats w/ lag30)",
+      "N": 1550,
+      "HR_Pos": 21,
+      "r2": 0.5453,
+      "rmse": 33.6,
+      "mae": 23.82,
+      "skill_vs_ground_persist_pct": -32.46,
+      "accuracy": 82.65,
+      "hr_precision": 65.22,
+      "hr_recall": 71.43,
+      "pr_auc": 0.7625,
+      "sens_rec": null
+    },
+    {
+      "window": "Sep-Nov 2026 (CAMS Modeled)",
+      "model": "V3.8.1_Ops_Clean (99 feats, 0 ERA5, live-parity)",
+      "N": 1550,
+      "HR_Pos": 21,
+      "r2": 0.6,
+      "rmse": 31.52,
+      "mae": 21.68,
+      "skill_vs_ground_persist_pct": -24.25,
+      "accuracy": 83.87,
+      "hr_precision": 78.95,
+      "hr_recall": 71.43,
+      "pr_auc": 0.7983,
+      "sens_rec": 90.48
+    },
+    {
+      "window": "Oct 15 - Nov 8, 2026 Operational Panel",
+      "model": "V3.3_CAMS_Specialist (93 feats w/ lag30)",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.5487,
+      "rmse": 43.98,
+      "mae": 32.65,
+      "skill_vs_ground_persist_pct": -42.55,
+      "accuracy": 77.91,
+      "hr_precision": 65.22,
+      "hr_recall": 75.0,
+      "pr_auc": 0.8059,
+      "sens_rec": null
+    },
+    {
+      "window": "Oct 15 - Nov 8, 2026 Operational Panel",
+      "model": "V3.8.1_Ops_Clean_Standalone (0 ERA5, CAMS+NWP+FIRMS)",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.6237,
+      "rmse": 40.16,
+      "mae": 28.0,
+      "skill_vs_ground_persist_pct": -30.18,
+      "accuracy": 80.35,
+      "hr_precision": 78.95,
+      "hr_recall": 75.0,
+      "pr_auc": 0.8434,
+      "sens_rec": 95.0
+    },
+    {
+      "window": "Oct 15 - Nov 8, 2026 Operational Panel",
+      "model": "V3.8.1_Ops_Clean+FMI_SILAM_Hybrid",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.7176,
+      "rmse": 34.79,
+      "mae": 24.77,
+      "skill_vs_ground_persist_pct": -12.77,
+      "accuracy": 79.3,
+      "hr_precision": 100.0,
+      "hr_recall": 25.0,
+      "pr_auc": 0.8393,
+      "sens_rec": null
+    },
+    {
+      "window": "Oct 15 - Nov 8, 2026 Operational Panel",
+      "model": "V3.8.1_Ops_RT_CPCB(<=22h)+CAMS+SILAM_Bridge",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.8456,
+      "rmse": 25.72,
+      "mae": 16.33,
+      "skill_vs_ground_persist_pct": 16.61,
+      "accuracy": 80.52,
+      "hr_precision": 100.0,
+      "hr_recall": 60.0,
+      "pr_auc": 0.8323,
+      "sens_rec": null
+    }
+  ],
+  "source_availability": [
+    {
+      "source": "Open-Meteo Weather+BLH+SubDayNWP",
+      "live_availability_pct_5cities": 100.0,
+      "requires_api_key": false,
+      "credentials_present": true,
+      "status_note": "Operational via quota-aware SQLite cache."
+    },
+    {
+      "source": "Open-Meteo CAMS+Dust+AOD",
+      "live_availability_pct_5cities": 100.0,
+      "requires_api_key": false,
+      "credentials_present": true,
+      "status_note": "Operational via quota-aware SQLite cache."
+    },
+    {
+      "source": "FMI SILAM Global CTM (t+1)",
+      "live_availability_pct_5cities": 100.0,
+      "requires_api_key": false,
+      "credentials_present": true,
+      "status_note": "Operational via quota-aware SQLite cache."
+    },
+    {
+      "source": "NASA FIRMS 7d NRT Active Fires",
+      "live_availability_pct_5cities": 100.0,
+      "requires_api_key": false,
+      "credentials_present": true,
+      "status_note": "Operational via quota-aware SQLite cache."
+    },
+    {
+      "source": "CPCB Real-Time OGD API",
+      "live_availability_pct_5cities": 0.0,
+      "requires_api_key": true,
+      "credentials_present": false,
+      "status_note": "BLOCKED: DATA_GOV_IN_API_KEY unconfigured (0 chars in .env)."
+    }
+  ],
+  "live_5city_parity": [
+    {
+      "city": "Delhi",
+      "reference_date": "2026-12-18",
+      "observation_cutoff_ist": "2026-12-18T12:30+05:30",
+      "ops_live_parity_pct": 90.9,
+      "ops_features_populated": "90/99",
+      "cache_hit_on_repeat": true,
+      "v38_ops_live_pred_aqi": 321.9,
+      "silam_raw_aqi": 326.3
+    },
+    {
+      "city": "Mumbai",
+      "reference_date": "2026-12-18",
+      "observation_cutoff_ist": "2026-12-18T12:30+05:30",
+      "ops_live_parity_pct": 90.9,
+      "ops_features_populated": "90/99",
+      "cache_hit_on_repeat": true,
+      "v38_ops_live_pred_aqi": 107.9,
+      "silam_raw_aqi": 313.7
+    },
+    {
+      "city": "Bengaluru",
+      "reference_date": "2026-12-18",
+      "observation_cutoff_ist": "2026-12-18T12:30+05:30",
+      "ops_live_parity_pct": 90.9,
+      "ops_features_populated": "90/99",
+      "cache_hit_on_repeat": true,
+      "v38_ops_live_pred_aqi": 86.5,
+      "silam_raw_aqi": 137.1
+    },
+    {
+      "city": "Patna",
+      "reference_date": "2026-12-18",
+      "observation_cutoff_ist": "2026-12-18T12:30+05:30",
+      "ops_live_parity_pct": 90.9,
+      "ops_features_populated": "90/99",
+      "cache_hit_on_repeat": true,
+      "v38_ops_live_pred_aqi": 264.3,
+      "silam_raw_aqi": 329.6
+    },
+    {
+      "city": "Visakhapatnam",
+      "reference_date": "2026-12-18",
+      "observation_cutoff_ist": "2026-12-18T12:30+05:30",
+      "ops_live_parity_pct": 90.9,
+      "ops_features_populated": "90/99",
+      "cache_hit_on_repeat": true,
+      "v38_ops_live_pred_aqi": 184.7,
+      "silam_raw_aqi": 257.4
+    }
+  ],
+  "api_cache_health": {
+    "cache_db": "<PROJECT_ROOT>/data/ops_cache/api_cache.sqlite",
+    "cached_entries_by_kind": {
+      "cams_air_quality": {
+        "count": 5,
+        "latest_utc": "2026-12-18T07:46:00+00:00"
+      },
+      "fmi_silam_ctm": {
+        "count": 5,
+        "latest_utc": "2026-12-18T07:02:12+00:00"
+      },
+      "weather_nwp_blh": {
+        "count": 5,
+        "latest_utc": "2026-12-18T07:46:02+00:00"
+      }
+    },
+    "active_host_cooldowns": []
+  }
+}

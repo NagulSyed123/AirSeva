@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Monthly Outdoor Activity Planner{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/planner.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/interactive_enhancements.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/health_360.css') }}">
+{% endblock %}
+
+{% block content %}
+<script type="application/json" id="locationsData" nonce="{{ csp_nonce }}">{{ locations | tojson }}</script>
+
+<section class="hero-strip">
+  <div>
+    <span class="eyebrow">AirSeva V3.12 &bull; Provenance-Separated Calendar</span>
+    <h1 id="main-content" tabindex="-1">Monthly Outdoor Activity Planner</h1>
+    <p class="hero-desc">
+      Explore real CPCB observations, recent modeled estimates, the validated Day +1 ML forecast (with unvalidated Day +2..+7 heuristic persistence outlooks), and historical seasonal risk distributions &mdash; never fabricating daily predictions across distant months.
+    </p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi-pill">
+      <span class="kpi-label">Next-Day Champion</span>
+      <strong class="kpi-val">V3.8.1_2300</strong>
+    </div>
+    <div class="kpi-pill">
+      <span class="kpi-label">Shadow Challenger</span>
+      <strong class="kpi-val">V3.12</strong>
+    </div>
+  </div>
+</section>
+
+<!-- Controls & Month/Year Navigation -->
+<section class="card pl-toolbar-card" aria-label="Monthly planner location and navigation controls">
+  <form id="planner-form" class="pl-controls-row">
+    <div class="field-group">
+      <label for="pl-state">State / UT</label>
+      <select id="pl-state"></select>
+    </div>
+    <div class="field-group">
+      <label for="pl-city">City</label>
+      <select id="pl-city"></select>
+    </div>
+    <div class="field-group">
+      <label for="pl-mode">Data Mode</label>
+      <select id="pl-mode">
+        <option value="live" selected>Live Operational + Forecast</option>
+        <option value="replay">Historical Archive Only</option>
+      </select>
+    </div>
+    <div class="field-group visually-hidden" aria-hidden="true">
+      <label for="pl-profile">Health Sensitivity (Synced)</label>
+      <select id="pl-profile" tabindex="-1">
+        {% for key, p in health_profiles.items() %}
+        <option value="{{ key }}">{{ p.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="pl-activity">Outdoor Activity</label>
+      <select id="pl-activity">
+        {% for key, a in activities.items() %}
+        <option value="{{ key }}">{{ a.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="pl-duration">Duration (min)</label>
+      <input type="number" id="pl-duration" value="30" min="5" max="720" step="5">
+    </div>
+    <div class="field-group">
+      <label for="pl-intensity">Intensity</label>
+      <select id="pl-intensity">
+        <option value="">Activity Default</option>
+        <option value="low">Light</option>
+        <option value="moderate">Moderate</option>
+        <option value="vigorous">Vigorous</option>
+      </select>
+    </div>
+  </form>
+
+  <div class="hi-inline-multi" id="pl-multi-profiles" data-multi-profile-widget data-defer-auto="true" data-sync-select="pl-profile" data-status-id="pl-multi-status">
+    <div class="hi-inline-multi-grid">
+      <label class="hi-prof-chip is-special">
+        <input type="checkbox" value="no_known_condition" data-label="No Known Condition">
+        <span>No Known Condition</span>
+      </label>
+      <label class="hi-prof-chip is-special">
+        <input type="checkbox" value="not_sure" data-label="Not Sure">
+        <span>Not Sure</span>
+      </label>
+      {% for key, p in health_profiles.items() %}
+      {% if key != 'healthy_adult' %}
+      <label class="hi-prof-chip">
+        <input type="checkbox" value="{{ key }}" data-label="{{ p.label }}">
+        <span>{{ p.label }}</span>
+      </label>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="p9-btn-row">
+      <span class="hi-inline-status" id="pl-multi-status">Baseline: general adult.</span>
+      <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">Other Health Condition Search &rarr;</a>
+    </div>
+  </div>
+
+  <div class="p9-btn-row" role="region" aria-label="Generate personalized activity plan">
+    <button type="button" id="pl-generate-btn" class="btn btn-primary">Generate My Activity Plan</button>
+    <span class="muted-note" id="pl-gen-status" aria-live="polite">Choose location, activity, and health profiles, then generate your plan.</span>
+  </div>
+
+  <div class="pl-nav-strip">
+    <div>
+      <span class="as-loc-heading" id="pl-loc-heading">Delhi &rarr; Delhi</span>
+      <h2 class="pl-month-title" id="pl-month-heading">Loading month…</h2>
+    </div>
+    <div class="pl-month-nav" role="group" aria-label="Month and year navigation">
+      <button type="button" id="pl-prev-month" class="pl-nav-btn" aria-label="Previous month">&lsaquo; Prev</button>
+      <label for="pl-month-num" class="visually-hidden">Month</label>
+      <select id="pl-month-num">
+        <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+        <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+        <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+      </select>
+      <label for="pl-year-num" class="visually-hidden">Year</label>
+      <select id="pl-year-num"></select>
+      <button type="button" id="pl-next-month" class="pl-nav-btn" aria-label="Next month">Next &rsaquo;</button>
+      <button type="button" id="pl-today-btn" class="pl-nav-btn today-btn">Today</button>
+    </div>
+  </div>
+</section>
+
+<!-- Loading / Error Status Banner -->
+<div class="pl-status-bar" id="pl-status-bar" role="status" aria-live="polite" hidden>
+  <span id="pl-status-text">Loading calendar data…</span>
+  <button type="button" id="pl-retry-btn" class="btn btn-secondary toolbar-btn" hidden>Retry</button>
+</div>
+
+<!-- Calendar Grid + Sticky Date-Specific Insights Side-by-Side (FIRST in results hierarchy!) -->
+<section class="card pl-workspace-card" id="pl-results-anchor" tabindex="-1" aria-label="Monthly calendar grid and date details">
+  <div class="pl-legend-bar">
+    <div class="pl-legend-group" aria-label="CPCB AQI category colours">
+      <span><span class="pl-leg-dot good" aria-hidden="true"></span>Good (0–50)</span>
+      <span><span class="pl-leg-dot sat" aria-hidden="true"></span>Satisfactory (51–100)</span>
+      <span><span class="pl-leg-dot mod" aria-hidden="true"></span>Moderate (101–200)</span>
+      <span><span class="pl-leg-dot poor" aria-hidden="true"></span>Poor (201–300)</span>
+      <span><span class="pl-leg-dot vpoor" aria-hidden="true"></span>Very Poor (301–400)</span>
+      <span><span class="pl-leg-dot sev" aria-hidden="true"></span>Severe (401+)</span>
+      <span><span class="pl-leg-dot na" aria-hidden="true"></span>No Data</span>
+    </div>
+    <div class="pl-legend-group" aria-label="Data provenance markers">
+      <span class="pl-prov-chip">Observed</span>
+      <span class="pl-prov-chip">Modeled</span>
+      <span class="pl-prov-chip fcst">Forecast (+1d Validated)</span>
+      <span class="pl-prov-chip">Heuristic (+2..+7d)</span>
+      <span class="pl-prov-chip pending">Pending</span>
+      <span class="pl-prov-chip">Seasonal Outlook</span>
+    </div>
+  </div>
+
+  <div class="pl-act-filter-bar" role="region" aria-label="Calendar activity and recommendation filter">
+    <div class="pl-act-pills" role="group" aria-label="Quick activity selector">
+      <button type="button" class="hi-organ-pill" data-cal-act="walking" aria-pressed="false">Walking</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="jogging" aria-pressed="false">Running</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="cycling" aria-pressed="false">Cycling</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="travelling" aria-pressed="false">Commuting</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="outdoor_work" aria-pressed="false">Outdoor Work</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="outdoor_exercise" aria-pressed="false">Sports</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="school_activities" aria-pressed="false">School</button>
+      <button type="button" class="hi-organ-pill" data-cal-act="general_outdoor" aria-pressed="false">General</button>
+    </div>
+    <label for="pl-rec-filter" class="muted-note">Filter dates:
+      <select id="pl-rec-filter" class="map-select-compact">
+        <option value="all" selected>All Dates</option>
+        <option value="favorable">Go Outdoors Only</option>
+        <option value="caution_ok">Go or Caution</option>
+        <option value="restricted">Limit / Stay Indoors</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="pl-cal-split">
+    <div class="pl-cal-wrap">
+      <div class="pl-weekdays" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="pl-cal-grid" id="pl-calendar-grid" role="grid" aria-label="Monthly air quality calendar. Use arrow keys to move between dates."></div>
+    </div>
+
+    <aside class="pl-inspector" id="pl-inspector" aria-label="Selected calendar date details">
+      <div class="pl-ins-head">
+        <span class="eyebrow" id="pi-info-type">Select any date</span>
+        <h2 id="pi-date">--</h2>
+        <div class="pl-ins-badges">
+          <span class="rec-badge rec-grey" id="pi-rec">--</span>
+          <span class="tag-pill" id="pi-status-pill">--</span>
+        </div>
+      </div>
+
+      <div class="pl-pair-box">
+        <div class="pl-pair-item">
+          <span class="meta-label">Observed / Outlook</span>
+          <strong id="pi-aqi">--</strong>
+          <small id="pi-cat-sub">--</small>
+        </div>
+        <div class="pl-pair-item">
+          <span class="meta-label">Predicted AQI</span>
+          <strong id="pi-pred-aqi">--</strong>
+          <small id="pi-error-sub">No matched forecast</small>
+        </div>
+      </div>
+
+      <dl class="pl-ins-meta">
+        <div><dt>Dominant Pollutant</dt><dd id="pi-dom">--</dd></div>
+        <div><dt>Uncertainty / Interval</dt><dd id="pi-uncertainty">--</dd></div>
+        <div><dt>Observation / Source Time</dt><dd id="pi-source-ts">--</dd></div>
+        <div><dt>Forecast Issuance</dt><dd id="pi-issued-ts">--</dd></div>
+        <div><dt>Horizon / Status</dt><dd id="pi-horizon">--</dd></div>
+        <div><dt>Weather Context</dt><dd id="pi-weather">--</dd></div>
+        <div><dt>Data Provenance</dt><dd id="pi-provenance">--</dd></div>
+      </dl>
+
+      <div class="pl-ins-note" id="pi-shadow-note" hidden></div>
+
+      <div>
+        <h3 class="subsec-title">Pollutant Concentrations / Category Freq.</h3>
+        <div class="poll-mini-grid" id="pi-pollutants"></div>
+      </div>
+
+      <div>
+        <h3 class="subsec-title">Health Advisory</h3>
+        <p class="muted-note" id="pi-reason">--</p>
+      </div>
+
+      <div>
+        <h3 class="subsec-title">Recommended Precautions</h3>
+        <ul class="bullet-list compact" id="pi-precautions"></ul>
+      </div>
+
+      <p class="non-clinical-note" id="pi-disclaimer">Non-clinical environmental guidance only; does not diagnose medical conditions or guarantee outdoor safety.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- Detailed Monthly Air Quality Analytics (BELOW Calendar in improved results hierarchy) -->
+<section class="card pl-analytics-card" aria-label="Monthly air quality analytics and trends">
+  <div class="pl-chart-head">
+    <div>
+      <h2>Monthly Air Quality Summary</h2>
+      <span class="muted-note" id="pl-stats-note">Historical statistics use actual CPCB observations only; forecasts are reported separately.</span>
+    </div>
+    <span class="tag-pill" id="pl-mode-badge">Live + Forecast</span>
+  </div>
+
+  <div class="pl-kpi-strip">
+    <div class="pl-kpi">
+      <span class="pl-kpi-lbl">Observed Avg AQI</span>
+      <strong class="pl-kpi-val" id="st-obs-avg">--</strong>
+      <span class="pl-kpi-sub" id="st-obs-med">Median: --</span>
+    </div>
+    <div class="pl-kpi">
+      <span class="pl-kpi-lbl">Best Recorded Day</span>
+      <strong class="pl-kpi-val" id="st-best-aqi">--</strong>
+      <span class="pl-kpi-sub" id="st-best-date">Actual obs only</span>
+    </div>
+    <div class="pl-kpi">
+      <span class="pl-kpi-lbl">Worst Recorded Day</span>
+      <strong class="pl-kpi-val" id="st-worst-aqi">--</strong>
+      <span class="pl-kpi-sub" id="st-worst-date">Actual obs only</span>
+    </div>
+    <div class="pl-kpi">
+      <span class="pl-kpi-lbl">Data Coverage</span>
+      <strong class="pl-kpi-val" id="st-obs-count">0</strong>
+      <span class="pl-kpi-sub" id="st-missing-count">0 missing</span>
+    </div>
+    <div class="pl-kpi">
+      <span class="pl-kpi-lbl">Forecast / Modeled</span>
+      <strong class="pl-kpi-val" id="st-fcst-count">0</strong>
+      <span class="pl-kpi-sub" id="st-fcst-sub">Pending: 0</span>
+    </div>
+  </div>
+
+  <div class="pl-cat-bar-wrap" aria-label="Observed CPCB category day distribution">
+    <div class="pl-cat-bar" id="pl-cat-bar" aria-hidden="true"></div>
+    <div class="pl-cat-counts" id="pl-cat-counts">No observed CPCB records in this month.</div>
+  </div>
+
+  <!-- Interactive Analytics Charts (Single-Row Accessible Tablist) -->
+  <div class="pl-chart-head">
+    <span class="eyebrow">Interactive Monthly Charts</span>
+    <div class="pl-tablist" role="tablist" aria-label="Monthly analytics chart selector">
+      <button type="button" role="tab" id="pl-tab-aqi" aria-selected="true">AQI Trend</button>
+      <button type="button" role="tab" id="pl-tab-poll" aria-selected="false">Pollutant Trends</button>
+      <button type="button" role="tab" id="pl-tab-ovp" aria-selected="false">Observed vs Predicted</button>
+    </div>
+  </div>
+
+  <div id="pl-panel-aqi" role="tabpanel" aria-labelledby="pl-tab-aqi" tabindex="0">
+    <div class="pl-panel-inner">
+      <div class="svg-chart-box" id="pl-aqi-chart-wrap"></div>
+      <div class="chart-readout-inline" id="pl-aqi-readout" aria-live="polite">Hover or focus data points to inspect daily AQI &amp; source.</div>
+    </div>
+  </div>
+
+  <div id="pl-panel-poll" role="tabpanel" aria-labelledby="pl-tab-poll" hidden="until-found">
+    <div class="pl-panel-inner">
+      <div class="pl-poll-chips" role="group" aria-label="Select pollutant concentration trend">
+        <button type="button" class="pl-poll-btn" data-pl-poll="PM2.5" aria-pressed="true">PM2.5 (µg/m³)</button>
+        <button type="button" class="pl-poll-btn" data-pl-poll="PM10" aria-pressed="false">PM10 (µg/m³)</button>
+        <button type="button" class="pl-poll-btn" data-pl-poll="NO2" aria-pressed="false">NO₂ (µg/m³)</button>
+        <button type="button" class="pl-poll-btn" data-pl-poll="O3" aria-pressed="false">O₃ (µg/m³)</button>
+        <button type="button" class="pl-poll-btn" data-pl-poll="SO2" aria-pressed="false">SO₂ (µg/m³)</button>
+        <button type="button" class="pl-poll-btn" data-pl-poll="CO" aria-pressed="false">CO (mg/m³)</button>
+      </div>
+      <div class="svg-chart-box" id="pl-poll-chart-wrap"></div>
+      <div class="chart-readout-inline" id="pl-poll-readout" aria-live="polite">Actual recorded pollutant concentrations only.</div>
+    </div>
+  </div>
+
+  <div id="pl-panel-ovp" role="tabpanel" aria-labelledby="pl-tab-ovp" hidden="until-found">
+    <div class="pl-panel-inner">
+      <div class="pl-ovp-metrics" id="pl-ovp-metrics"></div>
+      <div class="svg-chart-box" id="pl-ovp-chart-wrap"></div>
+      <div class="chart-readout-inline" id="pl-ovp-readout" aria-live="polite">Matched observed vs previously issued forecast pairs.</div>
+    </div>
+  </div>
+
+  <div class="alt-banner" id="pl-alt-banner">--</div>
+</section>
+
+<!-- Phase 9: Intelligent Activity Decision Support, Lower-Risk Windows, Pollutant Status & Revisions -->
+<section class="card" aria-label="Intelligent outdoor activity plan and lower-risk time windows">
+  <div class="card-header">
+    <div>
+      <span class="eyebrow">Actionable Outdoor Guidance &bull; Phase 9</span>
+      <h2 id="p9-action-label">Loading personalized activity plan…</h2>
+      <p class="muted-note" id="p9-plan-meta">--</p>
+    </div>
+    <div class="p9-btn-row">
+      <button type="button" id="p9-refresh-plan" class="btn btn-secondary">Refresh Plan</button>
+      <a id="p9-ics-link" class="btn btn-primary" download>Export .ics Reminder</a>
+    </div>
+  </div>
+  <p id="p9-plan-reason">--</p>
+  <p class="pl-ins-note" id="p9-unc-alert" hidden></p>
+
+  <details class="explain-details" id="p9-explain-details">
+    <summary>Explain My Recommendation (ML Forecast vs. Rule Engine)</summary>
+    <div id="p9-explain-body"><p class="muted-note">Loading breakdown…</p></div>
+  </details>
+
+  <div class="p9-btn-row">
+    <button type="button" id="p9-save-plan-btn" class="btn btn-secondary toolbar-btn">Save This Activity Plan Locally</button>
+    <a id="p9-report-print" href="/report/print?city=Delhi" target="_blank" rel="noopener" class="btn btn-secondary toolbar-btn">Print / PDF Summary</a>
+    <a id="p9-report-csv" href="/api/report/export.csv?city=Delhi" download class="btn btn-secondary toolbar-btn">Export CSV</a>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Saved Activity Plans (Stored Locally in Your Browser)</h3>
+    <div id="p9-saved-plans" class="saved-plans-list"></div>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Side-by-Side Outdoor Activity Simulator</h3>
+    <p class="muted-note">Compare different activities &amp; durations dynamically via AirSeva&apos;s deterministic advisory engine (zero invented exposure-dose percentages).</p>
+    <div class="p9-btn-row">
+      <button type="button" class="pb-btn" id="p9-sim-run">Compare Activities vs. Durations</button>
+    </div>
+    <div id="p9-sim-grid" class="sim-grid"></div>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Suggested Alternatives</h3>
+    <ul class="bullet-list compact" id="p9-alts-list"></ul>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Lower-Risk Outdoor Time Windows (Modeled Hourly CAMS Proxy)</h3>
+    <p class="muted-note" id="p9-windows-note">Checking hourly CAMS forecasts…</p>
+    <div id="p9-windows-wrap"></div>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Pollutant-Specific Breakdown (Observed vs. Predicted Status)</h3>
+    <div class="an-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Pollutant</th><th>Observed</th><th>Tomorrow Est.</th><th>Sub-Index</th><th>Forecast Status</th></tr></thead>
+        <tbody id="p9-pol-tbody"><tr><td colspan="5" class="muted-note">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="subsec-title">Immutable Forecast Revision History</h3>
+    <div class="an-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Issued (IST)</th><th>Model</th><th>Pred AQI (Interval)</th><th>Actual / Error</th><th>Source</th></tr></thead>
+        <tbody id="p9-rev-tbody"><tr><td colspan="5" class="muted-note">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Phase 11: Optional Local Environmental Exposure Diary & 7d/30d Proxy Summary -->
+<section class="card" aria-label="Optional local environmental exposure diary">
+  <div class="card-header">
+    <div>
+      <span class="eyebrow">Phase 11 &bull; Privacy-First Browser Storage Only</span>
+      <h2>Optional Environmental Exposure Diary &amp; 30-Day Proxy</h2>
+      <p class="muted-note">Log outdoor sessions strictly in your browser&apos;s local storage (never sent to AirSeva servers). Historical proxy counts are environmental observations — <strong>NOT</strong> measured personal pollution dose or organ damage.</p>
+    </div>
+    <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">Open Health 360&deg; &rarr;</a>
+  </div>
+
+  <div id="ed-proxy-summary" class="muted-note">Loading 7-day / 30-day observed exposure proxy…</div>
+
+  <label class="hi-consent-row" for="ed-consent">
+    <input type="checkbox" id="ed-consent">
+    <span>I understand this optional diary stays exclusively in my browser&apos;s <code>localStorage</code> and is never transmitted to or stored on AirSeva servers.</span>
+  </label>
+
+  <div class="hi-controls-row">
+    <div class="field-group">
+      <label for="ed-date">Date</label>
+      <input type="date" id="ed-date">
+    </div>
+    <div class="field-group">
+      <label for="ed-activity">Activity</label>
+      <select id="ed-activity">
+        {% for key, a in activities.items() %}
+        <option value="{{ key }}">{{ a.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="ed-duration">Duration (min)</label>
+      <input type="number" id="ed-duration" value="30" min="5" max="720" step="5">
+    </div>
+    <div class="field-group">
+      <label for="ed-note">Optional Note (local)</label>
+      <input type="text" id="ed-note" maxlength="80" placeholder="e.g., morning park walk">
+    </div>
+  </div>
+
+  <div class="p9-btn-row">
+    <button type="button" id="ed-add-btn" class="btn btn-primary toolbar-btn">Add Diary Entry</button>
+    <button type="button" id="ed-clear-btn" class="btn btn-secondary toolbar-btn">Delete All Diary Data</button>
+    <span class="muted-note" id="ed-status" aria-live="polite">Consent required before saving locally.</span>
+  </div>
+
+  <div id="ed-entries-list" class="hi-diary-list"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/planner.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/phase9_planner.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/multi_profile_sync.js') }}" defer></script>
+{% endblock %}

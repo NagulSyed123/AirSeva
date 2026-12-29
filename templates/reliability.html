@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Data &amp; Reliability Centre{% endblock %}
+
+{% block content %}
+<section class="hero-strip">
+  <div>
+    <span class="eyebrow">AirSeva V3.12 &bull; Operational Transparency</span>
+    <h1 id="main-content" tabindex="-1">Data &amp; Reliability Centre</h1>
+    <p class="hero-desc">{{ rel.coverage_disclaimer }}</p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi-pill">
+      <span class="kpi-label">Supported Hubs</span>
+      <strong class="kpi-val">{{ rel.supported_cities_count }} / {{ rel.total_registered_cities }}</strong>
+    </div>
+    <div class="kpi-pill">
+      <span class="kpi-label">Verified Live Pairs</span>
+      <strong class="kpi-val">{{ (rel.prospective_status.counts or {}).get('verified_pairs_strict_2300', 0) if rel.prospective_status else 0 }}</strong>
+    </div>
+    <div class="kpi-pill">
+      <span class="kpi-label">Prod Admin Guard</span>
+      <strong class="kpi-val">{{ 'Strict' if rel.production_admin_guard_active else 'Local Dev' }}</strong>
+    </div>
+    <a class="btn btn-secondary toolbar-btn" href="/report/print?city=Delhi" target="_blank" rel="noopener">Print Summary</a>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="rel-src-h">
+  <h2 id="rel-src-h">Data Providers &amp; Attribution</h2>
+  <div class="rel-src-grid">
+    {% for s in rel.data_sources %}
+    <article class="rel-src-card">
+      <strong>{{ s.name }}</strong>
+      <span class="rel-status-line">
+        <span class="rel-dot {{ 'ok' if s.configured else 'warn' }}" aria-hidden="true"></span>
+        <span>{{ s.status }}</span>
+      </span>
+      <small class="muted-note">{{ s.type }} &bull; {{ s.license }}</small>
+      <small class="muted-note">Frequency: {{ s.frequency }}</small>
+      <p class="muted-note">{{ s.notes }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card" aria-labelledby="rel-win-h">
+  <h2 id="rel-win-h">Forecast Window Feature Parity Contracts</h2>
+  <div class="an-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th scope="col">Window</th><th scope="col">Approved Model</th><th scope="col">Status</th><th scope="col">Live Parity</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody>
+        {% for win_key, info in rel.window_feature_contracts.items() %}
+        {% set is_ok = info.execution_status in ('operational', 'operational_via_live_router') %}
+        <tr>
+          <td><code>{{ win_key }}</code></td>
+          <td><strong>{{ info.model_label }}</strong></td>
+          <td><span class="rel-status-line"><span class="rel-dot {{ 'ok' if is_ok else 'warn' }}" aria-hidden="true"></span>{{ info.status_badge }}</span></td>
+          <td>{{ info.present_features }} / {{ info.expected_features }} ({{ info.coverage_pct }}%)</td>
+          <td class="muted-note">{{ info.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="about-grid">
+  <article class="card">
+    <h2>Collector &amp; Prospective Ledger</h2>
+    {% set recent_runs = (rel.collector_status or {}).get('recent_runs') or [] %}
+    <ul>
+      <li><strong>Recent Collector Runs Shown:</strong> {{ recent_runs | length }}</li>
+      <li><strong>Last Collector Run (UTC):</strong> <code>{{ recent_runs[0].get('run_at_utc', 'None') if recent_runs else 'None' }}</code></li>
+      <li><strong>DB Observations Stored:</strong> {{ (rel.database_summary or {}).get('observations_stored', 0) }}</li>
+      <li><strong>DB Forecasts Logged:</strong> {{ (rel.database_summary or {}).get('forecasts_logged', 0) }} ({{ (rel.database_summary or {}).get('forecasts_reconciled_with_actuals', 0) }} reconciled)</li>
+      <li><strong>API Cache Status:</strong> <code>{{ 'Active' if rel.v38_api_cache else 'Empty' }}</code></li>
+      <li><strong>Live Accuracy Policy:</strong> Prospective operational accuracy is reported strictly from complete (&ge;16h/day) paired CPCB observations.</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <h2>Data Taxonomy &amp; Future Enhancements</h2>
+    <ul>
+      {% for item in rel.data_categories %}
+      <li><strong>{{ item.kind }}:</strong> {{ item.meaning }}</li>
+      {% endfor %}
+    </ul>
+    <h3 class="subsec-title">Future Enhancements</h3>
+    <ul>
+      {% for item in rel.future_enhancements %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p class="muted-note">
+      Detailed metrics, empirical limitations, and archived research experiments are available in the
+      <a href="{{ url_for('download_report', filename='COMPLETE_TECHNICAL_EVALUATION_REPORT.md', inline=1) }}" target="_blank" rel="noopener">Complete Technical Evaluation Report</a>.
+    </p>
+  </article>
+</section>
+{% endblock %}

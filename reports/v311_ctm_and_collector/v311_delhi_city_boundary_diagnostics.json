@@ -1,0 +1,415 @@
+{
+  "delhi_vs_all_other_cities": {
+    "delhi": {
+      "City": "Delhi",
+      "Basin_ID": 0,
+      "N_Test": 670,
+      "Median_Active_Stns": 38.3,
+      "Train_HR_Count": 1067,
+      "Test_HR_Pos": 142,
+      "Test_HR_Prevalence_pct": 21.19,
+      "Persist_Corr_r": 0.8999,
+      "Delta_IQR_AQI": 38.2,
+      "R2_V381": 0.9096,
+      "RMSE_V381": 31.96,
+      "RMSE_Persist": 47.5,
+      "Skill_vs_Persist_pct": 32.71,
+      "HR_Gen_Prec_pct": 91.37,
+      "HR_Gen_Rec_pct": 89.44,
+      "HR_Sens_Rec_pct": 100.0,
+      "HR_Jump_ge50_pct": 19.7,
+      "HR_Border_301_315_pct": 16.2,
+      "HR_PM25_Dom_pct": 97.9,
+      "HR_Winter_PostMon_pct": 97.2
+    },
+    "non_delhi_hr_ge3_median": {
+      "median_stns": 3.0,
+      "median_train_hr": 82,
+      "median_persist_corr_r": 0.8332,
+      "median_r2": 0.8096,
+      "median_hr_gen_rec_pct": 42.11,
+      "median_hr_jump_ge50_pct": 42.9
+    },
+    "spearman_correlations": {
+      "stns_vs_r2_all25": {
+        "rho": 0.544,
+        "p": 0.005,
+        "n": 25
+      },
+      "persist_corr_vs_r2_all25": {
+        "rho": 0.937,
+        "p": 0.0,
+        "n": 25
+      },
+      "stns_vs_hr_rec_ge3hr": {
+        "rho": 0.38,
+        "p": 0.1803,
+        "n": 14
+      },
+      "train_hr_vs_hr_rec_ge3hr": {
+        "rho": 0.325,
+        "p": 0.2571,
+        "n": 14
+      },
+      "hr_prevalence_vs_hr_rec_ge3hr": {
+        "rho": 0.536,
+        "p": 0.048,
+        "n": 14
+      },
+      "persist_corr_vs_hr_rec_ge3hr": {
+        "rho": 0.355,
+        "p": 0.2124,
+        "n": 14
+      },
+      "spike50_rate_vs_hr_rec_ge3hr": {
+        "rho": -0.576,
+        "p": 0.031,
+        "n": 14
+      },
+      "winter_share_vs_hr_rec_ge3hr": {
+        "rho": 0.345,
+        "p": 0.2275,
+        "n": 14
+      }
+    }
+  },
+  "aqi_category_boundaries_test2526": [
+    {
+      "boundary_aqi": 50,
+      "n_within_15": 4521,
+      "mae_within_15": 8.18,
+      "bias_within_15": 4.33,
+      "miss_rate_just_above_25_pct": 9.68,
+      "false_alarm_just_below_25_pct": 29.64,
+      "n_just_above_25": 4041,
+      "n_just_below_25": 2652,
+      "exact_cat_acc_within_30_pct": 81.86
+    },
+    {
+      "boundary_aqi": 100,
+      "n_within_15": 3255,
+      "mae_within_15": 13.13,
+      "bias_within_15": 2.55,
+      "miss_rate_just_above_25_pct": 23.69,
+      "false_alarm_just_below_25_pct": 22.09,
+      "n_just_above_25": 2398,
+      "n_just_below_25": 2902,
+      "exact_cat_acc_within_30_pct": 79.24
+    },
+    {
+      "boundary_aqi": 200,
+      "n_within_15": 312,
+      "mae_within_15": 31.75,
+      "bias_within_15": -2.15,
+      "miss_rate_just_above_25_pct": 45.28,
+      "false_alarm_just_below_25_pct": 31.85,
+      "n_just_above_25": 212,
+      "n_just_below_25": 336,
+      "exact_cat_acc_within_30_pct": 62.63
+    },
+    {
+      "boundary_aqi": 300,
+      "n_within_15": 215,
+      "mae_within_15": 45.19,
+      "bias_within_15": -37.53,
+      "miss_rate_just_above_25_pct": 57.44,
+      "false_alarm_just_below_25_pct": 11.65,
+      "n_just_above_25": 242,
+      "n_just_below_25": 103,
+      "exact_cat_acc_within_30_pct": 54.75
+    },
+    {
+      "boundary_aqi": 400,
+      "n_within_15": 33,
+      "mae_within_15": 48.49,
+      "bias_within_15": -38.95,
+      "miss_rate_just_above_25_pct": 82.35,
+      "false_alarm_just_below_25_pct": 16.67,
+      "n_just_above_25": 17,
+      "n_just_below_25": 42,
+      "exact_cat_acc_within_30_pct": 54.55
+    }
+  ],
+  "summer_monsoon_hr_summary_test2526": {
+    "Summer": {
+      "HR_Pos": 47,
+      "TP_Gen": 8,
+      "FN_Gen": 39,
+      "TP_Sens": 39,
+      "Top_Cities": {
+        "Gurugram": 22,
+        "Thiruvananthapuram": 10,
+        "Talcher": 5,
+        "Brajrajnagar": 4,
+        "Delhi": 3
+      },
+      "Dominant_Pollutants": {
+        "PM2.5": 31,
+        "O3": 12,
+        "PM10": 4
+      },
+      "Median_T0_22_AQI": 286.2,
+      "Median_True_AQI": 316.5,
+      "Median_Delta_Jump": 30.6,
+      "Median_Dust_Max": 877.0,
+      "Pct_Jump_ge50": 46.8,
+      "Pct_Start_lt200": 31.9
+    },
+    "Monsoon": {
+      "HR_Pos": 17,
+      "TP_Gen": 0,
+      "FN_Gen": 17,
+      "TP_Sens": 7,
+      "Top_Cities": {
+        "Gurugram": 6,
+        "Amritsar": 5,
+        "Brajrajnagar": 2,
+        "Visakhapatnam": 2,
+        "Delhi": 1
+      },
+      "Dominant_Pollutants": {
+        "O3": 7,
+        "PM2.5": 7,
+        "PM10": 3
+      },
+      "Median_T0_22_AQI": 129.1,
+      "Median_True_AQI": 310.9,
+      "Median_Delta_Jump": 181.0,
+      "Median_Dust_Max": 208.0,
+      "Pct_Jump_ge50": 82.4,
+      "Pct_Start_lt200": 70.6
+    }
+  },
+  "paradigm_comparison_test2526": [
+    {
+      "model": "1_V3.8.1_2300_Clean (252f, Champ)",
+      "r2": 0.8425,
+      "rmse": 25.44,
+      "accuracy": 89.77,
+      "balanced_accuracy": 80.24,
+      "macro_f1": 83.2,
+      "hr_precision": 84.64,
+      "hr_recall": 62.58,
+      "hr_f1": 71.96,
+      "pr_auc": 0.7985,
+      "spike_hr_recall_pct": 28.87,
+      "sens_recall": 94.21
+    },
+    {
+      "model": "2_V3.9_2300_Clean (279f)",
+      "r2": 0.8441,
+      "rmse": 25.31,
+      "accuracy": 89.7,
+      "balanced_accuracy": 79.55,
+      "macro_f1": 82.51,
+      "hr_precision": 83.13,
+      "hr_recall": 60.36,
+      "hr_f1": 69.94,
+      "pr_auc": 0.7955,
+      "spike_hr_recall_pct": 27.46,
+      "sens_recall": 92.65
+    },
+    {
+      "model": "3_V3.10_spike_focal_basin_cal",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.67,
+      "balanced_accuracy": 80.41,
+      "macro_f1": 82.78,
+      "hr_precision": 80.28,
+      "hr_recall": 63.47,
+      "hr_f1": 70.9,
+      "pr_auc": 0.7937,
+      "spike_hr_recall_pct": 31.69,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "4_V3.10_SpikeFocalRegime_Ens",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.66,
+      "balanced_accuracy": 80.47,
+      "macro_f1": 82.77,
+      "hr_precision": 79.89,
+      "hr_recall": 63.7,
+      "hr_f1": 70.88,
+      "pr_auc": 0.793,
+      "spike_hr_recall_pct": 31.69,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "5_V3.10_SpikeFocal+BasinCal",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.67,
+      "balanced_accuracy": 80.41,
+      "macro_f1": 82.78,
+      "hr_precision": 80.28,
+      "hr_recall": 63.47,
+      "hr_f1": 70.9,
+      "pr_auc": 0.7937,
+      "spike_hr_recall_pct": 31.69,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "6_V3.10_Hierarchical+BasinCal",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.75,
+      "balanced_accuracy": 79.95,
+      "macro_f1": 83.0,
+      "hr_precision": 84.71,
+      "hr_recall": 61.69,
+      "hr_f1": 71.39,
+      "pr_auc": 0.7998,
+      "spike_hr_recall_pct": 28.87,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "7_V3.10_Logit_MetaLR",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.77,
+      "balanced_accuracy": 79.7,
+      "macro_f1": 82.98,
+      "hr_precision": 86.12,
+      "hr_recall": 60.8,
+      "hr_f1": 71.28,
+      "pr_auc": 0.7915,
+      "spike_hr_recall_pct": 28.17,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "8_V3.10_CB_SpikeDust_Single",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.65,
+      "balanced_accuracy": 79.65,
+      "macro_f1": 82.42,
+      "hr_precision": 81.55,
+      "hr_recall": 61.02,
+      "hr_f1": 69.81,
+      "pr_auc": 0.7825,
+      "spike_hr_recall_pct": 33.1,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "9_V3.10_HGB_Focal_Single",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.57,
+      "balanced_accuracy": 78.01,
+      "macro_f1": 81.41,
+      "hr_precision": 83.11,
+      "hr_recall": 55.9,
+      "hr_f1": 66.84,
+      "pr_auc": 0.7742,
+      "spike_hr_recall_pct": 23.94,
+      "sens_recall": 94.65
+    },
+    {
+      "model": "10_V3.10_Selected_P90_Mode",
+      "r2": 0.8418,
+      "rmse": 25.5,
+      "accuracy": 89.53,
+      "balanced_accuracy": 75.47,
+      "macro_f1": 80.03,
+      "hr_precision": 91.45,
+      "hr_recall": 47.66,
+      "hr_f1": 62.66,
+      "pr_auc": 0.7937,
+      "spike_hr_recall_pct": 18.31,
+      "sens_recall": 94.65
+    }
+  ],
+  "val_cal_ext_individual_signal_top8": [
+    {
+      "signal": "b38_hgb_clean",
+      "pr_auc": 0.7988,
+      "t": 0.698,
+      "prec": 86.11,
+      "rec": 56.02,
+      "f1": 67.88,
+      "bal_acc": 78.54,
+      "macro_f1": 81.98,
+      "acc": 89.37
+    },
+    {
+      "signal": "v310_hgb_focal",
+      "pr_auc": 0.798,
+      "t": 0.606,
+      "prec": 85.27,
+      "rec": 66.27,
+      "f1": 74.58,
+      "bal_acc": 81.88,
+      "macro_f1": 84.31,
+      "acc": 89.63
+    },
+    {
+      "signal": "b38_p_pm25_exc",
+      "pr_auc": 0.7956,
+      "t": 0.57,
+      "prec": 85.47,
+      "rec": 60.24,
+      "f1": 70.67,
+      "bal_acc": 79.91,
+      "macro_f1": 82.95,
+      "acc": 89.47
+    },
+    {
+      "signal": "b38_hgb_mild",
+      "pr_auc": 0.7938,
+      "t": 0.722,
+      "prec": 86.41,
+      "rec": 53.61,
+      "f1": 66.17,
+      "bal_acc": 77.75,
+      "macro_f1": 81.39,
+      "acc": 89.31
+    },
+    {
+      "signal": "b38_cb_clean",
+      "pr_auc": 0.792,
+      "t": 0.486,
+      "prec": 85.38,
+      "rec": 66.87,
+      "f1": 75.0,
+      "bal_acc": 82.08,
+      "macro_f1": 84.46,
+      "acc": 89.65
+    },
+    {
+      "signal": "b38_p_aqi_exc",
+      "pr_auc": 0.7904,
+      "t": 0.574,
+      "prec": 85.25,
+      "rec": 62.65,
+      "f1": 72.22,
+      "bal_acc": 80.69,
+      "macro_f1": 83.49,
+      "acc": 89.53
+    },
+    {
+      "signal": "v310_hgb_cost",
+      "pr_auc": 0.7902,
+      "t": 0.678,
+      "prec": 85.45,
+      "rec": 56.63,
+      "f1": 68.12,
+      "bal_acc": 78.72,
+      "macro_f1": 82.06,
+      "acc": 89.37
+    },
+    {
+      "signal": "v310_cb_cost",
+      "pr_auc": 0.7901,
+      "t": 0.546,
+      "prec": 85.6,
+      "rec": 64.46,
+      "f1": 73.54,
+      "bal_acc": 81.29,
+      "macro_f1": 83.95,
+      "acc": 89.59
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "release_version": "AirSeva-V3.12",
+  "archive_name": "AirSeva_Model_Artifacts.zip",
+  "extraction_instruction": "Extract AirSeva_Final_Release.zip and AirSeva_Model_Artifacts.zip into the SAME parent directory, then run: cd AirSeva && python3 scripts/verify_models.py",
+  "model_count": 8,
+  "total_uncompressed_bytes": 341295127,
+  "historical_benchmark_champion": "V3.8.1_2300_Clean (reports/v38_opt/v38_2300_bundle.joblib)",
+  "current_operational_model": "V3.9_RT_Snapshot_Hybrid (reports/v39_opt/v39_rt_hybrid_bundle.joblib)",
+  "fallback_model": "V3.8.1_Ops_Clean (reports/v38_opt/v38_ops_live_bundle.joblib)",
+  "models": [
+    {
+      "relative_path": "artifacts/v3_champion/v3_cams_specialist_bundle.joblib",
+      "role": "V3.3 CAMS Specialist (supporting runtime bundle)",
+      "size_bytes": 9918600,
+      "sha256": "7af46c047dd150c6569e2acf176a2e3811d497b8f2e95432adb9bd42c495c2d2"
+    },
+    {
+      "relative_path": "artifacts/v3_champion/v3_classifier_bundle.joblib",
+      "role": "V3.x Classifier Bundle (runtime initialization & fallback metadata)",
+      "size_bytes": 27519360,
+      "sha256": "2c64cfc5c76ee4b7d8b957251958b5d4934b48224fdd41a91cc36e570a3280d0"
+    },
+    {
+      "relative_path": "artifacts/v3_champion/v3_regressor_bundle.joblib",
+      "role": "V3.x Regressor + Pollutant Bundle (runtime initialization & fallback metadata)",
+      "size_bytes": 68494889,
+      "sha256": "bc6bc6b131bd37fe1279e0ad13869728578c8c3cc2392cfa791df39cea1d9a24"
+    },
+    {
+      "relative_path": "reports/v38_opt/v38_2300_bundle.joblib",
+      "role": "V3.8.1_2300_Clean \u2014 Historical Next-Day Benchmark Champion",
+      "size_bytes": 58290277,
+      "sha256": "a83adb99325ac40f6b0a5e5a8d454b1bfa3b705abd9a483f3065b5cab6c547ce"
+    },
+    {
+      "relative_path": "reports/v38_opt/v38_ops_live_bundle.joblib",
+      "role": "V3.8.1_Ops_Clean \u2014 No-CPCB-Snapshot Fallback Model",
+      "size_bytes": 14562194,
+      "sha256": "405108b68300875d52f2f1708e4d05ac803126eb90d07ef2a03b49feee8659f2"
+    },
+    {
+      "relative_path": "reports/v39_opt/v39_rt_hybrid_bundle.joblib",
+      "role": "V3.9_RT_Snapshot_Hybrid \u2014 Current Operational Real-Time Model",
+      "size_bytes": 17568683,
+      "sha256": "351b300844271d98df3edcf1ebfe2324b9e2a991043fd4b37494dbbee4ed1821"
+    },
+    {
+      "relative_path": "reports/v39_opt/v39_0600_clean_bundle.joblib",
+      "role": "V3.9_0600_Clean \u2014 Morning Same-Day Forecast Service",
+      "size_bytes": 65804970,
+      "sha256": "77b2be4dc29f3d23d04c9a2ea3e2efb0534df0a79a56860d9cc392d8f913583f"
+    },
+    {
+      "relative_path": "reports/v39_opt/v39_1200_clean_bundle.joblib",
+      "role": "V3.9_1200_Clean \u2014 Intraday Same-Day Forecast Service",
+      "size_bytes": 79136154,
+      "sha256": "f09d6d7b88c8d83f10544715c7804ae89986db9c3716925bea2d0def89a409c4"
+    }
+  ]
+}

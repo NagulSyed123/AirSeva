@@ -1,0 +1,9 @@
+model,mae,mse,rmse,medae,r2,skill_vs_persistence_pct
+Persistence Baseline (Today AQI),21.51,1363.43,36.92,11.0,0.838,0.0
+Random Forest Regressor,17.67,788.32,28.08,10.88,0.9063,23.96
+Gradient Boosting Regressor,18.74,859.67,29.32,11.57,0.8979,20.59
+HistGradientBoosting Regressor,17.62,763.19,27.63,11.23,0.9093,25.18
+CatBoost Regressor,18.19,804.22,28.36,11.65,0.9044,23.2
+Benchmark Blend (0.6 GBR + 0.4 HistGBR),18.16,804.04,28.36,11.44,0.9045,23.21
+Disjoint Val-Opt Blend,17.64,762.24,27.61,11.29,0.9094,25.23
+Air Seva Optimized Ensemble,17.62,761.3,27.59,11.25,0.9095,25.28

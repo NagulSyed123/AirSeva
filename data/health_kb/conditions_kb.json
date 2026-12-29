@@ -1,0 +1,768 @@
+{
+  "schema_version": "1.0",
+  "kb_version": "2026.12.2",
+  "review_date": "2026-12-25",
+  "review_status": "Evidence-based educational draft — requires qualified public-health / clinical specialist review before being represented as clinically validated.",
+  "extensibility_guide": "Add a new scientifically reviewed condition object to 'conditions' with verified https:// citations, allowed pollutant symbols (PM2.5, PM10, NO2, SO2, CO, O3, NH3, Pb), allowed body_systems, sensitivity_level (0-2), and reviewer_status. Run src.condition_kb.validate_condition_kb() before release. No Python code changes are required.",
+  "special_options": [
+    {
+      "id": "no_known_condition",
+      "label": "No Known Condition",
+      "note": "No self-reported medical sensitivity. Standard adult CPCB NAQI precautions still apply during Poor/Very Poor/Severe episodes."
+    },
+    {
+      "id": "not_sure",
+      "label": "Not Sure",
+      "note": "Applies a cautious precautionary baseline without assuming any diagnosis or fabricating condition-specific vulnerability."
+    }
+  ],
+  "urgent_symptom_terms": [
+    "chest pain",
+    "chest pressure",
+    "chest tightness severe",
+    "cannot breathe",
+    "can't breathe",
+    "cant breathe",
+    "gasping",
+    "unable to breathe",
+    "blue lips",
+    "bluish lips",
+    "cyanosis",
+    "fainting",
+    "passed out",
+    "collapse",
+    "severe wheezing",
+    "coughing blood"
+  ],
+  "ambiguous_terms": [
+    {
+      "term": "cf",
+      "reason": "'CF' is ambiguous — it can mean Cystic Fibrosis or Cardiac/Heart Failure.",
+      "candidates": ["cystic_fibrosis", "heart_failure"]
+    },
+    {
+      "term": "bp",
+      "reason": "'BP' is ambiguous — please specify whether you mean High Blood Pressure (Hypertension). AirSeva does not treat low BP as equivalent.",
+      "candidates": ["hypertension"]
+    },
+    {
+      "term": "blood pressure",
+      "reason": "'Blood pressure' is ambiguous — please confirm if you mean High Blood Pressure (Hypertension).",
+      "candidates": ["hypertension"]
+    },
+    {
+      "term": "hd",
+      "reason": "'HD' can refer to heart disease, hemodialysis, or Huntington's disease (unsupported). Please confirm.",
+      "candidates": ["cardiovascular", "coronary_artery_disease"]
+    },
+    {
+      "term": "ms",
+      "reason": "'MS' is ambiguous (Mitral Stenosis vs Multiple Sclerosis, which is currently unsupported).",
+      "candidates": ["cardiovascular"]
+    },
+    {
+      "term": "ra",
+      "reason": "'RA' is ambiguous (Reactive Airway / Asthma vs Rheumatoid Arthritis, which is currently unsupported).",
+      "candidates": ["asthma"]
+    },
+    {
+      "term": "as",
+      "reason": "'AS' is ambiguous (Aortic Stenosis vs Ankylosing Spondylitis, which is currently unsupported).",
+      "candidates": ["cardiovascular"]
+    },
+    {
+      "term": "breathing problem",
+      "reason": "Broad symptom description rather than a confirmed condition. Did you mean one of these reviewed respiratory profiles?",
+      "candidates": ["asthma", "copd_chronic_lung", "interstitial_lung_disease"]
+    },
+    {
+      "term": "breathing issue",
+      "reason": "Broad symptom description. Please confirm if one of these applies, or keep general guidance.",
+      "candidates": ["asthma", "copd_chronic_lung", "interstitial_lung_disease"]
+    },
+    {
+      "term": "shortness of breath",
+      "reason": "Shortness of breath is a symptom with many causes — please seek urgent care (112/108) if sudden or severe, or confirm an underlying reviewed condition below.",
+      "candidates": ["asthma", "copd_chronic_lung", "heart_failure"]
+    },
+    {
+      "term": "lung problem",
+      "reason": "General description — please confirm the specific condition if applicable.",
+      "candidates": ["copd_chronic_lung", "asthma", "interstitial_lung_disease", "bronchiectasis"]
+    },
+    {
+      "term": "lung disease",
+      "reason": "Broad category — please confirm the specific lung condition if applicable.",
+      "candidates": ["copd_chronic_lung", "interstitial_lung_disease", "bronchiectasis", "cystic_fibrosis"]
+    },
+    {
+      "term": "heart problem",
+      "reason": "Broad category — please confirm which cardiovascular profile best matches.",
+      "candidates": ["cardiovascular", "coronary_artery_disease", "heart_failure", "arrhythmia"]
+    },
+    {
+      "term": "heart disease",
+      "reason": "Broad cardiovascular term — you may confirm general Cardiovascular Disease or a more specific entry.",
+      "candidates": ["cardiovascular", "coronary_artery_disease", "heart_failure"]
+    },
+    {
+      "term": "cardiac",
+      "reason": "General cardiac term — please confirm which cardiovascular entry applies.",
+      "candidates": ["cardiovascular", "coronary_artery_disease", "heart_failure", "arrhythmia"]
+    },
+    {
+      "term": "allergy",
+      "reason": "'Allergy' can refer to respiratory/nasal allergies, eye allergies, or skin sensitivity.",
+      "candidates": ["respiratory_allergies", "ocular_surface_sensitivity", "skin_barrier_sensitivity"]
+    },
+    {
+      "term": "allergies",
+      "reason": "'Allergies' can involve airways, eyes, or skin — please confirm which applies.",
+      "candidates": ["respiratory_allergies", "ocular_surface_sensitivity", "skin_barrier_sensitivity"]
+    },
+    {
+      "term": "sinus",
+      "reason": "Please confirm whether you mean chronic sinusitis or general respiratory/nasal allergies.",
+      "candidates": ["sinusitis_chronic", "respiratory_allergies"]
+    },
+    {
+      "term": "sugar",
+      "reason": "In everyday use 'sugar' often refers to diabetes mellitus. Please confirm if intended.",
+      "candidates": ["diabetes"]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "healthy_adult",
+      "label": "General adult",
+      "category": "baseline",
+      "is_primary_profile": true,
+      "sensitivity_level": 0,
+      "body_systems": ["lungs", "nose_throat"],
+      "synonyms": ["healthy adult", "general adult", "adult", "no medical issues", "fit adult"],
+      "abbreviations": [],
+      "note": "Standard adult tolerance; heavy exertion at Poor+ AQI still causes irritation.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Fine particles irritate airways and trigger discomfort at elevated ambient levels." },
+        "PM10": { "strength": "strong", "mechanism": "Coarse dust irritates nose, throat, and eyes during hazy/windy conditions." },
+        "O3": { "strength": "strong", "mechanism": "Ozone reduces lung-function efficiency during deep outdoor exertion." }
+      },
+      "precautions": ["Follow standard CPCB NAQI activity modifications during Poor/Very Poor/Severe episodes."],
+      "limitations": "General population guidance; individual sensitivity varies.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "CPCB India", "title": "National Air Quality Index (NAQI)", "url": "https://cpcb.nic.in/", "year": "2014" }
+      ]
+    },
+    {
+      "id": "children",
+      "label": "Child or adolescent",
+      "category": "life_stage",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["child_lungs", "lungs"],
+      "synonyms": ["child", "children", "kid", "kids", "toddler", "infant", "baby", "pediatric", "adolescent", "teen", "teenager", "school child"],
+      "abbreviations": [],
+      "note": "Developing lungs inhale higher air volume per kg body weight during play.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Higher breathing rate per body weight elevates deep-lung particle exposure during development." },
+        "PM10": { "strength": "strong", "mechanism": "Increases coughing, upper-airway irritation, and dust sensitivity during play." },
+        "NO2": { "strength": "moderate_to_strong", "mechanism": "Epidemiological links with airway inflammation and childhood asthma incidence under prolonged exposure." },
+        "O3": { "strength": "strong", "mechanism": "Triggers coughing and reduced lung function during sunny afternoon sports." },
+        "Pb": { "strength": "strong", "mechanism": "Chronic multi-pathway lead exposure harms neurodevelopment (NOT supplied in live automated feeds)." }
+      },
+      "precautions": ["Shift vigorous school/outdoor play indoors during Poor+ AQI.", "Keep prescribed asthma action plans accessible with caregivers."],
+      "limitations": "Infants and young children with lung/heart disease require individualized pediatric guidance.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "US EPA", "title": "PM & NO₂ Health Effects", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "elderly",
+      "label": "Older adult (65+)",
+      "category": "life_stage",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["lungs", "heart"],
+      "synonyms": ["elderly", "senior", "older adult", "senior citizen", "old age", "geriatric", "over 65"],
+      "abbreviations": [],
+      "note": "Reduced cardiopulmonary reserve elevates sensitivity to particulates.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Systemic inflammation and oxidative stress heighten cardiopulmonary risk." },
+        "PM10": { "strength": "strong", "mechanism": "Triggers upper- and lower-airway irritation." },
+        "CO": { "strength": "strong", "mechanism": "Reduces oxygen delivery reserve during exertion near dense traffic." }
+      },
+      "precautions": ["Prefer gentle indoor movement on Poor+ AQI days.", "Avoid prolonged waiting near idling traffic or diesel generators."],
+      "limitations": "Co-existing cardiac, lung, or metabolic conditions may raise sensitivity further.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "asthma",
+      "label": "Person with asthma",
+      "category": "respiratory",
+      "is_primary_profile": true,
+      "sensitivity_level": 2,
+      "body_systems": ["lungs", "nose_throat"],
+      "synonyms": ["asthma", "asthmatic", "bronchial asthma", "reactive airway disease", "reactive airways", "allergic asthma", "exercise induced asthma", "exercise-induced asthma", "wheezing condition"],
+      "abbreviations": ["RAD", "EIA", "EIB"],
+      "note": "PM2.5, NO₂, SO₂, and O₃ can trigger bronchoconstriction even at Moderate AQI.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Induces eosinophilic/neutrophilic airway inflammation and acute symptom exacerbations." },
+        "PM10": { "strength": "strong", "mechanism": "Triggers coughing and upper/lower airway reactivity." },
+        "NO2": { "strength": "strong", "mechanism": "Increases bronchial hyper-responsiveness near congested traffic corridors." },
+        "SO2": { "strength": "strong", "mechanism": "Can cause rapid bronchoconstriction discomfort in sensitive airways." },
+        "O3": { "strength": "strong", "mechanism": "Oxidizes airway linings and triggers dry cough, tightness, and flare-ups." }
+      },
+      "precautions": ["Keep physician-prescribed rescue/controller inhalers accessible per your personal action plan (AirSeva never prescribes dose changes).", "Standard N95 masks reduce particle inhalation but do NOT block gaseous NO₂, SO₂, or O₃."],
+      "limitations": "Individual asthma triggers vary widely (pollen, cold air, infection, smoke).",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "US EPA", "title": "Ozone & NO₂ Asthma Effects", "url": "https://www.epa.gov/ground-level-ozone-pollution/health-effects-ozone-pollution", "year": "2024" }
+      ]
+    },
+    {
+      "id": "copd_chronic_lung",
+      "label": "COPD or chronic lung disease",
+      "category": "respiratory",
+      "is_primary_profile": true,
+      "sensitivity_level": 2,
+      "body_systems": ["lungs"],
+      "synonyms": ["copd", "chronic obstructive pulmonary disease", "emphysema", "chronic bronchitis", "chronic lung disease", "chronic airway obstruction"],
+      "abbreviations": ["COPD"],
+      "note": "Elevated particulate or gas exposure risks breathlessness and flare-ups.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Worsens chronic airway inflammation and acute exacerbation risk." },
+        "PM10": { "strength": "strong", "mechanism": "Increases mucus production and coughing." },
+        "NO2": { "strength": "strong", "mechanism": "Aggravates airway inflammation near traffic." },
+        "SO2": { "strength": "strong", "mechanism": "Irritates airways and can provoke acute bronchospasm." },
+        "O3": { "strength": "strong", "mechanism": "Reduces lung capacity during exertion on sunny polluted days." }
+      },
+      "precautions": ["Minimize outdoor exertion when AQI exceeds 100–200 and follow your clinician's COPD flare-up plan.", "Seek urgent medical care (112/108) for severe breathlessness or bluish lips regardless of AQI."],
+      "limitations": "Severity depends on COPD stage and baseline oxygen reserve.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "US EPA", "title": "PM Integrated Science Assessment", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "label": "Cardiovascular disease",
+      "category": "cardiovascular",
+      "is_primary_profile": true,
+      "sensitivity_level": 2,
+      "body_systems": ["heart", "lungs"],
+      "synonyms": ["cardiovascular disease", "heart condition", "cardiac disease", "vascular disease", "cvd"],
+      "abbreviations": ["CVD"],
+      "note": "Fine particles and CO add cardiopulmonary stress during elevated AQI.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Triggers systemic inflammation, endothelial dysfunction, and autonomic stress." },
+        "CO": { "strength": "strong", "mechanism": "Forms carboxyhaemoglobin, lowering myocardial oxygen supply during exertion." },
+        "Pb": { "strength": "strong", "mechanism": "Chronic multi-pathway exposure associated with elevated blood pressure (not live in feed)." }
+      },
+      "precautions": ["Avoid strenuous outdoor exercise on Poor+ AQI days.", "Call 112/108 immediately for chest pain, pressure, or sudden dizziness regardless of AQI."],
+      "limitations": "Specific cardiac subtypes (CAD, heart failure, arrhythmia) may carry additional clinician-guided limits.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "US EPA", "title": "PM & CO Health Effects", "url": "https://www.epa.gov/co-pollution/basic-information-about-carbon-monoxide-co-outdoor-air-pollution", "year": "2024" }
+      ]
+    },
+    {
+      "id": "respiratory_allergies",
+      "label": "Respiratory allergies",
+      "category": "respiratory",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["nose_throat", "eyes", "lungs"],
+      "synonyms": ["respiratory allergies", "allergic rhinitis", "hay fever", "nasal allergy", "dust allergy", "pollen allergy", "rhinitis"],
+      "abbreviations": ["AR"],
+      "note": "Dust (PM10) and irritants worsen sneezing, congestion, and itchy eyes.",
+      "pollutant_evidence": {
+        "PM10": { "strength": "strong", "mechanism": "Irritates nasal mucosa and carries resuspended allergens/dust." },
+        "PM2.5": { "strength": "moderate_to_strong", "mechanism": "Enhances mucosal inflammation and allergen reactivity." },
+        "NO2": { "strength": "moderate", "mechanism": "Traffic gas irritates upper airways and may heighten allergic response." },
+        "O3": { "strength": "moderate", "mechanism": "Triggers nasal/throat stinging on sunny afternoons." }
+      },
+      "precautions": ["Prefer lower-dust routes and wear fitted particulate masks/eyewear during windy dust events."],
+      "limitations": "Pollen counts are NOT monitored by AirSeva; symptoms can flare even at low AQI.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "CPCB India", "title": "NAQI Report", "url": "https://cpcb.nic.in/", "year": "2014" }
+      ]
+    },
+    {
+      "id": "pregnant",
+      "label": "Pregnant person",
+      "category": "life_stage",
+      "is_primary_profile": true,
+      "sensitivity_level": 2,
+      "body_systems": ["pregnancy", "heart", "lungs"],
+      "synonyms": ["pregnant", "pregnancy", "expecting", "expectant mother", "antenatal", "prenatal", "maternal", "gestational"],
+      "abbreviations": [],
+      "note": "Public health agencies advise minimizing sustained PM2.5 and CO exposure.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate_to_strong", "mechanism": "Epidemiological associations with maternal inflammation and adverse birth outcomes under prolonged elevated exposure." },
+        "CO": { "strength": "strong", "mechanism": "Competes with oxygen binding, affecting maternal/foetal oxygen delivery." },
+        "Pb": { "strength": "strong", "mechanism": "Multi-pathway chronic lead exposure affects prenatal development (not live in feed)." }
+      },
+      "precautions": ["Reduce prolonged smoke/traffic exposure and ensure well-ventilated cooking areas.", "Consult your obstetric clinician; India Maternal Ambulance: 102 / 112 for urgent symptoms."],
+      "limitations": "A single poor-AQI day does not determine pregnancy outcomes; associations reflect chronic/sustained exposure.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" },
+        { "org": "US EPA", "title": "PM & CO Guidance", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "outdoor_worker",
+      "label": "Outdoor worker",
+      "category": "exposure_role",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["lungs", "eyes", "nose_throat"],
+      "synonyms": ["outdoor worker", "field worker", "delivery driver", "traffic police", "construction worker", "street vendor", "farm worker"],
+      "abbreviations": [],
+      "note": "Long shift duration increases total ambient exposure — focus on practical mitigation.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Multi-hour outdoor shifts raise total inhaled particle mass." },
+        "PM10": { "strength": "strong", "mechanism": "Road dust/construction causes upper-airway and eye irritation." },
+        "O3": { "strength": "strong", "mechanism": "Midday sun exposure raises oxidant inhalation during physical labour." },
+        "NH3": { "strength": "limited", "mechanism": "Irritant near localized agricultural/industrial sites (not forecasted by V3.12)." }
+      },
+      "precautions": ["Rotate strenuous tasks away from peak afternoon heat/ozone where practical.", "Use fitted N95/FFP2 masks for dusty/particulate work and wrap-around eyewear."],
+      "limitations": "Individual workplace exposure depends on micro-environment proximity not resolved by city models.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "athlete",
+      "label": "Athlete",
+      "category": "exposure_role",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["lungs", "heart"],
+      "synonyms": ["athlete", "runner", "marathon runner", "cyclist", "endurance athlete", "swimmer", "sportsperson"],
+      "abbreviations": [],
+      "note": "Deep high-ventilation breathing increases inhaled pollutant volume.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "High minute ventilation delivers particles deeper into airways." },
+        "O3": { "strength": "strong", "mechanism": "Sunny afternoon deep breathing magnifies ozone airway irritation." },
+        "CO": { "strength": "moderate_to_strong", "mechanism": "Impairs aerobic stamina near congested roadways." }
+      },
+      "precautions": ["Shift high-intensity workouts indoors or to lower-pollution periods when AQI rises above Moderate."],
+      "limitations": "No validated personal dose percentage is estimated without wearable/flow data.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "Ozone Health Effects", "url": "https://www.epa.gov/ground-level-ozone-pollution/health-effects-ozone-pollution", "year": "2024" }
+      ]
+    },
+    {
+      "id": "student_commuter",
+      "label": "Student or daily commuter",
+      "category": "exposure_role",
+      "is_primary_profile": true,
+      "sensitivity_level": 1,
+      "body_systems": ["nose_throat", "lungs", "eyes"],
+      "synonyms": ["student", "commuter", "daily commuter", "office commuter", "college student", "biker", "two wheeler commuter"],
+      "abbreviations": [],
+      "note": "Traffic-corridor NO₂, PM2.5, and dust peak during rush-hour transit.",
+      "pollutant_evidence": {
+        "NO2": { "strength": "strong", "mechanism": "Rush-hour diesel/petrol exhaust elevates localized NO₂ airway irritation." },
+        "PM2.5": { "strength": "strong", "mechanism": "Elevated tailpipe soot exposure in congested corridors." },
+        "PM10": { "strength": "strong", "mechanism": "Resuspended road dust irritates nose and eyes on open commutes." }
+      },
+      "precautions": ["Use closed-window AC/recirculated transit or fitted particulate masks when commuting through heavy dust."],
+      "limitations": "Roadside concentrations frequently exceed city-average monitoring station readings.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "NO₂ Basics", "url": "https://www.epa.gov/no2-pollution/basic-information-about-no2", "year": "2024" }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "label": "Hypertension (High Blood Pressure)",
+      "category": "cardiovascular",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["heart"],
+      "synonyms": ["hypertension", "high blood pressure", "high bp", "elevated blood pressure", "elevated bp", "essential hypertension", "arterial hypertension"],
+      "abbreviations": ["HTN", "HBP"],
+      "note": "Short- and long-term fine particulate exposure is associated with autonomic vascular stress and modest blood-pressure elevation.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate_to_strong", "mechanism": "Oxidative stress and autonomic imbalance can transiently elevate vascular tone and blood pressure." },
+        "Pb": { "strength": "strong", "mechanism": "Chronic multi-pathway lead exposure is linked to hypertension (not available in live feeds)." }
+      },
+      "precautions": ["Avoid vigorous outdoor exertion during Poor+ AQI episodes.", "Continue routine physician-guided blood-pressure monitoring (AirSeva never adjusts medications)."],
+      "limitations": "Single-day pollution changes rarely explain acute BP swings alone; diet, stress, salt, and medications dominate individual control.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "PM Integrated Science Assessment — Cardiovascular", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" },
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "label": "Diabetes Mellitus",
+      "category": "metabolic",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["heart", "lungs"],
+      "synonyms": ["diabetes", "diabetes mellitus", "type 1 diabetes", "type 2 diabetes", "t1dm", "t2dm", "diabetic", "gestational diabetes"],
+      "abbreviations": ["DM", "T1D", "T2D", "T1DM", "T2DM", "GDM"],
+      "note": "Individuals with diabetes may experience heightened cardiovascular susceptibility to elevated ambient PM2.5.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate", "mechanism": "Systemic inflammation and vascular vulnerability increase cardiopulmonary sensitivity during pollution episodes." }
+      },
+      "precautions": ["Substitute strenuous outdoor workouts with indoor alternatives on Poor+ AQI days.", "Keep regular clinician-directed care and hydration."],
+      "limitations": "Evidence reflects population-level cardiovascular co-vulnerability, NOT a claim that short-term pollution spikes directly cause diabetes.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "PM At-Risk Populations", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "cerebrovascular_disease",
+      "label": "Cerebrovascular Disease / Stroke History",
+      "category": "cardiovascular",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["heart"],
+      "synonyms": ["stroke", "history of stroke", "prior stroke", "cerebrovascular disease", "cerebrovascular accident", "transient ischemic attack", "mini stroke", "ischemic stroke"],
+      "abbreviations": ["CVA", "TIA"],
+      "note": "Elevated fine particulate exposure carries established vascular inflammation and population-level stroke associations.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Endothelial dysfunction, inflammation, and prothrombotic signaling add vascular stress." },
+        "CO": { "strength": "moderate", "mechanism": "Lowered oxygen transport can strain vascular reserve during heavy exertion." }
+      },
+      "precautions": ["Limit vigorous outdoor exertion during Poor+ AQI.", "Call 112/108 immediately for sudden weakness, facial drooping, speech difficulty, or severe headache regardless of AQI."],
+      "limitations": "Does not predict individual stroke probability.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "coronary_artery_disease",
+      "label": "Coronary Artery Disease / Angina / Post-MI",
+      "category": "cardiovascular",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["heart", "lungs"],
+      "synonyms": ["coronary artery disease", "ischemic heart disease", "ischaemic heart disease", "angina", "heart attack", "myocardial infarction", "post mi", "coronary stent", "bypass surgery", "cabg"],
+      "abbreviations": ["CAD", "IHD", "MI", "CABG"],
+      "note": "Elevated PM2.5 and CO can add myocardial oxygen-demand and vascular inflammation stress.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Triggers vascular stress and ischaemic episode risk in population studies." },
+        "CO": { "strength": "strong", "mechanism": "Reduces oxygen delivery to coronary circulation under exertion." }
+      },
+      "precautions": ["Prefer cleaner indoor movement during Moderate-to-Severe spikes.", "Call 112/108 immediately for any chest pain, pressure, or radiating arm/jaw pain regardless of AQI."],
+      "limitations": "Follow cardiologist-specific activity limits regardless of AQI.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "CO & PM Cardiovascular Assessments", "url": "https://www.epa.gov/co-pollution/basic-information-about-carbon-monoxide-co-outdoor-air-pollution", "year": "2024" }
+      ]
+    },
+    {
+      "id": "heart_failure",
+      "label": "Heart Failure (CHF)",
+      "category": "cardiovascular",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["heart", "lungs"],
+      "synonyms": ["heart failure", "congestive heart failure", "cardiac failure", "hfref", "hfpef", "reduced ejection fraction"],
+      "abbreviations": ["CHF", "HF"],
+      "note": "Lower cardiac reserve heightens sensitivity to PM2.5 and carbon monoxide during exertion.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "strong", "mechanism": "Associated with increased short-term cardiopulmonary stress and hospitalization risk in cohorts." },
+        "CO": { "strength": "strong", "mechanism": "Reduces oxygen delivery capacity." }
+      },
+      "precautions": ["Favor gentle indoor activity when outdoor AQI rises above Satisfactory/Moderate.", "Seek urgent care (112/108) for sudden shortness of breath or chest discomfort regardless of AQI."],
+      "limitations": "Individual thresholds depend on NYHA class and cardiologist advice.",
+      "evidence_status": "strong",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "PM Integrated Science Assessment", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "arrhythmia",
+      "label": "Heart Rhythm Disorder (Arrhythmia / AFib)",
+      "category": "cardiovascular",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["heart"],
+      "synonyms": ["arrhythmia", "atrial fibrillation", "irregular heartbeat", "heart arrhythmia", "palpitations disorder"],
+      "abbreviations": ["AFIB", "AF", "SVT"],
+      "note": "Fine particulate exposure has moderate epidemiological evidence linking it to autonomic shifts and arrhythmia episodes.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate", "mechanism": "Autonomic nervous system imbalance and systemic inflammation may contribute to rhythm triggers." },
+        "CO": { "strength": "moderate", "mechanism": "Reduced oxygen availability adds cardiac stress during intense outdoor exercise." }
+      },
+      "precautions": ["Avoid strenuous outdoor exertion during high-PM2.5 episodes and stay hydrated.", "Seek urgent care (112/108) for fainting, chest pain, or rapid persistent palpitations."],
+      "limitations": "Many arrhythmia triggers (electrolytes, thyroid, caffeine, sleep) are unrelated to air pollution.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "PM Cardiovascular Effects", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "interstitial_lung_disease",
+      "label": "Interstitial Lung Disease / Pulmonary Fibrosis",
+      "category": "respiratory",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["lungs"],
+      "synonyms": ["interstitial lung disease", "pulmonary fibrosis", "lung fibrosis", "idiopathic pulmonary fibrosis", "pulmonary sarcoidosis"],
+      "abbreviations": ["ILD", "IPF"],
+      "note": "Reduced gas-exchange reserve heightens vulnerability to particulates and irritant gases.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate_to_strong", "mechanism": "Ambient fine particles add alveolar inflammation and are linked with acute symptom worsening in cohorts." },
+        "PM10": { "strength": "moderate", "mechanism": "Coarse dust adds airway irritation." },
+        "NO2": { "strength": "moderate", "mechanism": "Oxidative airway irritant near traffic." },
+        "O3": { "strength": "moderate", "mechanism": "Oxidative lung irritant during warm stagnant afternoons." }
+      },
+      "precautions": ["Avoid prolonged outdoor exertion during Moderate-to-Severe AQI.", "Coordinate outdoor limits with a pulmonologist."],
+      "limitations": "Evidence for specific ILD subtypes is smaller than for asthma/COPD.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "bronchiectasis",
+      "label": "Bronchiectasis",
+      "category": "respiratory",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["lungs"],
+      "synonyms": ["bronchiectasis", "chronic airway dilation", "non-cf bronchiectasis"],
+      "abbreviations": [],
+      "note": "Impaired airway mucus clearance increases sensitivity to particulates and irritant gases.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate", "mechanism": "Airway inflammation and impaired clearance may worsen cough/sputum symptoms." },
+        "PM10": { "strength": "moderate", "mechanism": "Inhaled dust irritates widened bronchial passages." },
+        "NO2": { "strength": "moderate", "mechanism": "Traffic gas irritates bronchial mucosa." },
+        "SO2": { "strength": "moderate", "mechanism": "Can provoke upper/lower airway irritation." }
+      },
+      "precautions": ["Use fitted particulate protection (N95) for unavoidable dusty travel and follow airway-clearance plans."],
+      "limitations": "Smaller condition-specific evidence base than COPD; extrapolates partially from chronic airway biology.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "cystic_fibrosis",
+      "label": "Cystic Fibrosis",
+      "category": "respiratory",
+      "is_primary_profile": false,
+      "sensitivity_level": 2,
+      "body_systems": ["lungs", "child_lungs"],
+      "synonyms": ["cystic fibrosis", "mucoviscidosis"],
+      "abbreviations": [],
+      "note": "Cohort studies link elevated fine particulates and ozone with increased respiratory exacerbation risk.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "moderate_to_strong", "mechanism": "Aggravates chronic airway inflammation and mucus-clearance burden." },
+        "PM10": { "strength": "moderate", "mechanism": "Irritates airways during dusty episodes." },
+        "O3": { "strength": "moderate", "mechanism": "Oxidant stress adds lower-airway irritation." }
+      },
+      "precautions": ["Limit prolonged outdoor exertion during Poor+ AQI and follow your specialist care team's guidance."],
+      "limitations": "Specialist pulmonology advice supersedes general public-health thresholds.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "PM At-Risk Respiratory Groups", "url": "https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm", "year": "2019" }
+      ]
+    },
+    {
+      "id": "sleep_apnea",
+      "label": "Obstructive Sleep Apnea",
+      "category": "respiratory",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["nose_throat", "lungs"],
+      "synonyms": ["sleep apnea", "sleep apnoea", "obstructive sleep apnea", "obstructive sleep apnoea"],
+      "abbreviations": ["OSA"],
+      "note": "Limited-to-moderate observational evidence links elevated PM2.5/NO₂ with upper-airway inflammation that may affect sleep breathing comfort.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "limited", "mechanism": "Upper-airway mucosal swelling and inflammation may worsen nocturnal airway discomfort." },
+        "NO2": { "strength": "limited", "mechanism": "Observational associations with upper-airway irritation." }
+      },
+      "precautions": ["Keep sleeping areas free of indoor smoke/incense; maintain prescribed sleep therapy."],
+      "limitations": "Air pollution is only one minor potential contributor compared to anatomical/sleep factors.",
+      "evidence_status": "limited",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "sinusitis_chronic",
+      "label": "Chronic Sinusitis / Rhinosinusitis",
+      "category": "upper_airway",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["nose_throat"],
+      "synonyms": ["chronic sinusitis", "sinusitis", "rhinosinusitis", "sinus infection history", "nasal polyps"],
+      "abbreviations": ["CRS"],
+      "note": "Dust and irritant gases can inflame nasal and sinus mucosa.",
+      "pollutant_evidence": {
+        "PM10": { "strength": "moderate", "mechanism": "Coarse dust deposits in nasal/sinus passages, worsening congestion." },
+        "PM2.5": { "strength": "moderate", "mechanism": "Promotes mucosal irritation and swelling." },
+        "NO2": { "strength": "limited", "mechanism": "Traffic gas irritates upper airways." },
+        "SO2": { "strength": "limited", "mechanism": "Upper-airway mucosal irritant near industrial sources." }
+      },
+      "precautions": ["Wear fitted particulate masks near road dust and construction zones."],
+      "limitations": "Infections, anatomy, and allergens frequently dominate sinus flare-ups.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "CPCB India", "title": "NAQI Report", "url": "https://cpcb.nic.in/", "year": "2014" }
+      ]
+    },
+    {
+      "id": "ocular_surface_sensitivity",
+      "label": "Dry Eye / Allergic Conjunctivitis",
+      "category": "ocular",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["eyes"],
+      "synonyms": ["dry eye", "dry eyes", "dry eye syndrome", "conjunctivitis", "allergic conjunctivitis", "eye allergy", "eye irritation"],
+      "abbreviations": ["DES"],
+      "note": "Dust and oxidative/irritant gases disturb the tear film and conjunctiva.",
+      "pollutant_evidence": {
+        "PM10": { "strength": "moderate", "mechanism": "Direct physical dust irritation of the ocular surface." },
+        "O3": { "strength": "moderate", "mechanism": "Photochemical oxidant stings eyes during warm hazy episodes." },
+        "SO2": { "strength": "limited", "mechanism": "Irritant gas near industrial plumes." },
+        "NH3": { "strength": "limited", "mechanism": "Localized pungent ocular irritant (not forecasted by V3.12)." }
+      },
+      "precautions": ["Use wrap-around protective eyewear outdoors during windy dust or haze."],
+      "limitations": "Screen time, low humidity, and allergens also cause dry eye independently of AQI.",
+      "evidence_status": "moderate",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "CPCB India", "title": "NAQI Report", "url": "https://cpcb.nic.in/", "year": "2014" }
+      ]
+    },
+    {
+      "id": "migraine",
+      "label": "Migraine",
+      "category": "neurological",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["nose_throat"],
+      "synonyms": ["migraine", "migraines", "chronic migraine", "headache disorder"],
+      "abbreviations": [],
+      "note": "Limited/mixed observational evidence links elevated PM2.5, NO₂, O₃, or CO with headache triggers in some individuals.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "limited", "mechanism": "Mixed observational associations; mechanism remains under investigation." },
+        "NO2": { "strength": "limited", "mechanism": "Mixed traffic-corridor trigger evidence." },
+        "O3": { "strength": "limited", "mechanism": "Limited observational trigger association." }
+      },
+      "precautions": ["Track personal triggers calmly; stay hydrated and reduce prolonged exposure to heavy traffic/smoke if sensitive."],
+      "limitations": "Evidence is limited and inconsistent — pollution is NOT an established universal cause of migraine attacks.",
+      "evidence_status": "limited",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "skin_barrier_sensitivity",
+      "label": "Eczema / Atopic Dermatitis",
+      "category": "dermatological",
+      "is_primary_profile": false,
+      "sensitivity_level": 0,
+      "body_systems": [],
+      "synonyms": ["eczema", "atopic dermatitis", "dermatitis", "sensitive skin", "skin allergy"],
+      "abbreviations": ["AD"],
+      "note": "Limited evidence suggests particulate/NO₂ exposure may contribute to skin-barrier irritation in sensitive individuals.",
+      "pollutant_evidence": {
+        "PM2.5": { "strength": "limited", "mechanism": "Oxidative surface stress may irritate compromised skin barriers (different from inhalation route)." },
+        "NO2": { "strength": "limited", "mechanism": "Limited observational association with atopic flare severity." }
+      },
+      "precautions": ["Rinse exposed skin gently after dusty commutes and follow dermatologist-recommended moisturization."],
+      "limitations": "Limited dermatological evidence; weather, detergents, and humidity often dominate flares.",
+      "evidence_status": "limited",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "WHO (2021)", "title": "Global Air Quality Guidelines", "url": "https://www.who.int/publications/i/item/9789240034228", "year": "2021" }
+      ]
+    },
+    {
+      "id": "anemia",
+      "label": "Anemia (Low Haemoglobin)",
+      "category": "hematologic",
+      "is_primary_profile": false,
+      "sensitivity_level": 1,
+      "body_systems": ["heart"],
+      "synonyms": ["anemia", "anaemia", "low hemoglobin", "low haemoglobin", "iron deficiency anemia", "iron deficiency anaemia"],
+      "abbreviations": ["IDA"],
+      "note": "Reduced baseline oxygen-carrying capacity makes heavy exertion near elevated CO or smoke more fatiguing.",
+      "pollutant_evidence": {
+        "CO": { "strength": "moderate", "mechanism": "Competes with oxygen binding to haemoglobin, lowering reserve during strenuous exertion." }
+      },
+      "precautions": ["Avoid enclosed combustion, idling garages, and strenuous exertion during Poor+ AQI."],
+      "limitations": "Typical ambient city CO is much lower than acute indoor combustion sources; consult a clinician for anemia evaluation.",
+      "evidence_status": "limited",
+      "reviewer_status": "draft_pending_expert_review",
+      "review_date": "2026-12-25",
+      "references": [
+        { "org": "US EPA", "title": "CO Health Effects", "url": "https://www.epa.gov/co-pollution/basic-information-about-carbon-monoxide-co-outdoor-air-pollution", "year": "2024" }
+      ]
+    }
+  ]
+}

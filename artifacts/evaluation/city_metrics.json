@@ -1,0 +1,1536 @@
+{
+  "Ahmedabad": {
+    "city": "Ahmedabad",
+    "train_samples": 700,
+    "val_samples": 240,
+    "test_samples": 248,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 28,
+      "moderate": 127,
+      "high": 93
+    },
+    "high_risk_support": 93,
+    "mae": 42.01,
+    "rmse": 62.71,
+    "persistence_rmse": 79.92,
+    "r2": 0.8274,
+    "skill_pct": 21.5,
+    "accuracy_general_pct": 82.66,
+    "accuracy_sensitive_pct": 81.05,
+    "macro_f1_general_pct": 80.23,
+    "high_risk_precision_general_pct": 87.36,
+    "high_risk_recall_general_pct": 81.72,
+    "high_risk_precision_sensitive_pct": 80.2,
+    "high_risk_recall_sensitive_pct": 87.1,
+    "confusion_matrix_general": [
+      [
+        20,
+        8,
+        0
+      ],
+      [
+        7,
+        109,
+        11
+      ],
+      [
+        0,
+        17,
+        76
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        20,
+        8,
+        0
+      ],
+      [
+        7,
+        100,
+        20
+      ],
+      [
+        0,
+        12,
+        81
+      ]
+    ]
+  },
+  "Aizawl": {
+    "city": "Aizawl",
+    "train_samples": 0,
+    "val_samples": 0,
+    "test_samples": 100,
+    "coverage_tier": "test_only_limited",
+    "class_support": {
+      "low": 100,
+      "moderate": 0,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 24.4,
+    "rmse": 26.65,
+    "persistence_rmse": 7.94,
+    "r2": -0.8392,
+    "skill_pct": -235.5,
+    "accuracy_general_pct": 100.0,
+    "accuracy_sensitive_pct": 100.0,
+    "macro_f1_general_pct": 100.0,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        100,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Amaravati": {
+    "city": "Amaravati",
+    "train_samples": 258,
+    "val_samples": 206,
+    "test_samples": 260,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 214,
+      "moderate": 46,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 12.82,
+    "rmse": 16.71,
+    "persistence_rmse": 19.69,
+    "r2": 0.8023,
+    "skill_pct": 15.2,
+    "accuracy_general_pct": 90.0,
+    "accuracy_sensitive_pct": 90.0,
+    "macro_f1_general_pct": 84.14,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        196,
+        18,
+        0
+      ],
+      [
+        8,
+        38,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        196,
+        18,
+        0
+      ],
+      [
+        8,
+        38,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Amritsar": {
+    "city": "Amritsar",
+    "train_samples": 488,
+    "val_samples": 260,
+    "test_samples": 250,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 130,
+      "moderate": 109,
+      "high": 11
+    },
+    "high_risk_support": 11,
+    "mae": 23.0,
+    "rmse": 39.8,
+    "persistence_rmse": 53.14,
+    "r2": 0.6966,
+    "skill_pct": 25.1,
+    "accuracy_general_pct": 83.2,
+    "accuracy_sensitive_pct": 83.6,
+    "macro_f1_general_pct": 74.53,
+    "high_risk_precision_general_pct": 71.43,
+    "high_risk_recall_general_pct": 45.45,
+    "high_risk_precision_sensitive_pct": 70.0,
+    "high_risk_recall_sensitive_pct": 63.64,
+    "confusion_matrix_general": [
+      [
+        113,
+        17,
+        0
+      ],
+      [
+        17,
+        90,
+        2
+      ],
+      [
+        1,
+        5,
+        5
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        113,
+        17,
+        0
+      ],
+      [
+        17,
+        89,
+        3
+      ],
+      [
+        1,
+        3,
+        7
+      ]
+    ]
+  },
+  "Bengaluru": {
+    "city": "Bengaluru",
+    "train_samples": 1321,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 233,
+      "moderate": 41,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 7.16,
+    "rmse": 9.76,
+    "persistence_rmse": 11.89,
+    "r2": 0.7677,
+    "skill_pct": 18.0,
+    "accuracy_general_pct": 90.88,
+    "accuracy_sensitive_pct": 90.88,
+    "macro_f1_general_pct": 80.69,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        224,
+        9,
+        0
+      ],
+      [
+        16,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        224,
+        9,
+        0
+      ],
+      [
+        16,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Bhopal": {
+    "city": "Bhopal",
+    "train_samples": 0,
+    "val_samples": 5,
+    "test_samples": 256,
+    "coverage_tier": "generalization_validated",
+    "class_support": {
+      "low": 60,
+      "moderate": 192,
+      "high": 4
+    },
+    "high_risk_support": 4,
+    "mae": 17.79,
+    "rmse": 25.42,
+    "persistence_rmse": 35.41,
+    "r2": 0.7943,
+    "skill_pct": 28.2,
+    "accuracy_general_pct": 89.06,
+    "accuracy_sensitive_pct": 89.06,
+    "macro_f1_general_pct": 57.51,
+    "high_risk_precision_general_pct": 0.0,
+    "high_risk_recall_general_pct": 0.0,
+    "high_risk_precision_sensitive_pct": 33.33,
+    "high_risk_recall_sensitive_pct": 25.0,
+    "confusion_matrix_general": [
+      [
+        45,
+        15,
+        0
+      ],
+      [
+        8,
+        183,
+        1
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        45,
+        15,
+        0
+      ],
+      [
+        8,
+        182,
+        2
+      ],
+      [
+        0,
+        3,
+        1
+      ]
+    ]
+  },
+  "Brajrajnagar": {
+    "city": "Brajrajnagar",
+    "train_samples": 230,
+    "val_samples": 182,
+    "test_samples": 156,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 29,
+      "moderate": 127,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 18.22,
+    "rmse": 23.83,
+    "persistence_rmse": 36.73,
+    "r2": 0.7028,
+    "skill_pct": 35.1,
+    "accuracy_general_pct": 89.74,
+    "accuracy_sensitive_pct": 89.74,
+    "macro_f1_general_pct": 82.59,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        20,
+        9,
+        0
+      ],
+      [
+        7,
+        120,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        20,
+        9,
+        0
+      ],
+      [
+        7,
+        120,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Chandigarh": {
+    "city": "Chandigarh",
+    "train_samples": 0,
+    "val_samples": 16,
+    "test_samples": 268,
+    "coverage_tier": "generalization_validated",
+    "class_support": {
+      "low": 177,
+      "moderate": 88,
+      "high": 3
+    },
+    "high_risk_support": 3,
+    "mae": 15.91,
+    "rmse": 22.28,
+    "persistence_rmse": 32.8,
+    "r2": 0.8605,
+    "skill_pct": 32.1,
+    "accuracy_general_pct": 87.31,
+    "accuracy_sensitive_pct": 87.69,
+    "macro_f1_general_pct": 57.73,
+    "high_risk_precision_general_pct": 0.0,
+    "high_risk_recall_general_pct": 0.0,
+    "high_risk_precision_sensitive_pct": 50.0,
+    "high_risk_recall_sensitive_pct": 33.33,
+    "confusion_matrix_general": [
+      [
+        157,
+        20,
+        0
+      ],
+      [
+        10,
+        77,
+        1
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        157,
+        20,
+        0
+      ],
+      [
+        10,
+        77,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ]
+  },
+  "Chennai": {
+    "city": "Chennai",
+    "train_samples": 1286,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 222,
+      "moderate": 51,
+      "high": 1
+    },
+    "high_risk_support": 1,
+    "mae": 13.0,
+    "rmse": 20.0,
+    "persistence_rmse": 26.68,
+    "r2": 0.7385,
+    "skill_pct": 25.0,
+    "accuracy_general_pct": 87.23,
+    "accuracy_sensitive_pct": 87.23,
+    "macro_f1_general_pct": 50.79,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": 0.0,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": 0.0,
+    "confusion_matrix_general": [
+      [
+        213,
+        9,
+        0
+      ],
+      [
+        25,
+        26,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        213,
+        9,
+        0
+      ],
+      [
+        25,
+        26,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "Coimbatore": {
+    "city": "Coimbatore",
+    "train_samples": 0,
+    "val_samples": 72,
+    "test_samples": 199,
+    "coverage_tier": "generalization_validated",
+    "class_support": {
+      "low": 186,
+      "moderate": 13,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 8.47,
+    "rmse": 10.98,
+    "persistence_rmse": 10.45,
+    "r2": 0.7195,
+    "skill_pct": -5.1,
+    "accuracy_general_pct": 95.48,
+    "accuracy_sensitive_pct": 95.48,
+    "macro_f1_general_pct": 77.38,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        184,
+        2,
+        0
+      ],
+      [
+        7,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        184,
+        2,
+        0
+      ],
+      [
+        7,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Delhi": {
+    "city": "Delhi",
+    "train_samples": 1426,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 26,
+      "moderate": 172,
+      "high": 76
+    },
+    "high_risk_support": 76,
+    "mae": 23.86,
+    "rmse": 31.07,
+    "persistence_rmse": 45.69,
+    "r2": 0.9293,
+    "skill_pct": 32.0,
+    "accuracy_general_pct": 87.59,
+    "accuracy_sensitive_pct": 86.5,
+    "macro_f1_general_pct": 82.54,
+    "high_risk_precision_general_pct": 85.71,
+    "high_risk_recall_general_pct": 94.74,
+    "high_risk_precision_sensitive_pct": 80.65,
+    "high_risk_recall_sensitive_pct": 98.68,
+    "confusion_matrix_general": [
+      [
+        19,
+        7,
+        0
+      ],
+      [
+        11,
+        149,
+        12
+      ],
+      [
+        0,
+        4,
+        72
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        19,
+        7,
+        0
+      ],
+      [
+        11,
+        143,
+        18
+      ],
+      [
+        0,
+        1,
+        75
+      ]
+    ]
+  },
+  "Ernakulam": {
+    "city": "Ernakulam",
+    "train_samples": 0,
+    "val_samples": 0,
+    "test_samples": 132,
+    "coverage_tier": "test_only_limited",
+    "class_support": {
+      "low": 93,
+      "moderate": 39,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 8.33,
+    "rmse": 10.53,
+    "persistence_rmse": 8.67,
+    "r2": 0.5527,
+    "skill_pct": -21.5,
+    "accuracy_general_pct": 79.55,
+    "accuracy_sensitive_pct": 79.55,
+    "macro_f1_general_pct": 72.45,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        86,
+        7,
+        0
+      ],
+      [
+        20,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        86,
+        7,
+        0
+      ],
+      [
+        20,
+        19,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Gurugram": {
+    "city": "Gurugram",
+    "train_samples": 718,
+    "val_samples": 268,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 31,
+      "moderate": 193,
+      "high": 50
+    },
+    "high_risk_support": 50,
+    "mae": 23.16,
+    "rmse": 32.09,
+    "persistence_rmse": 46.14,
+    "r2": 0.8969,
+    "skill_pct": 30.4,
+    "accuracy_general_pct": 87.23,
+    "accuracy_sensitive_pct": 86.86,
+    "macro_f1_general_pct": 81.8,
+    "high_risk_precision_general_pct": 85.71,
+    "high_risk_recall_general_pct": 84.0,
+    "high_risk_precision_sensitive_pct": 80.36,
+    "high_risk_recall_sensitive_pct": 90.0,
+    "confusion_matrix_general": [
+      [
+        23,
+        8,
+        0
+      ],
+      [
+        12,
+        174,
+        7
+      ],
+      [
+        0,
+        8,
+        42
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        23,
+        8,
+        0
+      ],
+      [
+        12,
+        170,
+        11
+      ],
+      [
+        0,
+        5,
+        45
+      ]
+    ]
+  },
+  "Guwahati": {
+    "city": "Guwahati",
+    "train_samples": 0,
+    "val_samples": 202,
+    "test_samples": 270,
+    "coverage_tier": "generalization_validated",
+    "class_support": {
+      "low": 104,
+      "moderate": 114,
+      "high": 52
+    },
+    "high_risk_support": 52,
+    "mae": 24.68,
+    "rmse": 35.38,
+    "persistence_rmse": 54.51,
+    "r2": 0.8972,
+    "skill_pct": 35.1,
+    "accuracy_general_pct": 85.93,
+    "accuracy_sensitive_pct": 87.04,
+    "macro_f1_general_pct": 84.08,
+    "high_risk_precision_general_pct": 81.82,
+    "high_risk_recall_general_pct": 69.23,
+    "high_risk_precision_sensitive_pct": 79.25,
+    "high_risk_recall_sensitive_pct": 80.77,
+    "confusion_matrix_general": [
+      [
+        96,
+        8,
+        0
+      ],
+      [
+        6,
+        100,
+        8
+      ],
+      [
+        0,
+        16,
+        36
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        96,
+        8,
+        0
+      ],
+      [
+        6,
+        97,
+        11
+      ],
+      [
+        0,
+        10,
+        42
+      ]
+    ]
+  },
+  "Hyderabad": {
+    "city": "Hyderabad",
+    "train_samples": 1287,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 186,
+      "moderate": 88,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 9.85,
+    "rmse": 12.99,
+    "persistence_rmse": 15.87,
+    "r2": 0.8658,
+    "skill_pct": 18.2,
+    "accuracy_general_pct": 95.26,
+    "accuracy_sensitive_pct": 95.26,
+    "macro_f1_general_pct": 94.54,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        180,
+        6,
+        0
+      ],
+      [
+        7,
+        81,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        180,
+        6,
+        0
+      ],
+      [
+        7,
+        81,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Jaipur": {
+    "city": "Jaipur",
+    "train_samples": 514,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 95,
+      "moderate": 177,
+      "high": 2
+    },
+    "high_risk_support": 2,
+    "mae": 13.11,
+    "rmse": 19.83,
+    "persistence_rmse": 27.25,
+    "r2": 0.7468,
+    "skill_pct": 27.2,
+    "accuracy_general_pct": 86.5,
+    "accuracy_sensitive_pct": 86.5,
+    "macro_f1_general_pct": 73.44,
+    "high_risk_precision_general_pct": 50.0,
+    "high_risk_recall_general_pct": 50.0,
+    "high_risk_precision_sensitive_pct": 50.0,
+    "high_risk_recall_sensitive_pct": 50.0,
+    "confusion_matrix_general": [
+      [
+        72,
+        23,
+        0
+      ],
+      [
+        12,
+        164,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        72,
+        23,
+        0
+      ],
+      [
+        12,
+        164,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "Jorapokhar": {
+    "city": "Jorapokhar",
+    "train_samples": 216,
+    "val_samples": 190,
+    "test_samples": 214,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 24,
+      "moderate": 187,
+      "high": 3
+    },
+    "high_risk_support": 3,
+    "mae": 20.88,
+    "rmse": 29.09,
+    "persistence_rmse": 37.2,
+    "r2": 0.6659,
+    "skill_pct": 21.8,
+    "accuracy_general_pct": 90.19,
+    "accuracy_sensitive_pct": 90.19,
+    "macro_f1_general_pct": 63.17,
+    "high_risk_precision_general_pct": 50.0,
+    "high_risk_recall_general_pct": 33.33,
+    "high_risk_precision_sensitive_pct": 50.0,
+    "high_risk_recall_sensitive_pct": 66.67,
+    "confusion_matrix_general": [
+      [
+        11,
+        13,
+        0
+      ],
+      [
+        5,
+        181,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        11,
+        13,
+        0
+      ],
+      [
+        5,
+        180,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "Kochi": {
+    "city": "Kochi",
+    "train_samples": 0,
+    "val_samples": 0,
+    "test_samples": 143,
+    "coverage_tier": "test_only_limited",
+    "class_support": {
+      "low": 79,
+      "moderate": 64,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 12.29,
+    "rmse": 22.49,
+    "persistence_rmse": 23.03,
+    "r2": 0.5018,
+    "skill_pct": 2.4,
+    "accuracy_general_pct": 86.71,
+    "accuracy_sensitive_pct": 86.71,
+    "macro_f1_general_pct": 86.45,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        72,
+        7,
+        0
+      ],
+      [
+        12,
+        52,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        72,
+        7,
+        0
+      ],
+      [
+        12,
+        52,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Kolkata": {
+    "city": "Kolkata",
+    "train_samples": 191,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 118,
+      "moderate": 154,
+      "high": 2
+    },
+    "high_risk_support": 2,
+    "mae": 19.42,
+    "rmse": 27.26,
+    "persistence_rmse": 36.64,
+    "r2": 0.8855,
+    "skill_pct": 25.6,
+    "accuracy_general_pct": 91.24,
+    "accuracy_sensitive_pct": 90.15,
+    "macro_f1_general_pct": 76.15,
+    "high_risk_precision_general_pct": 28.57,
+    "high_risk_recall_general_pct": 100.0,
+    "high_risk_precision_sensitive_pct": 20.0,
+    "high_risk_recall_sensitive_pct": 100.0,
+    "confusion_matrix_general": [
+      [
+        108,
+        10,
+        0
+      ],
+      [
+        9,
+        140,
+        5
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        108,
+        10,
+        0
+      ],
+      [
+        9,
+        137,
+        8
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "Lucknow": {
+    "city": "Lucknow",
+    "train_samples": 1289,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 66,
+      "moderate": 146,
+      "high": 62
+    },
+    "high_risk_support": 62,
+    "mae": 23.16,
+    "rmse": 30.09,
+    "persistence_rmse": 44.99,
+    "r2": 0.9137,
+    "skill_pct": 33.1,
+    "accuracy_general_pct": 84.67,
+    "accuracy_sensitive_pct": 81.02,
+    "macro_f1_general_pct": 84.23,
+    "high_risk_precision_general_pct": 77.63,
+    "high_risk_recall_general_pct": 95.16,
+    "high_risk_precision_sensitive_pct": 68.18,
+    "high_risk_recall_sensitive_pct": 96.77,
+    "confusion_matrix_general": [
+      [
+        49,
+        17,
+        0
+      ],
+      [
+        5,
+        124,
+        17
+      ],
+      [
+        0,
+        3,
+        59
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        49,
+        17,
+        0
+      ],
+      [
+        5,
+        113,
+        28
+      ],
+      [
+        0,
+        2,
+        60
+      ]
+    ]
+  },
+  "Mumbai": {
+    "city": "Mumbai",
+    "train_samples": 200,
+    "val_samples": 272,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 141,
+      "moderate": 133,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 12.87,
+    "rmse": 18.47,
+    "persistence_rmse": 24.33,
+    "r2": 0.8896,
+    "skill_pct": 24.1,
+    "accuracy_general_pct": 93.43,
+    "accuracy_sensitive_pct": 93.43,
+    "macro_f1_general_pct": 93.43,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        132,
+        9,
+        0
+      ],
+      [
+        9,
+        124,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        132,
+        9,
+        0
+      ],
+      [
+        9,
+        124,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Patna": {
+    "city": "Patna",
+    "train_samples": 767,
+    "val_samples": 264,
+    "test_samples": 264,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 33,
+      "moderate": 157,
+      "high": 74
+    },
+    "high_risk_support": 74,
+    "mae": 19.92,
+    "rmse": 28.94,
+    "persistence_rmse": 39.21,
+    "r2": 0.9265,
+    "skill_pct": 26.2,
+    "accuracy_general_pct": 87.12,
+    "accuracy_sensitive_pct": 86.74,
+    "macro_f1_general_pct": 84.36,
+    "high_risk_precision_general_pct": 89.47,
+    "high_risk_recall_general_pct": 91.89,
+    "high_risk_precision_sensitive_pct": 83.91,
+    "high_risk_recall_sensitive_pct": 98.65,
+    "confusion_matrix_general": [
+      [
+        28,
+        5,
+        0
+      ],
+      [
+        15,
+        134,
+        8
+      ],
+      [
+        0,
+        6,
+        68
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        28,
+        5,
+        0
+      ],
+      [
+        15,
+        128,
+        14
+      ],
+      [
+        0,
+        1,
+        73
+      ]
+    ]
+  },
+  "Shillong": {
+    "city": "Shillong",
+    "train_samples": 0,
+    "val_samples": 21,
+    "test_samples": 141,
+    "coverage_tier": "generalization_validated",
+    "class_support": {
+      "low": 132,
+      "moderate": 9,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 14.72,
+    "rmse": 18.46,
+    "persistence_rmse": 15.28,
+    "r2": 0.6331,
+    "skill_pct": -20.8,
+    "accuracy_general_pct": 95.74,
+    "accuracy_sensitive_pct": 95.74,
+    "macro_f1_general_pct": 82.2,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        129,
+        3,
+        0
+      ],
+      [
+        3,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        129,
+        3,
+        0
+      ],
+      [
+        3,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Talcher": {
+    "city": "Talcher",
+    "train_samples": 176,
+    "val_samples": 186,
+    "test_samples": 163,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 41,
+      "moderate": 92,
+      "high": 30
+    },
+    "high_risk_support": 30,
+    "mae": 21.58,
+    "rmse": 36.61,
+    "persistence_rmse": 41.3,
+    "r2": 0.8527,
+    "skill_pct": 11.3,
+    "accuracy_general_pct": 84.66,
+    "accuracy_sensitive_pct": 84.66,
+    "macro_f1_general_pct": 83.91,
+    "high_risk_precision_general_pct": 83.87,
+    "high_risk_recall_general_pct": 86.67,
+    "high_risk_precision_sensitive_pct": 81.82,
+    "high_risk_recall_sensitive_pct": 90.0,
+    "confusion_matrix_general": [
+      [
+        32,
+        9,
+        0
+      ],
+      [
+        7,
+        80,
+        5
+      ],
+      [
+        0,
+        4,
+        26
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        32,
+        9,
+        0
+      ],
+      [
+        7,
+        79,
+        6
+      ],
+      [
+        0,
+        3,
+        27
+      ]
+    ]
+  },
+  "Thiruvananthapuram": {
+    "city": "Thiruvananthapuram",
+    "train_samples": 480,
+    "val_samples": 243,
+    "test_samples": 274,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 260,
+      "moderate": 14,
+      "high": 0
+    },
+    "high_risk_support": 0,
+    "mae": 8.3,
+    "rmse": 15.34,
+    "persistence_rmse": 16.47,
+    "r2": 0.4398,
+    "skill_pct": 6.9,
+    "accuracy_general_pct": 92.7,
+    "accuracy_sensitive_pct": 92.7,
+    "macro_f1_general_pct": 59.62,
+    "high_risk_precision_general_pct": null,
+    "high_risk_recall_general_pct": null,
+    "high_risk_precision_sensitive_pct": null,
+    "high_risk_recall_sensitive_pct": null,
+    "confusion_matrix_general": [
+      [
+        251,
+        9,
+        0
+      ],
+      [
+        11,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        251,
+        9,
+        0
+      ],
+      [
+        11,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "Visakhapatnam": {
+    "city": "Visakhapatnam",
+    "train_samples": 555,
+    "val_samples": 219,
+    "test_samples": 234,
+    "coverage_tier": "trained_city",
+    "class_support": {
+      "low": 150,
+      "moderate": 82,
+      "high": 2
+    },
+    "high_risk_support": 2,
+    "mae": 17.43,
+    "rmse": 23.65,
+    "persistence_rmse": 34.09,
+    "r2": 0.7669,
+    "skill_pct": 30.6,
+    "accuracy_general_pct": 83.33,
+    "accuracy_sensitive_pct": 83.76,
+    "macro_f1_general_pct": 54.79,
+    "high_risk_precision_general_pct": 0.0,
+    "high_risk_recall_general_pct": 0.0,
+    "high_risk_precision_sensitive_pct": 50.0,
+    "high_risk_recall_sensitive_pct": 50.0,
+    "confusion_matrix_general": [
+      [
+        132,
+        18,
+        0
+      ],
+      [
+        18,
+        63,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "confusion_matrix_sensitive": [
+      [
+        132,
+        18,
+        0
+      ],
+      [
+        18,
+        63,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}

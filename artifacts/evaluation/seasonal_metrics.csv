@@ -1,0 +1,5 @@
+season,samples,mae,rmse,persistence_rmse,skill_pct,accuracy_general_pct
+Monsoon,699,12.43,22.48,26.2,14.2,91.27
+Post-Monsoon,1231,21.01,32.36,46.04,29.7,86.03
+Summer,2094,13.76,20.86,22.92,9.0,90.45
+Winter,2014,21.35,31.86,44.81,28.9,87.24

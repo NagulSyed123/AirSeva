@@ -1,0 +1,9 @@
+window,model,N,HR_Pos,r2,rmse,mae,skill_vs_ground_persist_pct,accuracy,hr_precision,hr_recall,pr_auc,sens_rec
+Test All 2025-2026 (CAMS Modeled),V3.3_CAMS_Specialist (93 feats w/ lag30),15429,449,0.5759,41.74,27.39,-30.48,81.31,44.37,62.36,0.5543,
+Test All 2025-2026 (CAMS Modeled),"V3.8.1_Ops_Clean (99 feats, 0 ERA5, live-parity)",15429,449,0.5974,40.67,26.05,-27.13,82.1,46.63,61.69,0.5667,86.86
+Sep-Nov 2026 (CAMS Modeled),V3.3_CAMS_Specialist (93 feats w/ lag30),1550,21,0.5453,33.6,23.82,-32.46,82.65,65.22,71.43,0.7625,
+Sep-Nov 2026 (CAMS Modeled),"V3.8.1_Ops_Clean (99 feats, 0 ERA5, live-parity)",1550,21,0.6,31.52,21.68,-24.25,83.87,78.95,71.43,0.7983,90.48
+"Oct 15 - Nov 8, 2026 Operational Panel",V3.3_CAMS_Specialist (93 feats w/ lag30),575,20,0.5487,43.98,32.65,-42.55,77.91,65.22,75.0,0.8059,
+"Oct 15 - Nov 8, 2026 Operational Panel","V3.8.1_Ops_Clean_Standalone (0 ERA5, CAMS+NWP+FIRMS)",575,20,0.6237,40.16,28.0,-30.18,80.35,78.95,75.0,0.8434,95.0
+"Oct 15 - Nov 8, 2026 Operational Panel",V3.8.1_Ops_Clean+FMI_SILAM_Hybrid,575,20,0.7176,34.79,24.77,-12.77,79.3,100.0,25.0,0.8393,
+"Oct 15 - Nov 8, 2026 Operational Panel",V3.8.1_Ops_RT_CPCB(<=22h)+CAMS+SILAM_Bridge,575,20,0.8456,25.72,16.33,16.61,80.52,100.0,60.0,0.8323,

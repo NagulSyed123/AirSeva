@@ -1,0 +1,61 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables, credentials & keys (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+.cdsapirc
+*.pem
+*.key
+*credentials*.json
+
+# Local runtime databases, WAL files & caches
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/*.sqlite*
+*.sqlite
+*.sqlite3
+data/ops_cache/
+*.log
+
+# Local machine LaunchAgent plist (use .plist.example instead)
+scripts/com.airseva.collector.plist
+
+# Large trained ML binaries (distributed via versioned GitHub Release + SHA-256)
+*.joblib
+*.pkl
+artifacts/v3_challenger/
+artifacts/v2_champion_backup/
+artifacts/v3_champion/*.joblib
+
+# Third-party raw/processed datasets & private research archive
+data/raw/
+data/processed/*.parquet
+data/processed/*.csv
+data/processed/_city_hourly_shards/
+data/xkdr_cache/
+data/wx_cache/
+data/silam_cache/
+data/firms_cache/
+experiments/
+AirSeva_Private_Research_Archive/
+
+# Build archives, scratch, IDE & OS metadata
+*.zip
+*.tar.gz
+catboost_info/
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,84 @@
+{
+  "silam_archive_summary": {
+    "earliest_target_date": "2026-09-08",
+    "latest_target_date": "2026-12-18",
+    "unique_target_dates": 102,
+    "rows": 2754,
+    "cities": 27,
+    "catalog_note": "THREDDS silam_glob_v6_1_sfc retains a rolling ~99-day run archive; collecting daily permanently preserves future CTM history."
+  },
+  "oct15_nov8_2026_ctm_holdout": {
+    "calibration_window": "2026-09-08 .. 2026-10-14 (N=841, HR=1)",
+    "test_window": "2026-10-15 .. 2026-11-08 (N=575, HR=20)",
+    "silam_standalone_r2": -1.3632,
+    "silam_standalone_rmse": 100.64,
+    "silam_standalone_pearson_r": 0.5499,
+    "v381_plus_silam_weights": [
+      0.9498,
+      0.0105
+    ],
+    "rt_hybrid_plus_silam_weights": [
+      0.947,
+      0.0
+    ],
+    "models": [
+      {
+        "model": "V3.8.1_2300_Clean",
+        "N": 575,
+        "HR_Pos": 20,
+        "r2": 0.8886,
+        "rmse": 21.85,
+        "mae": 13.44,
+        "pr_auc": 0.9283,
+        "prec_pct": 100.0,
+        "rec_pct": 60.0,
+        "TP": 12,
+        "FP": 0,
+        "FN": 8
+      },
+      {
+        "model": "V3.8.1_2300_Clean + SILAM_00Z_t1",
+        "N": 575,
+        "HR_Pos": 20,
+        "r2": 0.8826,
+        "rmse": 22.43,
+        "mae": 13.6,
+        "pr_auc": 0.9283,
+        "prec_pct": 100.0,
+        "rec_pct": 60.0,
+        "TP": 12,
+        "FP": 0,
+        "FN": 8
+      },
+      {
+        "model": "V3.9_RT_Snapshot_Hybrid",
+        "N": 575,
+        "HR_Pos": 20,
+        "r2": 0.8527,
+        "rmse": 25.13,
+        "mae": 16.35,
+        "pr_auc": 0.8858,
+        "prec_pct": 100.0,
+        "rec_pct": 60.0,
+        "TP": 12,
+        "FP": 0,
+        "FN": 8
+      },
+      {
+        "model": "V3.9_RT_Snapshot_Hybrid + SILAM_00Z_t1",
+        "N": 575,
+        "HR_Pos": 20,
+        "r2": 0.8547,
+        "rmse": 24.95,
+        "mae": 15.97,
+        "pr_auc": 0.8858,
+        "prec_pct": 100.0,
+        "rec_pct": 60.0,
+        "TP": 12,
+        "FP": 0,
+        "FN": 8
+      }
+    ]
+  },
+  "elapsed_sec": 355.0
+}

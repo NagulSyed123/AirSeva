@@ -1,0 +1,8 @@
+horizon_days,horizon,test_samples,conformal_cal_samples,direct_mae,direct_rmse,direct_r2,persistence_rmse,seasonal_baseline_rmse,val_skill_vs_persistence_pct,test_skill_vs_persistence_pct,test_skill_vs_seasonal_pct,conformal_80_coverage_pct,conformal_80_width_aqi,conformal_90_coverage_pct,conformal_90_width_aqi,validated_enabled,recursive_rmse
+1,Day +1,6038,2300,17.62,27.59,0.9095,36.92,92.84,25.23,25.28,70.28,80.18,53.05,90.53,75.45,True,27.59
+2,Day +2,5947,2249,29.45,44.75,0.7613,51.94,92.61,20.77,13.84,51.68,77.43,80.42,88.43,112.35,True,44.44
+3,Day +3,5892,2217,33.99,50.23,0.6975,59.3,92.38,21.62,15.29,45.63,77.68,95.02,87.78,123.01,True,53.31
+4,Day +4,5850,2189,37.78,54.76,0.6403,62.78,92.29,21.18,12.77,40.66,76.15,101.43,86.87,132.7,True,58.48
+5,Day +5,5814,2167,39.79,57.0,0.6123,63.88,92.23,20.49,10.78,38.2,76.06,106.83,86.98,139.35,True,60.7
+6,Day +6,5784,2142,40.76,58.11,0.6015,64.81,92.41,18.92,10.34,37.12,74.6,105.45,86.88,141.25,True,61.36
+7,Day +7,5759,2124,41.87,59.13,0.5875,65.76,92.59,15.99,10.08,36.13,73.55,107.66,85.87,139.43,True,62.4

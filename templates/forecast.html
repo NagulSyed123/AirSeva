@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Dedicated AQI Forecast &amp; Predictive Health Advisory{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/interactive_enhancements.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/health_360.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/weather_intel.css') }}">
+{% endblock %}
+
+{% block content %}
+<script type="application/json" id="locationsData" nonce="{{ csp_nonce }}">{{ locations | tojson }}</script>
+
+<section class="hero-strip fc-hero-compact">
+  <div class="fc-hero-top">
+    <div>
+      <span class="eyebrow">AirSeva V3.12 &bull; Canonical Unified Forecast</span>
+      <h1 id="main-content" tabindex="-1">Air Quality Forecast</h1>
+      <p class="hero-desc">
+        Current reference vs tomorrow (+1d) validated ML forecast, integrated Layer 2 advisory, and independent weather.
+      </p>
+    </div>
+    <div class="p9-btn-row">
+      <a id="fc-report-print" href="/report/print?city=Delhi" target="_blank" rel="noopener" class="btn btn-secondary toolbar-btn">Print / PDF Report</a>
+      <a id="fc-report-csv" href="/api/report/export.csv?city=Delhi" download class="btn btn-secondary toolbar-btn">Export CSV</a>
+    </div>
+  </div>
+  <div class="fc-controls-row" role="search" aria-label="Forecast location, mode, and activity controls">
+    <div class="field-group">
+      <label for="fc-state">State / UT</label>
+      <select id="fc-state"></select>
+    </div>
+    <div class="field-group">
+      <label for="fc-city">City</label>
+      <select id="fc-city"></select>
+    </div>
+    <div class="field-group">
+      <label for="fc-mode">Data Mode</label>
+      <select id="fc-mode">
+        <option value="live" selected>Live Operational</option>
+        <option value="replay">Historical Ground Replay</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="fc-activity">Activity</label>
+      <select id="fc-activity">
+        {% for key, a in activities.items() %}
+        <option value="{{ key }}"{% if key == 'walking' %} selected{% endif %}>{{ a.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="fc-duration">Duration (min)</label>
+      <input type="number" id="fc-duration" value="30" min="5" max="720" step="5">
+    </div>
+    <button type="button" id="fc-search-btn" class="btn btn-primary as-loc-search-btn">Search</button>
+    <div class="field-group visually-hidden" aria-hidden="true">
+      <label for="fc-profile">Profile (Synced)</label>
+      <select id="fc-profile" tabindex="-1">
+        {% for key, p in health_profiles.items() %}
+        <option value="{{ key }}">{{ p.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <!-- Multi-select health profiles (includes No Known Condition, Not Sure & Other Health Condition link) -->
+  <div class="hi-inline-multi" id="fc-multi-profiles" data-multi-profile-widget data-sync-select="fc-profile" data-status-id="fc-multi-status">
+    <div class="hi-inline-multi-grid">
+      <label class="hi-prof-chip is-special">
+        <input type="checkbox" value="no_known_condition" data-label="No Known Condition">
+        <span>No Known Condition</span>
+      </label>
+      <label class="hi-prof-chip is-special">
+        <input type="checkbox" value="not_sure" data-label="Not Sure">
+        <span>Not Sure</span>
+      </label>
+      {% for key, p in health_profiles.items() %}
+      {% if key != 'healthy_adult' %}
+      <label class="hi-prof-chip">
+        <input type="checkbox" value="{{ key }}" data-label="{{ p.label }}">
+        <span>{{ p.label }}</span>
+      </label>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="p9-btn-row">
+      <span class="hi-inline-status" id="fc-multi-status">Baseline: general adult.</span>
+      <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">Other Health Condition Search &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Explicit Requested vs Effective Mode Banner (Never Mislabels Replay as Live) -->
+<div class="hi-note-box is-multi" id="fc-mode-banner" role="status" aria-live="polite">
+  Loading telemetry mode verification…
+</div>
+
+<!-- Today vs Tomorrow Side-by-Side Bento -->
+<section class="fc-pair-grid fc-pair-compact" aria-label="Today reference versus tomorrow forecast">
+  <article class="bento-aqi-card" id="fc-today-card" data-aqi-tone="na">
+    <div class="card-header">
+      <div>
+        <span class="eyebrow" id="fc-today-kicker">Current Reference</span>
+        <h2 id="fc-today-city">Delhi &rarr; Delhi</h2>
+      </div>
+      <span class="tag-pill" id="fc-obs-provenance">--</span>
+    </div>
+    <div class="fc-big-aqi" id="fc-today-aqi">--</div>
+    <div class="bento-delta-inline">
+      <strong id="fc-today-cat">Loading…</strong>
+      <span class="muted-note" id="fc-today-dom">Dominant: --</span>
+    </div>
+    <small class="muted-note" id="fc-today-meta">Cutoff: --</small>
+    <div class="fc-rec-strip tone-grey" id="fc-today-rec-box" role="status" aria-live="polite">
+      <strong id="fc-today-rec-label">Evaluating current recommendation…</strong>
+      <small id="fc-today-rec-why"></small>
+    </div>
+  </article>
+
+  <article class="bento-fcst-card">
+    <div class="card-header">
+      <div>
+        <span class="eyebrow" id="fc-pred-kicker">Tomorrow Forecast (+1d Validated)</span>
+        <h2 id="fc-target-lbl">Target: --</h2>
+      </div>
+      <span class="tag-pill" id="fc-model-pill">--</span>
+    </div>
+    <div class="fc-big-aqi" id="fc-pred-aqi">--</div>
+    <div class="bento-delta-inline">
+      <strong id="fc-pred-cat">Loading…</strong>
+      <span class="muted-note" id="fc-delta-lbl">Δ --</span>
+    </div>
+    <small class="muted-note" id="fc-pred-interval">Interval: --</small>
+    <div class="range-bar-wrap" id="fc-range-bar" aria-label="Forecast conformal uncertainty interval"></div>
+    <div class="fc-rec-strip tone-grey" id="fc-pred-rec-box" role="status" aria-live="polite">
+      <strong id="fc-pred-rec-label">Evaluating tomorrow recommendation…</strong>
+      <small id="fc-pred-rec-why"></small>
+    </div>
+  </article>
+</section>
+
+<!-- Prominent Predictive Health Advisory (Canonical Layer 2 Engine — Visible Immediately!) -->
+<section class="card fc-adv-compact" id="fc-advisory-section" aria-label="Predictive outdoor activity health advisory">
+  <div class="hi-verdict-box tone-grey" id="fc-adv-box">
+    <div class="hi-matrix-head">
+      <div>
+        <span class="eyebrow">Should You Go Outdoors? &bull; Canonical Layer 2 Advisory</span>
+        <h2 id="fc-adv-label">Evaluating recommendation…</h2>
+      </div>
+      <div class="p9-btn-row">
+        <span class="tag-pill" id="fc-adv-driver">Driver: --</span>
+        <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">View Detailed Health Advisory &rarr;</a>
+      </div>
+    </div>
+    <p id="fc-adv-why" class="muted-note">Loading personalized outdoor guidance from the shared AirSeva health engine…</p>
+    <div class="hi-drivers-box" aria-label="Separated pollution, weather, and health vulnerability reasons">
+      <div class="hi-driver-col">
+        <strong>Pollution Reasons</strong>
+        <ul id="fc-adv-poll" class="bullet-list compact"></ul>
+      </div>
+      <div class="hi-driver-col">
+        <strong>Weather Hazards</strong>
+        <ul id="fc-adv-wx" class="bullet-list compact"></ul>
+      </div>
+      <div class="hi-driver-col">
+        <strong>Health &amp; Body Systems</strong>
+        <ul id="fc-adv-vuln" class="bullet-list compact"></ul>
+      </div>
+    </div>
+    <div class="hi-two-col">
+      <div>
+        <h3 class="subsec-title">Key Precautions</h3>
+        <ul id="fc-adv-prec" class="bullet-list compact"></ul>
+      </div>
+      <div>
+        <h3 class="subsec-title">Confirmed Pollutants &amp; Affected Systems</h3>
+        <p class="muted-note" id="fc-adv-systems">--</p>
+        <small class="muted-note" id="fc-adv-unc">--</small>
+      </div>
+    </div>
+    <details class="explain-details" id="fc-adv-details">
+      <summary>Detailed Health Explanations, Scientific References &amp; Safety Escalation (112 / 108 / 102)</summary>
+      <div class="hi-two-col">
+        <div>
+          <h4>Short-Term Potential Effects</h4>
+          <ul id="fc-adv-short" class="bullet-list compact"></ul>
+        </div>
+        <div>
+          <h4>Long-Term Population Associations (Multi-Year Only)</h4>
+          <ul id="fc-adv-long" class="bullet-list compact"></ul>
+        </div>
+      </div>
+      <p class="non-clinical-note" id="fc-adv-disclaimer">Non-clinical educational guidance grounded in CPCB, WHO (2021), IARC Vol. 109, and US EPA. AirSeva does not diagnose disease or guarantee safety. Emergency warning signs (severe breathlessness or chest pain): call 112 or 108 immediately regardless of AQI (maternal ambulance: 102).</p>
+    </details>
+  </div>
+</section>
+
+<!-- Weather Intelligence (Independent Async Panel) + Modeled Hourly Time Windows -->
+<section class="bento-mid-grid">
+  <article class="wx-card" aria-label="Independent verified weather intelligence">
+    <div class="card-header">
+      <h2>Weather Intelligence</h2>
+      <div class="p9-btn-row">
+        <span class="tag-pill" id="fc-wx-freshness">Loading…</span>
+        <button type="button" id="fc-wx-retry" class="pb-btn" hidden>Retry</button>
+      </div>
+    </div>
+    <div class="wx-cond-hero">
+      <div class="wx-cond-left">
+        <div class="wx-icon-box" id="fc-wx-icon" aria-hidden="true"></div>
+        <div>
+          <span class="wx-cond-title" id="fc-wx-cond">Loading weather…</span>
+          <span class="wx-cond-sub" id="fc-wx-sub">Fetching independently without blocking AQI forecast…</span>
+        </div>
+      </div>
+      <span class="wx-daynight-pill" id="fc-wx-daynight">—</span>
+    </div>
+    <div class="wx-grid">
+      <div class="wx-tile"><span class="wx-label">Temperature</span><strong class="wx-val" id="fc-wx-temp">—</strong><small class="wx-sub-val" id="fc-wx-temp-sub"></small></div>
+      <div class="wx-tile"><span class="wx-label">Humidity</span><strong class="wx-val" id="fc-wx-rh">—</strong></div>
+      <div class="wx-tile"><span class="wx-label">Wind</span><strong class="wx-val" id="fc-wx-wind">—</strong><small class="wx-sub-val" id="fc-wx-wind-sub"></small></div>
+      <div class="wx-tile"><span class="wx-label">Pressure</span><strong class="wx-val" id="fc-wx-press">—</strong></div>
+      <div class="wx-tile"><span class="wx-label">Rainfall (Obs)</span><strong class="wx-val" id="fc-wx-precip">—</strong><small class="wx-sub-val" id="fc-wx-prob"></small></div>
+      <div class="wx-tile"><span class="wx-label">Visibility</span><strong class="wx-val" id="fc-wx-vis">—</strong></div>
+      <div class="wx-tile"><span class="wx-label">Boundary Layer</span><strong class="wx-val" id="fc-wx-blh">—</strong></div>
+      <div class="wx-tile"><span class="wx-label">Hazards</span><strong class="wx-val" id="fc-wx-haz">—</strong></div>
+    </div>
+    <div class="wx-tmr-box">
+      <div class="wx-tmr-head">
+        <strong id="fc-wx-tmr-title">Tomorrow Weather Forecast</strong>
+        <span class="tag-pill fcst" id="fc-wx-tmr-badge">Loading…</span>
+      </div>
+      <div class="wx-tmr-metrics" id="fc-wx-tmr-metrics">Fetching daily forecast separately…</div>
+    </div>
+    <small class="muted-note" id="fc-wx-note">Missing weather metrics are shown as — (never invented).</small>
+  </article>
+
+  <article class="card" aria-label="Modeled hourly lower-risk outdoor time windows">
+    <h2>Lower-Risk Time Windows (Modeled Hourly CAMS Proxy)</h2>
+    <p class="muted-note" id="fc-hr-note">Checking hourly CAMS forecasts…</p>
+    <div id="fc-hr-wrap"></div>
+  </article>
+</section>
+
+<!-- Trend Chart: Recent History + Validated +1d + Unvalidated Heuristic +2..+7d -->
+<section class="card" aria-label="Historical, validated forecast, and heuristic outlook trend">
+  <div class="card-header">
+    <div>
+      <h2>Observed, Validated (+1d) &amp; Heuristic Outlook (+2..+7d)</h2>
+      <p class="muted-note">Only Day +1 is a validated ML forecast. Days +2..+7 are explicitly dashed heuristic persistence decay outlooks.</p>
+    </div>
+    <span class="tag-pill" id="fc-rec-pill">--</span>
+  </div>
+  <div class="svg-chart-box" id="fc-trend-svg"></div>
+  <p class="muted-note" id="fc-trend-note" aria-live="polite">Loading forecast trend…</p>
+</section>
+
+<!-- 3 Distinct Forecast Issuance Windows (Never Mislabeled) -->
+<section class="card" aria-label="Forecast issuance windows feature parity">
+  <div class="card-header">
+    <div>
+      <h2>Three Distinct Forecasting Windows</h2>
+      <p class="muted-note">Morning and midday models require continuous multi-station hourly features unavailable from single live snapshots.</p>
+    </div>
+  </div>
+  <div class="rel-src-grid" id="fc-windows-grid"></div>
+</section>
+
+<!-- Pollutant-Specific Insights & Immutable Revision History -->
+<section class="card" aria-label="Pollutant-specific forecast provenance">
+  <h2>Pollutant-Specific Insights</h2>
+  <div class="an-table-wrap">
+    <table class="data-table">
+      <thead><tr><th scope="col">Pollutant</th><th scope="col">Observed</th><th scope="col">Tomorrow Est.</th><th scope="col">Sub-Index</th><th scope="col">Forecast Status</th><th scope="col">Health Note</th></tr></thead>
+      <tbody id="fc-pol-tbody"><tr><td colspan="6" class="muted-note">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" aria-label="Immutable forecast revision history">
+  <h2>Immutable Forecast Revision History</h2>
+  <p class="muted-note">Append-only issuance log — original predictions are never overwritten by later updates or actual observations.</p>
+  <div class="an-table-wrap">
+    <table class="data-table">
+      <thead><tr><th scope="col">Issued (IST)</th><th scope="col">Target</th><th scope="col">Model</th><th scope="col">Predicted (80% Band)</th><th scope="col">Actual / Error</th><th scope="col">Source</th></tr></thead>
+      <tbody id="fc-rev-tbody"><tr><td colspan="6" class="muted-note">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/multi_profile_sync.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/forecast_page.js') }}" defer></script>
+{% endblock %}

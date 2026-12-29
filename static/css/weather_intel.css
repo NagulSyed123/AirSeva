@@ -1,0 +1,133 @@
+/* AirSeva — Verified Weather Intelligence, Tomorrow Forecast & Provenance Styles (Strict CSP) */
+
+.wx-cond-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.78rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+}
+.wx-cond-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.wx-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.wx-icon-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.wx-cond-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+}
+.wx-cond-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  display: block;
+}
+.wx-daynight-pill {
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface);
+}
+.wx-tmr-box {
+  margin-top: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  background: var(--surface-alt);
+  display: grid;
+  gap: 0.34rem;
+}
+.wx-tmr-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+}
+.wx-tmr-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.wx-sub-details {
+  margin-top: 0.48rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.42rem;
+  font-size: 0.77rem;
+}
+.wx-sub-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+.wx-rel-list {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.wx-rel-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.44rem 0.6rem;
+  background: var(--surface);
+  display: grid;
+  gap: 0.14rem;
+}
+.wx-rel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+}
+.wx-prov-dl {
+  display: grid;
+  gap: 0.24rem;
+  margin: 0.42rem 0 0;
+  font-size: 0.73rem;
+}
+.wx-prov-dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.18rem;
+}
+.wx-prov-dl dt { color: var(--muted); }
+.wx-prov-dl dd { margin: 0; text-align: right; color: var(--text); }
+.wx-sub-val {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 0.1rem;
+}

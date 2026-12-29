@@ -1,0 +1,101 @@
+name: AirSeva CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "20"
+
+      - name: Install runtime, test & audit dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt pip-audit
+
+      - name: Compile Python modules & check JS syntax
+        run: |
+          python -m compileall -q app.py config.py src scripts tests
+          for f in static/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Static security, secret, path & CSP checks
+        run: |
+          test -f .dockerignore
+          test -f .env.example
+          ! test -f .env
+          ! test -f database/airseva.db
+          python - <<'PY'
+          import pathlib, re, sys
+          bad = []
+          for p in pathlib.Path("templates").glob("*.html"):
+              if 'style="' in p.read_text(encoding="utf-8"):
+                  bad.append(f"inline style in {p}")
+          for p in pathlib.Path("static/js").glob("*.js"):
+              txt = re.sub(r"/\*[\s\S]*?\*/", "", p.read_text(encoding="utf-8"))
+              if ".style." in txt or ".innerHTML" in txt:
+                  bad.append(f"CSP sink in {p}")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print("Security/CSP static checks passed.")
+          PY
+
+      - name: Dependency vulnerability scan (pip-audit)
+        # CVE-2026-137940 affects transitive pillow 13.0.0 (matplotlib->catboost); no upstream fix released yet and unused ImageMath API.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
+
+      - name: Download & verify frozen model artifacts (Release asset or AIRSEVA_MODELS_URL)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRSEVA_MODELS_URL: ${{ vars.AIRSEVA_MODELS_URL }}
+          AIRSEVA_MODELS_TAG: ${{ vars.AIRSEVA_MODELS_TAG || 'v3.12.0-models' }}
+        run: |
+          mkdir -p /tmp/airseva_models
+          if [ -n "${AIRSEVA_MODELS_URL:-}" ]; then
+            curl -fSL "$AIRSEVA_MODELS_URL" -o /tmp/AirSeva_Model_Artifacts.zip
+          elif gh release view "$AIRSEVA_MODELS_TAG" >/dev/null 2>&1; then
+            gh release download "$AIRSEVA_MODELS_TAG" --pattern "AirSeva_Model_Artifacts.zip" --dir /tmp
+          else
+            echo "::notice::No model release asset configured; skipping model-dependent pytest checks."
+            exit 0
+          fi
+          unzip -q -o /tmp/AirSeva_Model_Artifacts.zip -d /tmp/airseva_models
+          if [ -d /tmp/airseva_models/AirSeva ]; then
+            cp -R /tmp/airseva_models/AirSeva/. .
+          else
+            cp -R /tmp/airseva_models/. .
+          fi
+          python scripts/verify_models.py
+
+      - name: Run automated pytest suite
+        env:
+          AIRSEVA_AUTO_MORNING_SCHEDULER: "false"
+        run: |
+          if python scripts/verify_models.py >/dev/null 2>&1; then
+            echo "All 8 frozen model bundles verified — running CI-compatible pytest suite (excludes local-only third-party raw dataset & pre-populated DB archive tests)."
+            pytest tests -v \
+              --ignore=tests/test_airseva.py \
+              -k "not test_playback_dates_and_frame_no_interpolation and not test_stations_endpoint_readonly_and_resolution_honesty"
+          else
+            echo "Running syntax-level checks only (model binaries not attached)."
+            pytest tests/test_prospective_e1_v381.py -v -k "not test_prospective_api_and_protocol_routes"
+          fi

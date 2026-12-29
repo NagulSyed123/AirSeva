@@ -1,0 +1,4630 @@
+{
+  "Ahmedabad": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 98.0,
+        "AQI_lag_1": 74.0,
+        "AQI_lag_2": 82.0,
+        "AQI_lag_3": 92.0,
+        "AQI_lag_7": 85.0,
+        "PM2.5": 40.02,
+        "PM25_lag_1": 29.75,
+        "PM25_lag_2": 31.57,
+        "PM25_lag_7": 22.2,
+        "PM10": 121.1,
+        "NO2": 58.92,
+        "CO": 0.73,
+        "SO2": 16.39,
+        "O3": 41.64,
+        "PM_Ratio": 0.33,
+        "Combustion_Proxy": 76.04,
+        "AQI_roll_3D": 82.667,
+        "AQI_roll_7D": 87.429,
+        "PM25_roll_3D": 41.147,
+        "PM25_roll_7D": 34.996,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 36.8,
+        "temperature_2m_min": 28.6,
+        "temperature_2m_mean": 31.6,
+        "relative_humidity_2m_mean": 67.0,
+        "dew_point_2m_mean": 24.5,
+        "surface_pressure_mean": 995.4,
+        "precipitation_sum": 1.5,
+        "rain_sum": 1.5,
+        "wind_speed_10m_max": 12.8,
+        "wind_speed_10m_mean": 6.3,
+        "wind_gusts_10m_max": 26.3,
+        "shortwave_radiation_sum": 17.18,
+        "temp_diurnal_range": 8.2,
+        "dewpoint_depression": 7.1,
+        "wind_dir_sin": -0.342,
+        "wind_dir_cos": -0.94,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": -4.0,
+        "temp_diff_1d": -1.4,
+        "rain_3d_sum": 3.8,
+        "wind_3d_mean": 10.2
+      },
+      "history": [
+        {
+          "date": "2020-06-23",
+          "aqi": 85.0,
+          "pm25": 22.2
+        },
+        {
+          "date": "2020-06-24",
+          "aqi": 91.0,
+          "pm25": 30.3
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 93.0,
+          "pm25": 36.5
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 92.0,
+          "pm25": 62.1
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 82.0,
+          "pm25": 31.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 74.0,
+          "pm25": 29.8
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 98.0,
+          "pm25": 40.0
+        }
+      ]
+    },
+    "peak": {
+      "date": "2015-02-13",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 288.0,
+        "AQI_lag_2": 388.0,
+        "AQI_lag_3": 256.0,
+        "AQI_lag_7": 190.0,
+        "PM2.5": 103.36,
+        "PM25_lag_1": 65.04,
+        "PM25_lag_2": 66.52,
+        "PM25_lag_7": 79.29,
+        "PM10": null,
+        "NO2": 39.56,
+        "CO": 18.18,
+        "SO2": 80.43,
+        "O3": 40.11,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 138.17,
+        "AQI_roll_3D": 310.667,
+        "AQI_roll_7D": 298.429,
+        "PM25_roll_3D": 78.983,
+        "PM25_roll_7D": 84.736,
+        "Month_Sin": 0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": -0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 30.4,
+        "temperature_2m_min": 14.8,
+        "temperature_2m_mean": 22.2,
+        "relative_humidity_2m_mean": 36.0,
+        "dew_point_2m_mean": 5.6,
+        "surface_pressure_mean": 1007.6,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 10.6,
+        "wind_speed_10m_mean": 6.5,
+        "wind_gusts_10m_max": 22.0,
+        "shortwave_radiation_sum": 20.7,
+        "temp_diurnal_range": 15.6,
+        "dewpoint_depression": 16.6,
+        "wind_dir_sin": 0.574,
+        "wind_dir_cos": 0.819,
+        "pressure_diff_1d": -0.7,
+        "wind_diff_1d": -2.8,
+        "temp_diff_1d": 0.0,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 8.033
+      },
+      "history": [
+        {
+          "date": "2015-02-07",
+          "aqi": 247.0,
+          "pm25": 88.7
+        },
+        {
+          "date": "2015-02-08",
+          "aqi": 379.0,
+          "pm25": 74.3
+        },
+        {
+          "date": "2015-02-09",
+          "aqi": 341.0,
+          "pm25": 113.9
+        },
+        {
+          "date": "2015-02-10",
+          "aqi": 256.0,
+          "pm25": 105.4
+        },
+        {
+          "date": "2015-02-11",
+          "aqi": 388.0,
+          "pm25": 66.5
+        },
+        {
+          "date": "2015-02-12",
+          "aqi": 288.0,
+          "pm25": 65.0
+        },
+        {
+          "date": "2015-02-13",
+          "aqi": 500.0,
+          "pm25": 103.4
+        }
+      ]
+    }
+  },
+  "Aizawl": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 20.0,
+        "AQI_lag_1": 20.0,
+        "AQI_lag_2": 19.0,
+        "AQI_lag_3": 19.0,
+        "AQI_lag_7": 20.0,
+        "PM2.5": 1.89,
+        "PM25_lag_1": 0.28,
+        "PM25_lag_2": 0.24,
+        "PM25_lag_7": 2.76,
+        "PM10": 9.27,
+        "NO2": 0.1,
+        "CO": 0.11,
+        "SO2": 2.23,
+        "O3": 1.16,
+        "PM_Ratio": 0.204,
+        "Combustion_Proxy": 2.44,
+        "AQI_roll_3D": 19.333,
+        "AQI_roll_7D": 22.429,
+        "PM25_roll_3D": 0.227,
+        "PM25_roll_7D": 3.061,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 26.3,
+        "temperature_2m_min": 18.3,
+        "temperature_2m_mean": 22.0,
+        "relative_humidity_2m_mean": 83.0,
+        "dew_point_2m_mean": 18.8,
+        "surface_pressure_mean": 888.6,
+        "precipitation_sum": 2.8,
+        "rain_sum": 2.8,
+        "wind_speed_10m_max": 9.2,
+        "wind_speed_10m_mean": 5.0,
+        "wind_gusts_10m_max": 28.8,
+        "shortwave_radiation_sum": 19.56,
+        "temp_diurnal_range": 8.0,
+        "dewpoint_depression": 3.2,
+        "wind_dir_sin": -0.656,
+        "wind_dir_cos": -0.755,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": -0.2,
+        "temp_diff_1d": 0.3,
+        "rain_3d_sum": 23.2,
+        "wind_3d_mean": 5.2
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 25.0,
+          "pm25": 8.6
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 33.0,
+          "pm25": 8.0
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 21.0,
+          "pm25": 1.4
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 19.0,
+          "pm25": 0.2
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 19.0,
+          "pm25": 0.2
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 20.0,
+          "pm25": 0.3
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 20.0,
+          "pm25": 1.9
+        }
+      ]
+    },
+    "peak": {
+      "date": "2020-03-25",
+      "features": {
+        "AQI": 92.0,
+        "AQI_lag_1": 66.0,
+        "AQI_lag_2": 53.0,
+        "AQI_lag_3": 71.0,
+        "AQI_lag_7": 51.0,
+        "PM2.5": 53.64,
+        "PM25_lag_1": 47.34,
+        "PM25_lag_2": 35.34,
+        "PM25_lag_7": 31.76,
+        "PM10": 62.86,
+        "NO2": 0.17,
+        "CO": 0.44,
+        "SO2": 6.75,
+        "O3": 6.44,
+        "PM_Ratio": 0.853,
+        "Combustion_Proxy": 7.36,
+        "AQI_roll_3D": 63.333,
+        "AQI_roll_7D": 63.286,
+        "PM25_roll_3D": 38.64,
+        "PM25_roll_7D": 39.747,
+        "Month_Sin": 1.0,
+        "Month_Cos": 0.0,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 27.4,
+        "temperature_2m_min": 8.6,
+        "temperature_2m_mean": 18.0,
+        "relative_humidity_2m_mean": 59.0,
+        "dew_point_2m_mean": 8.4,
+        "surface_pressure_mean": 890.7,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 8.8,
+        "wind_speed_10m_mean": 4.3,
+        "wind_gusts_10m_max": 29.5,
+        "shortwave_radiation_sum": 21.97,
+        "temp_diurnal_range": 18.8,
+        "dewpoint_depression": 9.6,
+        "wind_dir_sin": -0.961,
+        "wind_dir_cos": 0.276,
+        "pressure_diff_1d": -1.1,
+        "wind_diff_1d": 0.3,
+        "temp_diff_1d": 1.0,
+        "rain_3d_sum": 0.2,
+        "wind_3d_mean": 4.167
+      },
+      "history": [
+        {
+          "date": "2020-03-19",
+          "aqi": 63.0,
+          "pm25": 43.8
+        },
+        {
+          "date": "2020-03-20",
+          "aqi": 69.0,
+          "pm25": 35.5
+        },
+        {
+          "date": "2020-03-21",
+          "aqi": 70.0,
+          "pm25": 51.3
+        },
+        {
+          "date": "2020-03-22",
+          "aqi": 71.0,
+          "pm25": 33.2
+        },
+        {
+          "date": "2020-03-23",
+          "aqi": 53.0,
+          "pm25": 35.3
+        },
+        {
+          "date": "2020-03-24",
+          "aqi": 66.0,
+          "pm25": 47.3
+        },
+        {
+          "date": "2020-03-25",
+          "aqi": 92.0,
+          "pm25": 53.6
+        }
+      ]
+    }
+  },
+  "Amaravati": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 61.0,
+        "AQI_lag_1": 56.0,
+        "AQI_lag_2": 49.0,
+        "AQI_lag_3": 42.0,
+        "AQI_lag_7": 55.0,
+        "PM2.5": 21.34,
+        "PM25_lag_1": 20.96,
+        "PM25_lag_2": 16.65,
+        "PM25_lag_7": 15.48,
+        "PM10": 35.16,
+        "NO2": 10.69,
+        "CO": 0.66,
+        "SO2": 14.58,
+        "O3": 45.32,
+        "PM_Ratio": 0.607,
+        "Combustion_Proxy": 25.93,
+        "AQI_roll_3D": 49.0,
+        "AQI_roll_7D": 48.714,
+        "PM25_roll_3D": 17.37,
+        "PM25_roll_7D": 16.231,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 33.0,
+        "temperature_2m_min": 25.5,
+        "temperature_2m_mean": 29.1,
+        "relative_humidity_2m_mean": 81.0,
+        "dew_point_2m_mean": 25.3,
+        "surface_pressure_mean": 1000.6,
+        "precipitation_sum": 3.1,
+        "rain_sum": 3.1,
+        "wind_speed_10m_max": 9.4,
+        "wind_speed_10m_mean": 5.7,
+        "wind_gusts_10m_max": 23.0,
+        "shortwave_radiation_sum": 16.11,
+        "temp_diurnal_range": 7.5,
+        "dewpoint_depression": 3.8,
+        "wind_dir_sin": 0.292,
+        "wind_dir_cos": -0.956,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": 0.8,
+        "temp_diff_1d": -0.6,
+        "rain_3d_sum": 31.5,
+        "wind_3d_mean": 5.1
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 52.0,
+          "pm25": 14.9
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 50.0,
+          "pm25": 20.7
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 37.0,
+          "pm25": 10.4
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 42.0,
+          "pm25": 14.5
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 49.0,
+          "pm25": 16.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 56.0,
+          "pm25": 21.0
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 61.0,
+          "pm25": 21.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-01-04",
+      "features": {
+        "AQI": 312.0,
+        "AQI_lag_1": 304.0,
+        "AQI_lag_2": 210.0,
+        "AQI_lag_3": 183.0,
+        "AQI_lag_7": 119.0,
+        "PM2.5": 126.47,
+        "PM25_lag_1": 139.38,
+        "PM25_lag_2": 109.97,
+        "PM25_lag_7": 73.19,
+        "PM10": 187.83,
+        "NO2": 106.1,
+        "CO": 1.43,
+        "SO2": 15.29,
+        "O3": 26.24,
+        "PM_Ratio": 0.673,
+        "Combustion_Proxy": 122.82,
+        "AQI_roll_3D": 232.333,
+        "AQI_roll_7D": 194.571,
+        "PM25_roll_3D": 110.84,
+        "PM25_roll_7D": 94.673,
+        "Month_Sin": 0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": -0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 30.6,
+        "temperature_2m_min": 17.6,
+        "temperature_2m_mean": 23.3,
+        "relative_humidity_2m_mean": 69.0,
+        "dew_point_2m_mean": 16.2,
+        "surface_pressure_mean": 1015.4,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 12.3,
+        "wind_speed_10m_mean": 7.8,
+        "wind_gusts_10m_max": 26.3,
+        "shortwave_radiation_sum": 18.48,
+        "temp_diurnal_range": 13.0,
+        "dewpoint_depression": 7.1,
+        "wind_dir_sin": 0.951,
+        "wind_dir_cos": -0.309,
+        "pressure_diff_1d": -0.6,
+        "wind_diff_1d": 3.3,
+        "temp_diff_1d": 0.6,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 5.767
+      },
+      "history": [
+        {
+          "date": "2018-12-25",
+          "aqi": 221.0,
+          "pm25": 92.7
+        },
+        {
+          "date": "2018-12-29",
+          "aqi": 153.0,
+          "pm25": 82.5
+        },
+        {
+          "date": "2018-12-30",
+          "aqi": 202.0,
+          "pm25": 95.2
+        },
+        {
+          "date": "2018-12-31",
+          "aqi": 191.0,
+          "pm25": 79.3
+        },
+        {
+          "date": "2019-01-01",
+          "aqi": 183.0,
+          "pm25": 83.2
+        },
+        {
+          "date": "2019-01-02",
+          "aqi": 210.0,
+          "pm25": 110.0
+        },
+        {
+          "date": "2019-01-04",
+          "aqi": 312.0,
+          "pm25": 126.5
+        }
+      ]
+    }
+  },
+  "Amritsar": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 66.0,
+        "AQI_lag_1": 49.0,
+        "AQI_lag_2": 85.0,
+        "AQI_lag_3": 74.0,
+        "AQI_lag_7": 125.0,
+        "PM2.5": 41.64,
+        "PM25_lag_1": 26.77,
+        "PM25_lag_2": 45.24,
+        "PM25_lag_7": 68.81,
+        "PM10": 76.49,
+        "NO2": 15.97,
+        "CO": 0.69,
+        "SO2": 4.67,
+        "O3": 16.48,
+        "PM_Ratio": 0.544,
+        "Combustion_Proxy": 21.33,
+        "AQI_roll_3D": 69.333,
+        "AQI_roll_7D": 86.429,
+        "PM25_roll_3D": 41.037,
+        "PM25_roll_7D": 40.031,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 37.0,
+        "temperature_2m_min": 28.2,
+        "temperature_2m_mean": 31.8,
+        "relative_humidity_2m_mean": 68.0,
+        "dew_point_2m_mean": 24.9,
+        "surface_pressure_mean": 973.2,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 14.9,
+        "wind_speed_10m_mean": 6.7,
+        "wind_gusts_10m_max": 30.6,
+        "shortwave_radiation_sum": 22.62,
+        "temp_diurnal_range": 8.8,
+        "dewpoint_depression": 6.9,
+        "wind_dir_sin": 0.848,
+        "wind_dir_cos": -0.53,
+        "pressure_diff_1d": 1.5,
+        "wind_diff_1d": -0.5,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 14.0,
+        "wind_3d_mean": 6.8
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 130.0,
+          "pm25": 23.8
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 59.0,
+          "pm25": 31.7
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 83.0,
+          "pm25": 32.9
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 74.0,
+          "pm25": 51.1
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 85.0,
+          "pm25": 45.2
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 49.0,
+          "pm25": 26.8
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 66.0,
+          "pm25": 41.6
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-06-15",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 500.0,
+        "AQI_lag_2": 221.0,
+        "AQI_lag_3": null,
+        "AQI_lag_7": 148.0,
+        "PM2.5": 262.84,
+        "PM25_lag_1": 194.84,
+        "PM25_lag_2": 83.88,
+        "PM25_lag_7": 54.7,
+        "PM10": 802.87,
+        "NO2": 14.54,
+        "CO": null,
+        "SO2": 5.26,
+        "O3": 31.27,
+        "PM_Ratio": 0.327,
+        "Combustion_Proxy": 19.8,
+        "AQI_roll_3D": 360.5,
+        "AQI_roll_7D": 210.833,
+        "PM25_roll_3D": 139.36,
+        "PM25_roll_7D": 77.543,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": -0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 40.0,
+        "temperature_2m_min": 27.8,
+        "temperature_2m_mean": 33.7,
+        "relative_humidity_2m_mean": 50.0,
+        "dew_point_2m_mean": 20.9,
+        "surface_pressure_mean": 966.7,
+        "precipitation_sum": 1.7,
+        "rain_sum": 1.7,
+        "wind_speed_10m_max": 19.6,
+        "wind_speed_10m_mean": 8.5,
+        "wind_gusts_10m_max": 43.6,
+        "shortwave_radiation_sum": 23.49,
+        "temp_diurnal_range": 12.2,
+        "dewpoint_depression": 12.8,
+        "wind_dir_sin": 0.052,
+        "wind_dir_cos": -0.999,
+        "pressure_diff_1d": 2.3,
+        "wind_diff_1d": 0.1,
+        "temp_diff_1d": -1.9,
+        "rain_3d_sum": 1.7,
+        "wind_3d_mean": 8.067
+      },
+      "history": [
+        {
+          "date": "2018-06-02",
+          "aqi": 200.0,
+          "pm25": 48.7
+        },
+        {
+          "date": "2018-06-03",
+          "aqi": 164.0,
+          "pm25": 67.2
+        },
+        {
+          "date": "2018-06-04",
+          "aqi": 174.0,
+          "pm25": 61.8
+        },
+        {
+          "date": "2018-06-05",
+          "aqi": 164.0,
+          "pm25": 59.2
+        },
+        {
+          "date": "2018-06-09",
+          "aqi": 133.0,
+          "pm25": 29.9
+        },
+        {
+          "date": "2018-06-10",
+          "aqi": 128.0,
+          "pm25": 50.2
+        },
+        {
+          "date": "2018-06-15",
+          "aqi": 500.0,
+          "pm25": 262.8
+        }
+      ]
+    }
+  },
+  "Bengaluru": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 63.0,
+        "AQI_lag_1": 65.0,
+        "AQI_lag_2": 61.0,
+        "AQI_lag_3": 51.0,
+        "AQI_lag_7": 56.0,
+        "PM2.5": 14.47,
+        "PM25_lag_1": 28.68,
+        "PM25_lag_2": 20.44,
+        "PM25_lag_7": 20.38,
+        "PM10": 24.26,
+        "NO2": 12.69,
+        "CO": 0.56,
+        "SO2": 6.45,
+        "O3": 16.08,
+        "PM_Ratio": 0.596,
+        "Combustion_Proxy": 19.7,
+        "AQI_roll_3D": 59.0,
+        "AQI_roll_7D": 59.571,
+        "PM25_roll_3D": 21.907,
+        "PM25_roll_7D": 19.736,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 27.8,
+        "temperature_2m_min": 20.2,
+        "temperature_2m_mean": 23.3,
+        "relative_humidity_2m_mean": 84.0,
+        "dew_point_2m_mean": 20.4,
+        "surface_pressure_mean": 906.7,
+        "precipitation_sum": 7.8,
+        "rain_sum": 7.8,
+        "wind_speed_10m_max": 20.2,
+        "wind_speed_10m_mean": 13.6,
+        "wind_gusts_10m_max": 43.9,
+        "shortwave_radiation_sum": 20.59,
+        "temp_diurnal_range": 7.6,
+        "dewpoint_depression": 2.9,
+        "wind_dir_sin": -0.956,
+        "wind_dir_cos": -0.292,
+        "pressure_diff_1d": -0.2,
+        "wind_diff_1d": 4.9,
+        "temp_diff_1d": -0.1,
+        "rain_3d_sum": 36.0,
+        "wind_3d_mean": 10.367
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 63.0,
+          "pm25": 19.7
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 63.0,
+          "pm25": 16.9
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 58.0,
+          "pm25": 15.4
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 51.0,
+          "pm25": 16.6
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 61.0,
+          "pm25": 20.4
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 65.0,
+          "pm25": 28.7
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 63.0,
+          "pm25": 14.5
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-05-01",
+      "features": {
+        "AQI": 352.0,
+        "AQI_lag_1": 100.0,
+        "AQI_lag_2": 81.0,
+        "AQI_lag_3": 82.0,
+        "AQI_lag_7": 82.0,
+        "PM2.5": 59.11,
+        "PM25_lag_1": 187.49,
+        "PM25_lag_2": 44.57,
+        "PM25_lag_7": 42.62,
+        "PM10": null,
+        "NO2": 18.64,
+        "CO": 0.59,
+        "SO2": 6.12,
+        "O3": 48.92,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 25.35,
+        "AQI_roll_3D": 87.667,
+        "AQI_roll_7D": 86.429,
+        "PM25_roll_3D": 90.427,
+        "PM25_roll_7D": 64.42,
+        "Month_Sin": 0.5,
+        "Month_Cos": -0.866,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 33.4,
+        "temperature_2m_min": 23.0,
+        "temperature_2m_mean": 27.6,
+        "relative_humidity_2m_mean": 60.0,
+        "dew_point_2m_mean": 18.4,
+        "surface_pressure_mean": 910.4,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 14.2,
+        "wind_speed_10m_mean": 9.9,
+        "wind_gusts_10m_max": 25.9,
+        "shortwave_radiation_sum": 20.54,
+        "temp_diurnal_range": 10.4,
+        "dewpoint_depression": 9.2,
+        "wind_dir_sin": -0.848,
+        "wind_dir_cos": -0.53,
+        "pressure_diff_1d": 0.7,
+        "wind_diff_1d": 2.0,
+        "temp_diff_1d": 0.4,
+        "rain_3d_sum": 2.1,
+        "wind_3d_mean": 8.067
+      },
+      "history": [
+        {
+          "date": "2018-04-25",
+          "aqi": 74.0,
+          "pm25": 43.0
+        },
+        {
+          "date": "2018-04-26",
+          "aqi": 83.0,
+          "pm25": 49.9
+        },
+        {
+          "date": "2018-04-27",
+          "aqi": 103.0,
+          "pm25": 44.1
+        },
+        {
+          "date": "2018-04-28",
+          "aqi": 82.0,
+          "pm25": 39.2
+        },
+        {
+          "date": "2018-04-29",
+          "aqi": 81.0,
+          "pm25": 44.6
+        },
+        {
+          "date": "2018-04-30",
+          "aqi": 100.0,
+          "pm25": 187.5
+        },
+        {
+          "date": "2018-05-01",
+          "aqi": 352.0,
+          "pm25": 59.1
+        }
+      ]
+    }
+  },
+  "Bhopal": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 59.0,
+        "AQI_lag_1": 56.0,
+        "AQI_lag_2": 55.0,
+        "AQI_lag_3": 66.0,
+        "AQI_lag_7": 52.0,
+        "PM2.5": 14.48,
+        "PM25_lag_1": 14.68,
+        "PM25_lag_2": 13.58,
+        "PM25_lag_7": 15.56,
+        "PM10": 46.7,
+        "NO2": 9.17,
+        "CO": 0.5,
+        "SO2": 12.78,
+        "O3": 50.01,
+        "PM_Ratio": 0.31,
+        "Combustion_Proxy": 22.45,
+        "AQI_roll_3D": 59.0,
+        "AQI_roll_7D": 58.286,
+        "PM25_roll_3D": 13.1,
+        "PM25_roll_7D": 15.123,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 32.0,
+        "temperature_2m_min": 25.6,
+        "temperature_2m_mean": 28.8,
+        "relative_humidity_2m_mean": 77.0,
+        "dew_point_2m_mean": 24.3,
+        "surface_pressure_mean": 945.1,
+        "precipitation_sum": 3.7,
+        "rain_sum": 3.7,
+        "wind_speed_10m_max": 13.9,
+        "wind_speed_10m_mean": 7.4,
+        "wind_gusts_10m_max": 25.6,
+        "shortwave_radiation_sum": 20.44,
+        "temp_diurnal_range": 6.4,
+        "dewpoint_depression": 4.5,
+        "wind_dir_sin": -0.777,
+        "wind_dir_cos": -0.629,
+        "pressure_diff_1d": -0.5,
+        "wind_diff_1d": -2.6,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 5.8,
+        "wind_3d_mean": 9.667
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 64.0,
+          "pm25": 14.5
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 55.0,
+          "pm25": 19.7
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 60.0,
+          "pm25": 16.9
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 66.0,
+          "pm25": 11.0
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 55.0,
+          "pm25": 13.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 56.0,
+          "pm25": 14.7
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 59.0,
+          "pm25": 14.5
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-11-28",
+      "features": {
+        "AQI": 312.0,
+        "AQI_lag_1": 286.0,
+        "AQI_lag_2": 204.0,
+        "AQI_lag_3": 244.0,
+        "AQI_lag_7": 236.0,
+        "PM2.5": 120.33,
+        "PM25_lag_1": 136.42,
+        "PM25_lag_2": 88.87,
+        "PM25_lag_7": 108.95,
+        "PM10": 254.98,
+        "NO2": 61.66,
+        "CO": 1.42,
+        "SO2": 37.97,
+        "O3": 66.82,
+        "PM_Ratio": 0.472,
+        "Combustion_Proxy": 101.05,
+        "AQI_roll_3D": 244.667,
+        "AQI_roll_7D": 254.0,
+        "PM25_roll_3D": 107.79,
+        "PM25_roll_7D": 110.074,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.6,
+        "temperature_2m_min": 17.7,
+        "temperature_2m_mean": 22.7,
+        "relative_humidity_2m_mean": 61.0,
+        "dew_point_2m_mean": 14.3,
+        "surface_pressure_mean": 955.2,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 10.8,
+        "wind_speed_10m_mean": 7.5,
+        "wind_gusts_10m_max": 25.9,
+        "shortwave_radiation_sum": 15.83,
+        "temp_diurnal_range": 10.9,
+        "dewpoint_depression": 8.4,
+        "wind_dir_sin": 0.574,
+        "wind_dir_cos": -0.819,
+        "pressure_diff_1d": 0.4,
+        "wind_diff_1d": -0.3,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 7.833
+      },
+      "history": [
+        {
+          "date": "2019-11-22",
+          "aqi": 274.0,
+          "pm25": 119.3
+        },
+        {
+          "date": "2019-11-23",
+          "aqi": 266.0,
+          "pm25": 111.5
+        },
+        {
+          "date": "2019-11-24",
+          "aqi": 268.0,
+          "pm25": 107.4
+        },
+        {
+          "date": "2019-11-25",
+          "aqi": 244.0,
+          "pm25": 98.1
+        },
+        {
+          "date": "2019-11-26",
+          "aqi": 204.0,
+          "pm25": 88.9
+        },
+        {
+          "date": "2019-11-27",
+          "aqi": 286.0,
+          "pm25": 136.4
+        },
+        {
+          "date": "2019-11-28",
+          "aqi": 312.0,
+          "pm25": 120.3
+        }
+      ]
+    }
+  },
+  "Brajrajnagar": {
+    "latest": {
+      "date": "2020-05-16",
+      "features": {
+        "AQI": 134.0,
+        "AQI_lag_1": 131.0,
+        "AQI_lag_2": 178.0,
+        "AQI_lag_3": null,
+        "AQI_lag_7": 116.0,
+        "PM2.5": 48.78,
+        "PM25_lag_1": 50.05,
+        "PM25_lag_2": 70.23,
+        "PM25_lag_7": 39.19,
+        "PM10": 128.87,
+        "NO2": null,
+        "CO": 0.37,
+        "SO2": null,
+        "O3": 76.56,
+        "PM_Ratio": 0.379,
+        "Combustion_Proxy": 0.37,
+        "AQI_roll_3D": 154.5,
+        "AQI_roll_7D": 135.5,
+        "PM25_roll_3D": 60.14,
+        "PM25_roll_7D": 51.01,
+        "Month_Sin": 0.5,
+        "Month_Cos": -0.866,
+        "DayOfWeek_Sin": -0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 38.4,
+        "temperature_2m_min": 27.1,
+        "temperature_2m_mean": 32.3,
+        "relative_humidity_2m_mean": 53.0,
+        "dew_point_2m_mean": 21.0,
+        "surface_pressure_mean": 980.3,
+        "precipitation_sum": 0.2,
+        "rain_sum": 0.2,
+        "wind_speed_10m_max": 12.8,
+        "wind_speed_10m_mean": 7.7,
+        "wind_gusts_10m_max": 31.0,
+        "shortwave_radiation_sum": 22.52,
+        "temp_diurnal_range": 11.3,
+        "dewpoint_depression": 11.3,
+        "wind_dir_sin": -0.643,
+        "wind_dir_cos": -0.766,
+        "pressure_diff_1d": -0.2,
+        "wind_diff_1d": 0.5,
+        "temp_diff_1d": -0.3,
+        "rain_3d_sum": 0.2,
+        "wind_3d_mean": 7.367
+      },
+      "history": [
+        {
+          "date": "2020-05-05",
+          "aqi": 114.0,
+          "pm25": 46.4
+        },
+        {
+          "date": "2020-05-06",
+          "aqi": 133.0,
+          "pm25": 42.0
+        },
+        {
+          "date": "2020-05-07",
+          "aqi": 103.0,
+          "pm25": 26.0
+        },
+        {
+          "date": "2020-05-08",
+          "aqi": 93.0,
+          "pm25": 32.3
+        },
+        {
+          "date": "2020-05-09",
+          "aqi": 116.0,
+          "pm25": 39.2
+        },
+        {
+          "date": "2020-05-15",
+          "aqi": 131.0,
+          "pm25": 50.0
+        },
+        {
+          "date": "2020-05-16",
+          "aqi": 134.0,
+          "pm25": 48.8
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-03-12",
+      "features": {
+        "AQI": 355.0,
+        "AQI_lag_1": 316.0,
+        "AQI_lag_2": 301.0,
+        "AQI_lag_3": 135.0,
+        "AQI_lag_7": 312.0,
+        "PM2.5": 175.92,
+        "PM25_lag_1": 191.33,
+        "PM25_lag_2": 111.29,
+        "PM25_lag_7": 105.42,
+        "PM10": 332.84,
+        "NO2": 34.54,
+        "CO": 4.45,
+        "SO2": 17.75,
+        "O3": 18.33,
+        "PM_Ratio": 0.529,
+        "Combustion_Proxy": 56.74,
+        "AQI_roll_3D": 250.667,
+        "AQI_roll_7D": 250.143,
+        "PM25_roll_3D": 134.547,
+        "PM25_roll_7D": 113.286,
+        "Month_Sin": 1.0,
+        "Month_Cos": 0.0,
+        "DayOfWeek_Sin": 0.0,
+        "DayOfWeek_Cos": 1.0,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 35.9,
+        "temperature_2m_min": 20.7,
+        "temperature_2m_mean": 28.0,
+        "relative_humidity_2m_mean": 30.0,
+        "dew_point_2m_mean": 8.4,
+        "surface_pressure_mean": 986.4,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 15.5,
+        "wind_speed_10m_mean": 8.8,
+        "wind_gusts_10m_max": 42.1,
+        "shortwave_radiation_sum": 19.05,
+        "temp_diurnal_range": 15.2,
+        "dewpoint_depression": 19.6,
+        "wind_dir_sin": -0.988,
+        "wind_dir_cos": 0.156,
+        "pressure_diff_1d": -0.5,
+        "wind_diff_1d": 2.3,
+        "temp_diff_1d": 0.3,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 7.833
+      },
+      "history": [
+        {
+          "date": "2018-03-06",
+          "aqi": 208.0,
+          "pm25": 107.4
+        },
+        {
+          "date": "2018-03-07",
+          "aqi": 241.0,
+          "pm25": 101.9
+        },
+        {
+          "date": "2018-03-08",
+          "aqi": 238.0,
+          "pm25": 74.6
+        },
+        {
+          "date": "2018-03-09",
+          "aqi": 135.0,
+          "pm25": 101.0
+        },
+        {
+          "date": "2018-03-10",
+          "aqi": 301.0,
+          "pm25": 111.3
+        },
+        {
+          "date": "2018-03-11",
+          "aqi": 316.0,
+          "pm25": 191.3
+        },
+        {
+          "date": "2018-03-12",
+          "aqi": 355.0,
+          "pm25": 175.9
+        }
+      ]
+    }
+  },
+  "Chandigarh": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 71.0,
+        "AQI_lag_1": 83.0,
+        "AQI_lag_2": 73.0,
+        "AQI_lag_3": 79.0,
+        "AQI_lag_7": 53.0,
+        "PM2.5": 20.28,
+        "PM25_lag_1": 38.89,
+        "PM25_lag_2": 39.42,
+        "PM25_lag_7": 19.17,
+        "PM10": 45.56,
+        "NO2": 7.36,
+        "CO": 0.3,
+        "SO2": 12.3,
+        "O3": 35.69,
+        "PM_Ratio": 0.445,
+        "Combustion_Proxy": 19.96,
+        "AQI_roll_3D": 78.333,
+        "AQI_roll_7D": 61.571,
+        "PM25_roll_3D": 37.953,
+        "PM25_roll_7D": 27.973,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 35.2,
+        "temperature_2m_min": 27.0,
+        "temperature_2m_mean": 30.9,
+        "relative_humidity_2m_mean": 63.0,
+        "dew_point_2m_mean": 22.8,
+        "surface_pressure_mean": 962.8,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 22.2,
+        "wind_speed_10m_mean": 11.4,
+        "wind_gusts_10m_max": 41.0,
+        "shortwave_radiation_sum": 23.32,
+        "temp_diurnal_range": 8.2,
+        "dewpoint_depression": 8.1,
+        "wind_dir_sin": 0.588,
+        "wind_dir_cos": -0.809,
+        "pressure_diff_1d": 1.6,
+        "wind_diff_1d": 0.4,
+        "temp_diff_1d": -0.5,
+        "rain_3d_sum": 3.7,
+        "wind_3d_mean": 10.767
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 38.0,
+          "pm25": 16.8
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 37.0,
+          "pm25": 14.2
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 68.0,
+          "pm25": 31.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 79.0,
+          "pm25": 35.5
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 73.0,
+          "pm25": 39.4
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 83.0,
+          "pm25": 38.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 71.0,
+          "pm25": 20.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-10-28",
+      "features": {
+        "AQI": 335.0,
+        "AQI_lag_1": 253.0,
+        "AQI_lag_2": 231.0,
+        "AQI_lag_3": 190.0,
+        "AQI_lag_7": 111.0,
+        "PM2.5": 154.85,
+        "PM25_lag_1": 122.16,
+        "PM25_lag_2": 104.11,
+        "PM25_lag_7": 53.79,
+        "PM10": 224.22,
+        "NO2": 13.6,
+        "CO": 0.82,
+        "SO2": 9.24,
+        "O3": 16.2,
+        "PM_Ratio": 0.691,
+        "Combustion_Proxy": 23.66,
+        "AQI_roll_3D": 224.667,
+        "AQI_roll_7D": 158.143,
+        "PM25_roll_3D": 106.19,
+        "PM25_roll_7D": 76.949,
+        "Month_Sin": -0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": 0.0,
+        "DayOfWeek_Cos": 1.0,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.1,
+        "temperature_2m_min": 16.6,
+        "temperature_2m_mean": 21.9,
+        "relative_humidity_2m_mean": 71.0,
+        "dew_point_2m_mean": 16.0,
+        "surface_pressure_mean": 973.1,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 11.8,
+        "wind_speed_10m_mean": 6.1,
+        "wind_gusts_10m_max": 23.4,
+        "shortwave_radiation_sum": 15.89,
+        "temp_diurnal_range": 11.5,
+        "dewpoint_depression": 5.9,
+        "wind_dir_sin": -0.391,
+        "wind_dir_cos": 0.921,
+        "pressure_diff_1d": 0.7,
+        "wind_diff_1d": -1.2,
+        "temp_diff_1d": 0.3,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 6.733
+      },
+      "history": [
+        {
+          "date": "2019-10-22",
+          "aqi": 108.0,
+          "pm25": 47.7
+        },
+        {
+          "date": "2019-10-23",
+          "aqi": 104.0,
+          "pm25": 46.9
+        },
+        {
+          "date": "2019-10-24",
+          "aqi": 110.0,
+          "pm25": 71.7
+        },
+        {
+          "date": "2019-10-25",
+          "aqi": 190.0,
+          "pm25": 92.3
+        },
+        {
+          "date": "2019-10-26",
+          "aqi": 231.0,
+          "pm25": 104.1
+        },
+        {
+          "date": "2019-10-27",
+          "aqi": 253.0,
+          "pm25": 122.2
+        },
+        {
+          "date": "2019-10-28",
+          "aqi": 335.0,
+          "pm25": 154.8
+        }
+      ]
+    }
+  },
+  "Chennai": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 110.0,
+        "AQI_lag_1": 104.0,
+        "AQI_lag_2": 98.0,
+        "AQI_lag_3": 95.0,
+        "AQI_lag_7": 109.0,
+        "PM2.5": 24.14,
+        "PM25_lag_1": 21.3,
+        "PM25_lag_2": 25.93,
+        "PM25_lag_7": 18.95,
+        "PM10": 30.66,
+        "NO2": 12.38,
+        "CO": 1.05,
+        "SO2": 7.5,
+        "O3": 68.75,
+        "PM_Ratio": 0.787,
+        "Combustion_Proxy": 20.93,
+        "AQI_roll_3D": 99.0,
+        "AQI_roll_7D": 101.571,
+        "PM25_roll_3D": 24.55,
+        "PM25_roll_7D": 24.044,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.8,
+        "temperature_2m_min": 25.9,
+        "temperature_2m_mean": 28.4,
+        "relative_humidity_2m_mean": 83.0,
+        "dew_point_2m_mean": 25.1,
+        "surface_pressure_mean": 1001.8,
+        "precipitation_sum": 10.3,
+        "rain_sum": 10.3,
+        "wind_speed_10m_max": 15.9,
+        "wind_speed_10m_mean": 7.8,
+        "wind_gusts_10m_max": 33.8,
+        "shortwave_radiation_sum": 22.42,
+        "temp_diurnal_range": 5.9,
+        "dewpoint_depression": 3.3,
+        "wind_dir_sin": -0.391,
+        "wind_dir_cos": -0.921,
+        "pressure_diff_1d": 0.1,
+        "wind_diff_1d": -2.2,
+        "temp_diff_1d": -0.6,
+        "rain_3d_sum": 18.8,
+        "wind_3d_mean": 9.167
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 102.0,
+          "pm25": 28.8
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 108.0,
+          "pm25": 23.1
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 95.0,
+          "pm25": 23.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 95.0,
+          "pm25": 26.4
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 98.0,
+          "pm25": 25.9
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 104.0,
+          "pm25": 21.3
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 110.0,
+          "pm25": 24.1
+        }
+      ]
+    },
+    "peak": {
+      "date": "2016-09-21",
+      "features": {
+        "AQI": 449.0,
+        "AQI_lag_1": 437.0,
+        "AQI_lag_2": 372.0,
+        "AQI_lag_3": 240.0,
+        "AQI_lag_7": 92.0,
+        "PM2.5": 16.18,
+        "PM25_lag_1": 22.2,
+        "PM25_lag_2": 23.76,
+        "PM25_lag_7": 33.01,
+        "PM10": null,
+        "NO2": 36.8,
+        "CO": 6.02,
+        "SO2": 1.31,
+        "O3": 7.9,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 44.13,
+        "AQI_roll_3D": 349.667,
+        "AQI_roll_7D": 264.714,
+        "PM25_roll_3D": 24.183,
+        "PM25_roll_7D": 27.293,
+        "Month_Sin": -1.0,
+        "Month_Cos": -0.0,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 29.9,
+        "temperature_2m_min": 24.9,
+        "temperature_2m_mean": 27.4,
+        "relative_humidity_2m_mean": 73.0,
+        "dew_point_2m_mean": 22.1,
+        "surface_pressure_mean": 1004.4,
+        "precipitation_sum": 4.8,
+        "rain_sum": 4.8,
+        "wind_speed_10m_max": 18.0,
+        "wind_speed_10m_mean": 12.8,
+        "wind_gusts_10m_max": 33.1,
+        "shortwave_radiation_sum": 9.76,
+        "temp_diurnal_range": 5.0,
+        "dewpoint_depression": 5.3,
+        "wind_dir_sin": -0.999,
+        "wind_dir_cos": -0.052,
+        "pressure_diff_1d": 0.2,
+        "wind_diff_1d": 5.2,
+        "temp_diff_1d": -1.7,
+        "rain_3d_sum": 5.3,
+        "wind_3d_mean": 9.833
+      },
+      "history": [
+        {
+          "date": "2016-09-15",
+          "aqi": 228.0,
+          "pm25": 26.8
+        },
+        {
+          "date": "2016-09-16",
+          "aqi": 224.0,
+          "pm25": 24.5
+        },
+        {
+          "date": "2016-09-17",
+          "aqi": 260.0,
+          "pm25": 34.2
+        },
+        {
+          "date": "2016-09-18",
+          "aqi": 240.0,
+          "pm25": 26.6
+        },
+        {
+          "date": "2016-09-19",
+          "aqi": 372.0,
+          "pm25": 23.8
+        },
+        {
+          "date": "2016-09-20",
+          "aqi": 437.0,
+          "pm25": 22.2
+        },
+        {
+          "date": "2016-09-21",
+          "aqi": 449.0,
+          "pm25": 16.2
+        }
+      ]
+    }
+  },
+  "Coimbatore": {
+    "latest": {
+      "date": "2020-06-29",
+      "features": {
+        "AQI": 41.0,
+        "AQI_lag_1": 32.0,
+        "AQI_lag_2": 34.0,
+        "AQI_lag_3": 45.0,
+        "AQI_lag_7": 28.0,
+        "PM2.5": 16.26,
+        "PM25_lag_1": 14.04,
+        "PM25_lag_2": 11.81,
+        "PM25_lag_7": 16.23,
+        "PM10": 20.81,
+        "NO2": 49.22,
+        "CO": 0.61,
+        "SO2": 6.19,
+        "O3": 10.09,
+        "PM_Ratio": 0.781,
+        "Combustion_Proxy": 56.02,
+        "AQI_roll_3D": 37.0,
+        "AQI_roll_7D": 36.0,
+        "PM25_roll_3D": 12.887,
+        "PM25_roll_7D": 15.904,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.0,
+        "DayOfWeek_Cos": 1.0,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 30.2,
+        "temperature_2m_min": 22.8,
+        "temperature_2m_mean": 25.6,
+        "relative_humidity_2m_mean": 85.0,
+        "dew_point_2m_mean": 22.6,
+        "surface_pressure_mean": 958.9,
+        "precipitation_sum": 4.9,
+        "rain_sum": 4.9,
+        "wind_speed_10m_max": 21.9,
+        "wind_speed_10m_mean": 14.7,
+        "wind_gusts_10m_max": 45.7,
+        "shortwave_radiation_sum": 19.64,
+        "temp_diurnal_range": 7.4,
+        "dewpoint_depression": 3.0,
+        "wind_dir_sin": -0.438,
+        "wind_dir_cos": -0.899,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": 1.1,
+        "temp_diff_1d": 0.0,
+        "rain_3d_sum": 15.4,
+        "wind_3d_mean": 15.8
+      },
+      "history": [
+        {
+          "date": "2020-06-23",
+          "aqi": 31.0,
+          "pm25": 17.7
+        },
+        {
+          "date": "2020-06-24",
+          "aqi": 38.0,
+          "pm25": 19.9
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 44.0,
+          "pm25": 18.8
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 45.0,
+          "pm25": 12.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 34.0,
+          "pm25": 11.8
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 32.0,
+          "pm25": 14.0
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 41.0,
+          "pm25": 16.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2020-02-15",
+      "features": {
+        "AQI": 120.0,
+        "AQI_lag_1": 94.0,
+        "AQI_lag_2": 84.0,
+        "AQI_lag_3": 65.0,
+        "AQI_lag_7": 82.0,
+        "PM2.5": 55.39,
+        "PM25_lag_1": 45.39,
+        "PM25_lag_2": 46.63,
+        "PM25_lag_7": 35.23,
+        "PM10": 66.71,
+        "NO2": 42.62,
+        "CO": 0.8,
+        "SO2": 14.15,
+        "O3": 76.76,
+        "PM_Ratio": 0.83,
+        "Combustion_Proxy": 57.57,
+        "AQI_roll_3D": 81.0,
+        "AQI_roll_7D": 75.0,
+        "PM25_roll_3D": 42.66,
+        "PM25_roll_7D": 37.08,
+        "Month_Sin": 0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": -0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 34.7,
+        "temperature_2m_min": 21.2,
+        "temperature_2m_mean": 27.3,
+        "relative_humidity_2m_mean": 55.0,
+        "dew_point_2m_mean": 16.4,
+        "surface_pressure_mean": 965.0,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 11.5,
+        "wind_speed_10m_mean": 8.1,
+        "wind_gusts_10m_max": 28.1,
+        "shortwave_radiation_sum": 23.77,
+        "temp_diurnal_range": 13.5,
+        "dewpoint_depression": 10.9,
+        "wind_dir_sin": 0.848,
+        "wind_dir_cos": 0.53,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": 1.5,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 0.1,
+        "wind_3d_mean": 8.8
+      },
+      "history": [
+        {
+          "date": "2020-02-09",
+          "aqi": 67.0,
+          "pm25": 27.5
+        },
+        {
+          "date": "2020-02-10",
+          "aqi": 64.0,
+          "pm25": 36.0
+        },
+        {
+          "date": "2020-02-11",
+          "aqi": 69.0,
+          "pm25": 32.9
+        },
+        {
+          "date": "2020-02-12",
+          "aqi": 65.0,
+          "pm25": 36.0
+        },
+        {
+          "date": "2020-02-13",
+          "aqi": 84.0,
+          "pm25": 46.6
+        },
+        {
+          "date": "2020-02-14",
+          "aqi": 94.0,
+          "pm25": 45.4
+        },
+        {
+          "date": "2020-02-15",
+          "aqi": 120.0,
+          "pm25": 55.4
+        }
+      ]
+    }
+  },
+  "Delhi": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 114.0,
+        "AQI_lag_1": 233.0,
+        "AQI_lag_2": 196.0,
+        "AQI_lag_3": 112.0,
+        "AQI_lag_7": 85.0,
+        "PM2.5": 39.8,
+        "PM25_lag_1": 44.86,
+        "PM25_lag_2": 59.52,
+        "PM25_lag_7": 29.02,
+        "PM10": 91.98,
+        "NO2": 17.96,
+        "CO": 0.84,
+        "SO2": 10.51,
+        "O3": 37.29,
+        "PM_Ratio": 0.433,
+        "Combustion_Proxy": 29.31,
+        "AQI_roll_3D": 180.333,
+        "AQI_roll_7D": 126.714,
+        "PM25_roll_3D": 48.06,
+        "PM25_roll_7D": 41.784,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 36.0,
+        "temperature_2m_min": 26.9,
+        "temperature_2m_mean": 31.9,
+        "relative_humidity_2m_mean": 65.0,
+        "dew_point_2m_mean": 24.2,
+        "surface_pressure_mean": 975.1,
+        "precipitation_sum": 0.1,
+        "rain_sum": 0.1,
+        "wind_speed_10m_max": 16.7,
+        "wind_speed_10m_mean": 11.6,
+        "wind_gusts_10m_max": 29.2,
+        "shortwave_radiation_sum": 22.13,
+        "temp_diurnal_range": 9.1,
+        "dewpoint_depression": 7.7,
+        "wind_dir_sin": 0.951,
+        "wind_dir_cos": -0.309,
+        "pressure_diff_1d": 1.4,
+        "wind_diff_1d": 0.5,
+        "temp_diff_1d": -1.9,
+        "rain_3d_sum": 0.3,
+        "wind_3d_mean": 11.833
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 71.0,
+          "pm25": 30.9
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 86.0,
+          "pm25": 38.4
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 104.0,
+          "pm25": 50.0
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 112.0,
+          "pm25": 39.8
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 196.0,
+          "pm25": 59.5
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 233.0,
+          "pm25": 44.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 114.0,
+          "pm25": 39.8
+        }
+      ]
+    },
+    "peak": {
+      "date": "2016-01-05",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 496.0,
+        "AQI_lag_2": 426.0,
+        "AQI_lag_3": 465.0,
+        "AQI_lag_7": 331.0,
+        "PM2.5": 318.1,
+        "PM25_lag_1": 339.8,
+        "PM25_lag_2": 270.1,
+        "PM25_lag_7": 159.67,
+        "PM10": 535.3,
+        "NO2": 118.81,
+        "CO": 2.85,
+        "SO2": 30.24,
+        "O3": 131.4,
+        "PM_Ratio": 0.594,
+        "Combustion_Proxy": 151.9,
+        "AQI_roll_3D": 462.333,
+        "AQI_roll_7D": 432.286,
+        "PM25_roll_3D": 283.037,
+        "PM25_roll_7D": 254.204,
+        "Month_Sin": 0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 24.2,
+        "temperature_2m_min": 12.1,
+        "temperature_2m_mean": 17.9,
+        "relative_humidity_2m_mean": 69.0,
+        "dew_point_2m_mean": 11.7,
+        "surface_pressure_mean": 990.2,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 8.3,
+        "wind_speed_10m_mean": 4.6,
+        "wind_gusts_10m_max": 13.3,
+        "shortwave_radiation_sum": 13.44,
+        "temp_diurnal_range": 12.1,
+        "dewpoint_depression": 6.2,
+        "wind_dir_sin": 0.978,
+        "wind_dir_cos": -0.208,
+        "pressure_diff_1d": -1.4,
+        "wind_diff_1d": -0.6,
+        "temp_diff_1d": 2.1,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 6.667
+      },
+      "history": [
+        {
+          "date": "2015-12-30",
+          "aqi": 412.0,
+          "pm25": 234.0
+        },
+        {
+          "date": "2015-12-31",
+          "aqi": 433.0,
+          "pm25": 241.0
+        },
+        {
+          "date": "2016-01-01",
+          "aqi": 463.0,
+          "pm25": 295.7
+        },
+        {
+          "date": "2016-01-02",
+          "aqi": 465.0,
+          "pm25": 239.2
+        },
+        {
+          "date": "2016-01-03",
+          "aqi": 426.0,
+          "pm25": 270.1
+        },
+        {
+          "date": "2016-01-04",
+          "aqi": 496.0,
+          "pm25": 339.8
+        },
+        {
+          "date": "2016-01-05",
+          "aqi": 500.0,
+          "pm25": 318.1
+        }
+      ]
+    }
+  },
+  "Ernakulam": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 109.0,
+        "AQI_lag_1": 109.0,
+        "AQI_lag_2": 106.0,
+        "AQI_lag_3": 108.0,
+        "AQI_lag_7": 110.0,
+        "PM2.5": 11.87,
+        "PM25_lag_1": 12.22,
+        "PM25_lag_2": 8.97,
+        "PM25_lag_7": 14.8,
+        "PM10": 30.24,
+        "NO2": 2.35,
+        "CO": 2.42,
+        "SO2": 2.65,
+        "O3": null,
+        "PM_Ratio": 0.393,
+        "Combustion_Proxy": 7.42,
+        "AQI_roll_3D": 107.667,
+        "AQI_roll_7D": 108.0,
+        "PM25_roll_3D": 11.11,
+        "PM25_roll_7D": 12.613,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 27.9,
+        "temperature_2m_min": 24.4,
+        "temperature_2m_mean": 26.2,
+        "relative_humidity_2m_mean": 90.0,
+        "dew_point_2m_mean": 24.5,
+        "surface_pressure_mean": 1005.4,
+        "precipitation_sum": 7.4,
+        "rain_sum": 7.4,
+        "wind_speed_10m_max": 14.4,
+        "wind_speed_10m_mean": 9.1,
+        "wind_gusts_10m_max": 35.3,
+        "shortwave_radiation_sum": 13.73,
+        "temp_diurnal_range": 3.5,
+        "dewpoint_depression": 1.7,
+        "wind_dir_sin": -0.799,
+        "wind_dir_cos": 0.602,
+        "pressure_diff_1d": -0.2,
+        "wind_diff_1d": -1.4,
+        "temp_diff_1d": 0.0,
+        "rain_3d_sum": 49.0,
+        "wind_3d_mean": 9.933
+      },
+      "history": [
+        {
+          "date": "2020-06-21",
+          "aqi": 103.0,
+          "pm25": 5.7
+        },
+        {
+          "date": "2020-06-22",
+          "aqi": 109.0,
+          "pm25": 13.2
+        },
+        {
+          "date": "2020-06-23",
+          "aqi": 110.0,
+          "pm25": 14.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 108.0,
+          "pm25": 12.1
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 106.0,
+          "pm25": 9.0
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 109.0,
+          "pm25": 12.2
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 109.0,
+          "pm25": 11.9
+        }
+      ]
+    },
+    "peak": {
+      "date": "2020-02-19",
+      "features": {
+        "AQI": 133.0,
+        "AQI_lag_1": 93.0,
+        "AQI_lag_2": 96.0,
+        "AQI_lag_3": 106.0,
+        "AQI_lag_7": 101.0,
+        "PM2.5": 78.27,
+        "PM25_lag_1": 49.29,
+        "PM25_lag_2": 50.63,
+        "PM25_lag_7": 51.09,
+        "PM10": 116.73,
+        "NO2": 1.42,
+        "CO": 1.64,
+        "SO2": 3.53,
+        "O3": null,
+        "PM_Ratio": 0.671,
+        "Combustion_Proxy": 6.59,
+        "AQI_roll_3D": 98.333,
+        "AQI_roll_7D": 99.286,
+        "PM25_roll_3D": 46.543,
+        "PM25_roll_7D": 44.824,
+        "Month_Sin": 0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.1,
+        "temperature_2m_min": 24.4,
+        "temperature_2m_mean": 27.5,
+        "relative_humidity_2m_mean": 73.0,
+        "dew_point_2m_mean": 21.9,
+        "surface_pressure_mean": 1010.5,
+        "precipitation_sum": 0.1,
+        "rain_sum": 0.1,
+        "wind_speed_10m_max": 19.2,
+        "wind_speed_10m_mean": 8.9,
+        "wind_gusts_10m_max": 40.7,
+        "shortwave_radiation_sum": 23.51,
+        "temp_diurnal_range": 6.7,
+        "dewpoint_depression": 5.6,
+        "wind_dir_sin": -0.616,
+        "wind_dir_cos": -0.788,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": -0.2,
+        "temp_diff_1d": -0.2,
+        "rain_3d_sum": 0.1,
+        "wind_3d_mean": 9.033
+      },
+      "history": [
+        {
+          "date": "2020-02-13",
+          "aqi": 92.0,
+          "pm25": 39.8
+        },
+        {
+          "date": "2020-02-14",
+          "aqi": 108.0,
+          "pm25": 49.8
+        },
+        {
+          "date": "2020-02-15",
+          "aqi": 99.0,
+          "pm25": 33.4
+        },
+        {
+          "date": "2020-02-16",
+          "aqi": 106.0,
+          "pm25": 39.7
+        },
+        {
+          "date": "2020-02-17",
+          "aqi": 96.0,
+          "pm25": 50.6
+        },
+        {
+          "date": "2020-02-18",
+          "aqi": 93.0,
+          "pm25": 49.3
+        },
+        {
+          "date": "2020-02-19",
+          "aqi": 133.0,
+          "pm25": 78.3
+        }
+      ]
+    }
+  },
+  "Gurugram": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 131.0,
+        "AQI_lag_1": 140.0,
+        "AQI_lag_2": 153.0,
+        "AQI_lag_3": 121.0,
+        "AQI_lag_7": 108.0,
+        "PM2.5": 47.27,
+        "PM25_lag_1": 46.89,
+        "PM25_lag_2": 64.72,
+        "PM25_lag_7": 39.63,
+        "PM10": 114.29,
+        "NO2": 10.38,
+        "CO": 0.78,
+        "SO2": 7.36,
+        "O3": 58.07,
+        "PM_Ratio": 0.414,
+        "Combustion_Proxy": 18.52,
+        "AQI_roll_3D": 138.0,
+        "AQI_roll_7D": 118.857,
+        "PM25_roll_3D": 53.143,
+        "PM25_roll_7D": 48.801,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 37.2,
+        "temperature_2m_min": 27.5,
+        "temperature_2m_mean": 32.5,
+        "relative_humidity_2m_mean": 62.0,
+        "dew_point_2m_mean": 24.1,
+        "surface_pressure_mean": 975.3,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 17.7,
+        "wind_speed_10m_mean": 12.8,
+        "wind_gusts_10m_max": 30.6,
+        "shortwave_radiation_sum": 22.9,
+        "temp_diurnal_range": 9.7,
+        "dewpoint_depression": 8.4,
+        "wind_dir_sin": 0.906,
+        "wind_dir_cos": -0.423,
+        "pressure_diff_1d": 1.2,
+        "wind_diff_1d": 2.1,
+        "temp_diff_1d": -2.2,
+        "rain_3d_sum": 0.6,
+        "wind_3d_mean": 12.4
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 86.0,
+          "pm25": 43.4
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 102.0,
+          "pm25": 42.6
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 122.0,
+          "pm25": 56.6
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 121.0,
+          "pm25": 47.8
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 153.0,
+          "pm25": 64.7
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 140.0,
+          "pm25": 46.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 131.0,
+          "pm25": 47.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2016-11-06",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 468.0,
+        "AQI_lag_2": 403.0,
+        "AQI_lag_3": 500.0,
+        "AQI_lag_7": 345.0,
+        "PM2.5": 616.19,
+        "PM25_lag_1": 446.49,
+        "PM25_lag_2": 159.02,
+        "PM25_lag_7": 182.17,
+        "PM10": null,
+        "NO2": 10.09,
+        "CO": null,
+        "SO2": 8.11,
+        "O3": 13.42,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 18.2,
+        "AQI_roll_3D": 457.0,
+        "AQI_roll_7D": 438.0,
+        "PM25_roll_3D": 375.87,
+        "PM25_roll_7D": 352.03,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": -0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 29.9,
+        "temperature_2m_min": 15.3,
+        "temperature_2m_mean": 22.5,
+        "relative_humidity_2m_mean": 58.0,
+        "dew_point_2m_mean": 12.9,
+        "surface_pressure_mean": 984.9,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 9.8,
+        "wind_speed_10m_mean": 6.6,
+        "wind_gusts_10m_max": 22.0,
+        "shortwave_radiation_sum": 16.96,
+        "temp_diurnal_range": 14.6,
+        "dewpoint_depression": 9.6,
+        "wind_dir_sin": -0.588,
+        "wind_dir_cos": 0.809,
+        "pressure_diff_1d": 0.7,
+        "wind_diff_1d": -1.6,
+        "temp_diff_1d": -0.2,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 7.133
+      },
+      "history": [
+        {
+          "date": "2016-10-21",
+          "aqi": 208.0,
+          "pm25": 59.2
+        },
+        {
+          "date": "2016-10-22",
+          "aqi": 143.0,
+          "pm25": 50.3
+        },
+        {
+          "date": "2016-10-23",
+          "aqi": 91.0,
+          "pm25": 56.3
+        },
+        {
+          "date": "2016-10-30",
+          "aqi": 345.0,
+          "pm25": 182.2
+        },
+        {
+          "date": "2016-10-31",
+          "aqi": 413.0,
+          "pm25": 290.9
+        },
+        {
+          "date": "2016-11-05",
+          "aqi": 468.0,
+          "pm25": 446.5
+        },
+        {
+          "date": "2016-11-06",
+          "aqi": 500.0,
+          "pm25": 616.2
+        }
+      ]
+    }
+  },
+  "Guwahati": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 39.0,
+        "AQI_lag_1": 48.0,
+        "AQI_lag_2": 36.0,
+        "AQI_lag_3": 35.0,
+        "AQI_lag_7": 46.0,
+        "PM2.5": 20.32,
+        "PM25_lag_1": 21.38,
+        "PM25_lag_2": 18.95,
+        "PM25_lag_7": 18.53,
+        "PM10": 32.51,
+        "NO2": 5.11,
+        "CO": 0.43,
+        "SO2": 15.83,
+        "O3": 24.38,
+        "PM_Ratio": 0.625,
+        "Combustion_Proxy": 21.37,
+        "AQI_roll_3D": 39.667,
+        "AQI_roll_7D": 39.0,
+        "PM25_roll_3D": 19.383,
+        "PM25_roll_7D": 19.063,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.7,
+        "temperature_2m_min": 24.8,
+        "temperature_2m_mean": 28.3,
+        "relative_humidity_2m_mean": 85.0,
+        "dew_point_2m_mean": 25.4,
+        "surface_pressure_mean": 996.0,
+        "precipitation_sum": 1.4,
+        "rain_sum": 1.4,
+        "wind_speed_10m_max": 11.2,
+        "wind_speed_10m_mean": 5.5,
+        "wind_gusts_10m_max": 28.8,
+        "shortwave_radiation_sum": 20.07,
+        "temp_diurnal_range": 6.9,
+        "dewpoint_depression": 2.9,
+        "wind_dir_sin": -0.891,
+        "wind_dir_cos": -0.454,
+        "pressure_diff_1d": -0.7,
+        "wind_diff_1d": 1.0,
+        "temp_diff_1d": 0.9,
+        "rain_3d_sum": 43.1,
+        "wind_3d_mean": 4.733
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 36.0,
+          "pm25": 21.4
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 37.0,
+          "pm25": 18.8
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 35.0,
+          "pm25": 16.6
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 35.0,
+          "pm25": 17.8
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 36.0,
+          "pm25": 18.9
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 48.0,
+          "pm25": 21.4
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 39.0,
+          "pm25": 20.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-05-26",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 210.0,
+        "AQI_lag_2": 71.0,
+        "AQI_lag_3": 73.0,
+        "AQI_lag_7": 62.0,
+        "PM2.5": 34.57,
+        "PM25_lag_1": 18.92,
+        "PM25_lag_2": 11.79,
+        "PM25_lag_7": 43.79,
+        "PM10": 492.89,
+        "NO2": 17.89,
+        "CO": 0.79,
+        "SO2": 15.69,
+        "O3": 29.29,
+        "PM_Ratio": 0.07,
+        "Combustion_Proxy": 34.37,
+        "AQI_roll_3D": 118.0,
+        "AQI_roll_7D": 91.429,
+        "PM25_roll_3D": 14.767,
+        "PM25_roll_7D": 26.323,
+        "Month_Sin": 0.5,
+        "Month_Cos": -0.866,
+        "DayOfWeek_Sin": -0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 31.0,
+        "temperature_2m_min": 22.3,
+        "temperature_2m_mean": 26.7,
+        "relative_humidity_2m_mean": 85.0,
+        "dew_point_2m_mean": 23.8,
+        "surface_pressure_mean": 996.2,
+        "precipitation_sum": 0.8,
+        "rain_sum": 0.8,
+        "wind_speed_10m_max": 14.8,
+        "wind_speed_10m_mean": 7.0,
+        "wind_gusts_10m_max": 47.5,
+        "shortwave_radiation_sum": 22.38,
+        "temp_diurnal_range": 8.7,
+        "dewpoint_depression": 2.9,
+        "wind_dir_sin": -0.951,
+        "wind_dir_cos": -0.309,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": 1.9,
+        "temp_diff_1d": 1.7,
+        "rain_3d_sum": 39.9,
+        "wind_3d_mean": 6.5
+      },
+      "history": [
+        {
+          "date": "2019-05-20",
+          "aqi": 93.0,
+          "pm25": 37.7
+        },
+        {
+          "date": "2019-05-21",
+          "aqi": 68.0,
+          "pm25": 31.5
+        },
+        {
+          "date": "2019-05-22",
+          "aqi": 63.0,
+          "pm25": 26.9
+        },
+        {
+          "date": "2019-05-23",
+          "aqi": 73.0,
+          "pm25": 13.6
+        },
+        {
+          "date": "2019-05-24",
+          "aqi": 71.0,
+          "pm25": 11.8
+        },
+        {
+          "date": "2019-05-25",
+          "aqi": 210.0,
+          "pm25": 18.9
+        },
+        {
+          "date": "2019-05-26",
+          "aqi": 500.0,
+          "pm25": 34.6
+        }
+      ]
+    }
+  },
+  "Hyderabad": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 46.0,
+        "AQI_lag_1": 47.0,
+        "AQI_lag_2": 49.0,
+        "AQI_lag_3": 58.0,
+        "AQI_lag_7": 51.0,
+        "PM2.5": 19.38,
+        "PM25_lag_1": 20.24,
+        "PM25_lag_2": 15.8,
+        "PM25_lag_7": 22.36,
+        "PM10": 41.95,
+        "NO2": 24.58,
+        "CO": 0.39,
+        "SO2": 5.3,
+        "O3": 17.4,
+        "PM_Ratio": 0.462,
+        "Combustion_Proxy": 30.27,
+        "AQI_roll_3D": 51.333,
+        "AQI_roll_7D": 51.429,
+        "PM25_roll_3D": 19.777,
+        "PM25_roll_7D": 21.771,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 30.6,
+        "temperature_2m_min": 23.3,
+        "temperature_2m_mean": 26.6,
+        "relative_humidity_2m_mean": 80.0,
+        "dew_point_2m_mean": 22.6,
+        "surface_pressure_mean": 947.4,
+        "precipitation_sum": 2.6,
+        "rain_sum": 2.6,
+        "wind_speed_10m_max": 9.1,
+        "wind_speed_10m_mean": 5.1,
+        "wind_gusts_10m_max": 19.4,
+        "shortwave_radiation_sum": 16.83,
+        "temp_diurnal_range": 7.3,
+        "dewpoint_depression": 4.0,
+        "wind_dir_sin": -0.07,
+        "wind_dir_cos": -0.998,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": 0.5,
+        "temp_diff_1d": 0.3,
+        "rain_3d_sum": 15.3,
+        "wind_3d_mean": 6.167
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 51.0,
+          "pm25": 21.2
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 52.0,
+          "pm25": 22.4
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 52.0,
+          "pm25": 27.1
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 58.0,
+          "pm25": 23.3
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 49.0,
+          "pm25": 15.8
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 47.0,
+          "pm25": 20.2
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 46.0,
+          "pm25": 19.4
+        }
+      ]
+    },
+    "peak": {
+      "date": "2015-06-02",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 165.0,
+        "AQI_lag_2": 125.0,
+        "AQI_lag_3": 120.0,
+        "AQI_lag_7": 113.0,
+        "PM2.5": 539.13,
+        "PM25_lag_1": 237.79,
+        "PM25_lag_2": 53.42,
+        "PM25_lag_7": 54.12,
+        "PM10": null,
+        "NO2": 8.57,
+        "CO": 0.73,
+        "SO2": 9.1,
+        "O3": 37.95,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 18.4,
+        "AQI_roll_3D": 136.667,
+        "AQI_roll_7D": 126.571,
+        "PM25_roll_3D": 113.11,
+        "PM25_roll_7D": 78.41,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 37.4,
+        "temperature_2m_min": 27.3,
+        "temperature_2m_mean": 31.3,
+        "relative_humidity_2m_mean": 50.0,
+        "dew_point_2m_mean": 18.8,
+        "surface_pressure_mean": 949.5,
+        "precipitation_sum": 0.8,
+        "rain_sum": 0.8,
+        "wind_speed_10m_max": 16.6,
+        "wind_speed_10m_mean": 11.0,
+        "wind_gusts_10m_max": 35.3,
+        "shortwave_radiation_sum": 22.0,
+        "temp_diurnal_range": 10.1,
+        "dewpoint_depression": 12.5,
+        "wind_dir_sin": -0.982,
+        "wind_dir_cos": 0.191,
+        "pressure_diff_1d": 0.9,
+        "wind_diff_1d": 1.5,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 1.5,
+        "wind_3d_mean": 9.767
+      },
+      "history": [
+        {
+          "date": "2015-05-27",
+          "aqi": 160.0,
+          "pm25": 60.5
+        },
+        {
+          "date": "2015-05-28",
+          "aqi": 83.0,
+          "pm25": 45.4
+        },
+        {
+          "date": "2015-05-29",
+          "aqi": 120.0,
+          "pm25": 49.5
+        },
+        {
+          "date": "2015-05-30",
+          "aqi": 120.0,
+          "pm25": 48.1
+        },
+        {
+          "date": "2015-05-31",
+          "aqi": 125.0,
+          "pm25": 53.4
+        },
+        {
+          "date": "2015-06-01",
+          "aqi": 165.0,
+          "pm25": 237.8
+        },
+        {
+          "date": "2015-06-02",
+          "aqi": 500.0,
+          "pm25": 539.1
+        }
+      ]
+    }
+  },
+  "Jaipur": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 79.0,
+        "AQI_lag_1": 69.0,
+        "AQI_lag_2": 75.0,
+        "AQI_lag_3": 89.0,
+        "AQI_lag_7": 80.0,
+        "PM2.5": 30.03,
+        "PM25_lag_1": 30.58,
+        "PM25_lag_2": 23.76,
+        "PM25_lag_7": 28.29,
+        "PM10": 64.26,
+        "NO2": 13.77,
+        "CO": 0.67,
+        "SO2": 10.36,
+        "O3": 50.71,
+        "PM_Ratio": 0.467,
+        "Combustion_Proxy": 24.8,
+        "AQI_roll_3D": 77.667,
+        "AQI_roll_7D": 90.429,
+        "PM25_roll_3D": 27.557,
+        "PM25_roll_7D": 33.614,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 40.7,
+        "temperature_2m_min": 29.2,
+        "temperature_2m_mean": 34.6,
+        "relative_humidity_2m_mean": 44.0,
+        "dew_point_2m_mean": 20.1,
+        "surface_pressure_mean": 952.8,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 13.1,
+        "wind_speed_10m_mean": 7.6,
+        "wind_gusts_10m_max": 33.1,
+        "shortwave_radiation_sum": 21.27,
+        "temp_diurnal_range": 11.5,
+        "dewpoint_depression": 14.5,
+        "wind_dir_sin": 0.982,
+        "wind_dir_cos": 0.191,
+        "pressure_diff_1d": 0.1,
+        "wind_diff_1d": -4.2,
+        "temp_diff_1d": -0.6,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 12.5
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 72.0,
+          "pm25": 24.1
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 76.0,
+          "pm25": 64.5
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 172.0,
+          "pm25": 35.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 89.0,
+          "pm25": 28.3
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 75.0,
+          "pm25": 23.8
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 69.0,
+          "pm25": 30.6
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 79.0,
+          "pm25": 30.0
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-04-08",
+      "features": {
+        "AQI": 457.0,
+        "AQI_lag_1": 132.0,
+        "AQI_lag_2": 137.0,
+        "AQI_lag_3": 144.0,
+        "AQI_lag_7": 109.0,
+        "PM2.5": 92.68,
+        "PM25_lag_1": 47.59,
+        "PM25_lag_2": 38.72,
+        "PM25_lag_7": 41.4,
+        "PM10": 473.02,
+        "NO2": 25.64,
+        "CO": 0.96,
+        "SO2": 13.03,
+        "O3": 62.1,
+        "PM_Ratio": 0.196,
+        "Combustion_Proxy": 39.63,
+        "AQI_roll_3D": 137.667,
+        "AQI_roll_7D": 126.286,
+        "PM25_roll_3D": 44.997,
+        "PM25_roll_7D": 43.796,
+        "Month_Sin": 0.866,
+        "Month_Cos": -0.5,
+        "DayOfWeek_Sin": 0.0,
+        "DayOfWeek_Cos": 1.0,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 37.7,
+        "temperature_2m_min": 22.2,
+        "temperature_2m_mean": 29.9,
+        "relative_humidity_2m_mean": 32.0,
+        "dew_point_2m_mean": 9.8,
+        "surface_pressure_mean": 957.6,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 18.0,
+        "wind_speed_10m_mean": 10.4,
+        "wind_gusts_10m_max": 42.5,
+        "shortwave_radiation_sum": 22.19,
+        "temp_diurnal_range": 15.5,
+        "dewpoint_depression": 20.1,
+        "wind_dir_sin": -0.035,
+        "wind_dir_cos": -0.999,
+        "pressure_diff_1d": 0.4,
+        "wind_diff_1d": -3.0,
+        "temp_diff_1d": -2.0,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 12.0
+      },
+      "history": [
+        {
+          "date": "2019-04-02",
+          "aqi": 109.0,
+          "pm25": 40.7
+        },
+        {
+          "date": "2019-04-03",
+          "aqi": 125.0,
+          "pm25": 44.6
+        },
+        {
+          "date": "2019-04-04",
+          "aqi": 128.0,
+          "pm25": 44.9
+        },
+        {
+          "date": "2019-04-05",
+          "aqi": 144.0,
+          "pm25": 48.7
+        },
+        {
+          "date": "2019-04-06",
+          "aqi": 137.0,
+          "pm25": 38.7
+        },
+        {
+          "date": "2019-04-07",
+          "aqi": 132.0,
+          "pm25": 47.6
+        },
+        {
+          "date": "2019-04-08",
+          "aqi": 457.0,
+          "pm25": 92.7
+        }
+      ]
+    }
+  },
+  "Jorapokhar": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 107.0,
+        "AQI_lag_1": 135.0,
+        "AQI_lag_2": 156.0,
+        "AQI_lag_3": 203.0,
+        "AQI_lag_7": 180.0,
+        "PM2.5": null,
+        "PM25_lag_1": null,
+        "PM25_lag_2": null,
+        "PM25_lag_7": null,
+        "PM10": 80.51,
+        "NO2": 10.8,
+        "CO": 1.68,
+        "SO2": 28.08,
+        "O3": 30.12,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 40.56,
+        "AQI_roll_3D": 164.667,
+        "AQI_roll_7D": 161.286,
+        "PM25_roll_3D": null,
+        "PM25_roll_7D": null,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 32.5,
+        "temperature_2m_min": 24.8,
+        "temperature_2m_mean": 28.2,
+        "relative_humidity_2m_mean": 82.0,
+        "dew_point_2m_mean": 24.7,
+        "surface_pressure_mean": 968.3,
+        "precipitation_sum": 6.6,
+        "rain_sum": 6.6,
+        "wind_speed_10m_max": 14.8,
+        "wind_speed_10m_mean": 6.3,
+        "wind_gusts_10m_max": 33.1,
+        "shortwave_radiation_sum": 19.72,
+        "temp_diurnal_range": 7.7,
+        "dewpoint_depression": 3.5,
+        "wind_dir_sin": -0.485,
+        "wind_dir_cos": -0.875,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": -1.5,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 19.9,
+        "wind_3d_mean": 8.367
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 103.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 110.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 242.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 203.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 156.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 135.0,
+          "pm25": null
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 107.0,
+          "pm25": null
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-11-15",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 377.0,
+        "AQI_lag_2": 382.0,
+        "AQI_lag_3": 308.0,
+        "AQI_lag_7": 445.0,
+        "PM2.5": null,
+        "PM25_lag_1": null,
+        "PM25_lag_2": null,
+        "PM25_lag_7": null,
+        "PM10": 454.92,
+        "NO2": 6.78,
+        "CO": 0.0,
+        "SO2": null,
+        "O3": 18.39,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 6.78,
+        "AQI_roll_3D": 355.667,
+        "AQI_roll_7D": 353.0,
+        "PM25_roll_3D": null,
+        "PM25_roll_7D": null,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 32.1,
+        "temperature_2m_min": 18.7,
+        "temperature_2m_mean": 24.7,
+        "relative_humidity_2m_mean": 53.0,
+        "dew_point_2m_mean": 13.0,
+        "surface_pressure_mean": 977.6,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 12.9,
+        "wind_speed_10m_mean": 7.2,
+        "wind_gusts_10m_max": 25.2,
+        "shortwave_radiation_sum": 16.77,
+        "temp_diurnal_range": 13.4,
+        "dewpoint_depression": 11.7,
+        "wind_dir_sin": -0.866,
+        "wind_dir_cos": -0.5,
+        "pressure_diff_1d": 1.5,
+        "wind_diff_1d": 0.8,
+        "temp_diff_1d": 1.3,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 6.267
+      },
+      "history": [
+        {
+          "date": "2018-11-09",
+          "aqi": 370.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-10",
+          "aqi": 279.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-11",
+          "aqi": 310.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-12",
+          "aqi": 308.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-13",
+          "aqi": 382.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-14",
+          "aqi": 377.0,
+          "pm25": null
+        },
+        {
+          "date": "2018-11-15",
+          "aqi": 500.0,
+          "pm25": null
+        }
+      ]
+    }
+  },
+  "Kochi": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 90.0,
+        "AQI_lag_1": 84.0,
+        "AQI_lag_2": 82.0,
+        "AQI_lag_3": 89.0,
+        "AQI_lag_7": 94.0,
+        "PM2.5": 19.36,
+        "PM25_lag_1": 19.95,
+        "PM25_lag_2": 13.42,
+        "PM25_lag_7": 27.62,
+        "PM10": 41.74,
+        "NO2": 2.42,
+        "CO": 1.67,
+        "SO2": 20.68,
+        "O3": 1.27,
+        "PM_Ratio": 0.464,
+        "Combustion_Proxy": 24.77,
+        "AQI_roll_3D": 85.0,
+        "AQI_roll_7D": 90.286,
+        "PM25_roll_3D": 16.553,
+        "PM25_roll_7D": 20.903,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 27.9,
+        "temperature_2m_min": 24.4,
+        "temperature_2m_mean": 26.2,
+        "relative_humidity_2m_mean": 90.0,
+        "dew_point_2m_mean": 24.5,
+        "surface_pressure_mean": 1005.7,
+        "precipitation_sum": 7.4,
+        "rain_sum": 7.4,
+        "wind_speed_10m_max": 14.4,
+        "wind_speed_10m_mean": 9.1,
+        "wind_gusts_10m_max": 35.3,
+        "shortwave_radiation_sum": 13.73,
+        "temp_diurnal_range": 3.5,
+        "dewpoint_depression": 1.7,
+        "wind_dir_sin": -0.799,
+        "wind_dir_cos": 0.602,
+        "pressure_diff_1d": -0.2,
+        "wind_diff_1d": -1.4,
+        "temp_diff_1d": 0.0,
+        "rain_3d_sum": 49.0,
+        "wind_3d_mean": 9.933
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 104.0,
+          "pm25": 37.6
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 91.0,
+          "pm25": 17.2
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 88.0,
+          "pm25": 14.3
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 89.0,
+          "pm25": 16.3
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 82.0,
+          "pm25": 13.4
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 84.0,
+          "pm25": 19.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 90.0,
+          "pm25": 19.4
+        }
+      ]
+    },
+    "peak": {
+      "date": "2020-02-19",
+      "features": {
+        "AQI": 277.0,
+        "AQI_lag_1": 129.0,
+        "AQI_lag_2": 115.0,
+        "AQI_lag_3": 117.0,
+        "AQI_lag_7": 127.0,
+        "PM2.5": 143.85,
+        "PM25_lag_1": 67.72,
+        "PM25_lag_2": 62.65,
+        "PM25_lag_7": 56.29,
+        "PM10": 201.76,
+        "NO2": 26.94,
+        "CO": 1.57,
+        "SO2": 23.25,
+        "O3": 15.5,
+        "PM_Ratio": 0.713,
+        "Combustion_Proxy": 51.76,
+        "AQI_roll_3D": 120.333,
+        "AQI_roll_7D": 123.286,
+        "PM25_roll_3D": 60.52,
+        "PM25_roll_7D": 60.346,
+        "Month_Sin": 0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.1,
+        "temperature_2m_min": 24.4,
+        "temperature_2m_mean": 27.5,
+        "relative_humidity_2m_mean": 73.0,
+        "dew_point_2m_mean": 21.9,
+        "surface_pressure_mean": 1010.9,
+        "precipitation_sum": 0.1,
+        "rain_sum": 0.1,
+        "wind_speed_10m_max": 19.2,
+        "wind_speed_10m_mean": 8.9,
+        "wind_gusts_10m_max": 40.7,
+        "shortwave_radiation_sum": 23.51,
+        "temp_diurnal_range": 6.7,
+        "dewpoint_depression": 5.6,
+        "wind_dir_sin": -0.616,
+        "wind_dir_cos": -0.788,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": -0.2,
+        "temp_diff_1d": -0.2,
+        "rain_3d_sum": 0.1,
+        "wind_3d_mean": 9.033
+      },
+      "history": [
+        {
+          "date": "2020-02-13",
+          "aqi": 122.0,
+          "pm25": 60.3
+        },
+        {
+          "date": "2020-02-14",
+          "aqi": 123.0,
+          "pm25": 59.8
+        },
+        {
+          "date": "2020-02-15",
+          "aqi": 130.0,
+          "pm25": 64.4
+        },
+        {
+          "date": "2020-02-16",
+          "aqi": 117.0,
+          "pm25": 51.2
+        },
+        {
+          "date": "2020-02-17",
+          "aqi": 115.0,
+          "pm25": 62.6
+        },
+        {
+          "date": "2020-02-18",
+          "aqi": 129.0,
+          "pm25": 67.7
+        },
+        {
+          "date": "2020-02-19",
+          "aqi": 277.0,
+          "pm25": 143.8
+        }
+      ]
+    }
+  },
+  "Kolkata": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 47.0,
+        "AQI_lag_1": 48.0,
+        "AQI_lag_2": 43.0,
+        "AQI_lag_3": 37.0,
+        "AQI_lag_7": 45.0,
+        "PM2.5": 14.0,
+        "PM25_lag_1": 14.53,
+        "PM25_lag_2": 10.58,
+        "PM25_lag_7": 15.9,
+        "PM10": 35.85,
+        "NO2": 12.29,
+        "CO": 0.37,
+        "SO2": 5.66,
+        "O3": 24.59,
+        "PM_Ratio": 0.391,
+        "Combustion_Proxy": 18.32,
+        "AQI_roll_3D": 42.667,
+        "AQI_roll_7D": 45.571,
+        "PM25_roll_3D": 11.0,
+        "PM25_roll_7D": 13.0,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.2,
+        "temperature_2m_min": 25.3,
+        "temperature_2m_mean": 28.6,
+        "relative_humidity_2m_mean": 87.0,
+        "dew_point_2m_mean": 26.1,
+        "surface_pressure_mean": 1001.5,
+        "precipitation_sum": 6.9,
+        "rain_sum": 6.9,
+        "wind_speed_10m_max": 17.3,
+        "wind_speed_10m_mean": 11.1,
+        "wind_gusts_10m_max": 30.6,
+        "shortwave_radiation_sum": 17.01,
+        "temp_diurnal_range": 5.9,
+        "dewpoint_depression": 2.5,
+        "wind_dir_sin": -0.07,
+        "wind_dir_cos": -0.998,
+        "pressure_diff_1d": 0.0,
+        "wind_diff_1d": 1.7,
+        "temp_diff_1d": 0.8,
+        "rain_3d_sum": 22.3,
+        "wind_3d_mean": 11.133
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 52.0,
+          "pm25": 17.0
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 52.0,
+          "pm25": 15.5
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 42.0,
+          "pm25": 9.6
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 37.0,
+          "pm25": 7.9
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 43.0,
+          "pm25": 10.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 48.0,
+          "pm25": 14.5
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 47.0,
+          "pm25": 14.0
+        }
+      ]
+    },
+    "peak": {
+      "date": "2019-01-23",
+      "features": {
+        "AQI": 475.0,
+        "AQI_lag_1": 463.0,
+        "AQI_lag_2": 425.0,
+        "AQI_lag_3": 407.0,
+        "AQI_lag_7": 338.0,
+        "PM2.5": 282.8,
+        "PM25_lag_1": 304.74,
+        "PM25_lag_2": 266.1,
+        "PM25_lag_7": 157.3,
+        "PM10": 396.97,
+        "NO2": 105.5,
+        "CO": 2.44,
+        "SO2": 12.3,
+        "O3": 26.88,
+        "PM_Ratio": 0.712,
+        "Combustion_Proxy": 120.24,
+        "AQI_roll_3D": 431.667,
+        "AQI_roll_7D": 397.714,
+        "PM25_roll_3D": 274.42,
+        "PM25_roll_7D": 241.331,
+        "Month_Sin": 0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.2,
+        "temperature_2m_min": 14.4,
+        "temperature_2m_mean": 20.4,
+        "relative_humidity_2m_mean": 66.0,
+        "dew_point_2m_mean": 12.9,
+        "surface_pressure_mean": 1014.2,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 10.1,
+        "wind_speed_10m_mean": 6.9,
+        "wind_gusts_10m_max": 17.6,
+        "shortwave_radiation_sum": 15.79,
+        "temp_diurnal_range": 13.8,
+        "dewpoint_depression": 7.5,
+        "wind_dir_sin": 0.07,
+        "wind_dir_cos": -0.998,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": 1.5,
+        "temp_diff_1d": 0.5,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 6.233
+      },
+      "history": [
+        {
+          "date": "2019-01-17",
+          "aqi": 349.0,
+          "pm25": 208.8
+        },
+        {
+          "date": "2019-01-18",
+          "aqi": 381.0,
+          "pm25": 230.9
+        },
+        {
+          "date": "2019-01-19",
+          "aqi": 421.0,
+          "pm25": 269.1
+        },
+        {
+          "date": "2019-01-20",
+          "aqi": 407.0,
+          "pm25": 252.4
+        },
+        {
+          "date": "2019-01-21",
+          "aqi": 425.0,
+          "pm25": 266.1
+        },
+        {
+          "date": "2019-01-22",
+          "aqi": 463.0,
+          "pm25": 304.7
+        },
+        {
+          "date": "2019-01-23",
+          "aqi": 475.0,
+          "pm25": 282.8
+        }
+      ]
+    }
+  },
+  "Lucknow": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 69.0,
+        "AQI_lag_1": 65.0,
+        "AQI_lag_2": 77.0,
+        "AQI_lag_3": 74.0,
+        "AQI_lag_7": 72.0,
+        "PM2.5": 38.27,
+        "PM25_lag_1": 30.19,
+        "PM25_lag_2": 34.58,
+        "PM25_lag_7": 34.52,
+        "PM10": null,
+        "NO2": 11.94,
+        "CO": 0.72,
+        "SO2": 4.31,
+        "O3": 41.17,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 16.97,
+        "AQI_roll_3D": 72.0,
+        "AQI_roll_7D": 82.143,
+        "PM25_roll_3D": 32.333,
+        "PM25_roll_7D": 38.733,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.7,
+        "temperature_2m_min": 24.8,
+        "temperature_2m_mean": 28.6,
+        "relative_humidity_2m_mean": 81.0,
+        "dew_point_2m_mean": 25.0,
+        "surface_pressure_mean": 986.7,
+        "precipitation_sum": 1.5,
+        "rain_sum": 1.5,
+        "wind_speed_10m_max": 12.4,
+        "wind_speed_10m_mean": 9.0,
+        "wind_gusts_10m_max": 25.6,
+        "shortwave_radiation_sum": 18.82,
+        "temp_diurnal_range": 6.9,
+        "dewpoint_depression": 3.6,
+        "wind_dir_sin": 0.961,
+        "wind_dir_cos": 0.276,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": -0.8,
+        "temp_diff_1d": 1.0,
+        "rain_3d_sum": 36.4,
+        "wind_3d_mean": 9.933
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 90.0,
+          "pm25": 45.7
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 116.0,
+          "pm25": 55.0
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 81.0,
+          "pm25": 38.9
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 74.0,
+          "pm25": 32.2
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 77.0,
+          "pm25": 34.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 65.0,
+          "pm25": 30.2
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 69.0,
+          "pm25": 38.3
+        }
+      ]
+    },
+    "peak": {
+      "date": "2015-12-06",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 452.0,
+        "AQI_lag_2": 381.0,
+        "AQI_lag_3": 259.0,
+        "AQI_lag_7": 424.0,
+        "PM2.5": 371.89,
+        "PM25_lag_1": 358.43,
+        "PM25_lag_2": 245.14,
+        "PM25_lag_7": 226.18,
+        "PM10": null,
+        "NO2": 40.73,
+        "CO": 3.52,
+        "SO2": 6.34,
+        "O3": 43.58,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 50.59,
+        "AQI_roll_3D": 364.0,
+        "AQI_roll_7D": 365.571,
+        "PM25_roll_3D": 266.707,
+        "PM25_roll_7D": 221.024,
+        "Month_Sin": -0.0,
+        "Month_Cos": 1.0,
+        "DayOfWeek_Sin": -0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 24.9,
+        "temperature_2m_min": 15.2,
+        "temperature_2m_mean": 19.9,
+        "relative_humidity_2m_mean": 69.0,
+        "dew_point_2m_mean": 13.7,
+        "surface_pressure_mean": 1001.3,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 6.2,
+        "wind_speed_10m_mean": 4.2,
+        "wind_gusts_10m_max": 16.9,
+        "shortwave_radiation_sum": 13.15,
+        "temp_diurnal_range": 9.7,
+        "dewpoint_depression": 6.2,
+        "wind_dir_sin": 0.743,
+        "wind_dir_cos": 0.669,
+        "pressure_diff_1d": 0.6,
+        "wind_diff_1d": -1.1,
+        "temp_diff_1d": 0.8,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 5.967
+      },
+      "history": [
+        {
+          "date": "2015-11-30",
+          "aqi": 387.0,
+          "pm25": 246.4
+        },
+        {
+          "date": "2015-12-01",
+          "aqi": 417.0,
+          "pm25": 214.0
+        },
+        {
+          "date": "2015-12-02",
+          "aqi": 239.0,
+          "pm25": 60.5
+        },
+        {
+          "date": "2015-12-03",
+          "aqi": 259.0,
+          "pm25": 196.6
+        },
+        {
+          "date": "2015-12-04",
+          "aqi": 381.0,
+          "pm25": 245.1
+        },
+        {
+          "date": "2015-12-05",
+          "aqi": 452.0,
+          "pm25": 358.4
+        },
+        {
+          "date": "2015-12-06",
+          "aqi": 500.0,
+          "pm25": 371.9
+        }
+      ]
+    }
+  },
+  "Mumbai": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 54.0,
+        "AQI_lag_1": 54.0,
+        "AQI_lag_2": 64.0,
+        "AQI_lag_3": 64.0,
+        "AQI_lag_7": 59.0,
+        "PM2.5": 4.66,
+        "PM25_lag_1": 7.88,
+        "PM25_lag_2": 12.33,
+        "PM25_lag_7": 9.56,
+        "PM10": 13.87,
+        "NO2": 8.02,
+        "CO": 0.36,
+        "SO2": 13.4,
+        "O3": 6.94,
+        "PM_Ratio": 0.336,
+        "Combustion_Proxy": 21.78,
+        "AQI_roll_3D": 60.667,
+        "AQI_roll_7D": 58.857,
+        "PM25_roll_3D": 12.75,
+        "PM25_roll_7D": 11.743,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.3,
+        "temperature_2m_min": 26.3,
+        "temperature_2m_mean": 27.3,
+        "relative_humidity_2m_mean": 89.0,
+        "dew_point_2m_mean": 25.2,
+        "surface_pressure_mean": 1001.6,
+        "precipitation_sum": 18.2,
+        "rain_sum": 18.2,
+        "wind_speed_10m_max": 18.1,
+        "wind_speed_10m_mean": 11.3,
+        "wind_gusts_10m_max": 36.7,
+        "shortwave_radiation_sum": 10.76,
+        "temp_diurnal_range": 2.0,
+        "dewpoint_depression": 2.1,
+        "wind_dir_sin": -0.017,
+        "wind_dir_cos": -1.0,
+        "pressure_diff_1d": -1.5,
+        "wind_diff_1d": 3.5,
+        "temp_diff_1d": 0.1,
+        "rain_3d_sum": 51.0,
+        "wind_3d_mean": 9.9
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 55.0,
+          "pm25": 8.7
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 59.0,
+          "pm25": 11.8
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 57.0,
+          "pm25": 13.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 64.0,
+          "pm25": 18.0
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 64.0,
+          "pm25": 12.3
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 54.0,
+          "pm25": 7.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 54.0,
+          "pm25": 4.7
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-11-10",
+      "features": {
+        "AQI": 307.0,
+        "AQI_lag_1": 195.0,
+        "AQI_lag_2": 299.0,
+        "AQI_lag_3": 184.0,
+        "AQI_lag_7": 132.0,
+        "PM2.5": 122.18,
+        "PM25_lag_1": 93.59,
+        "PM25_lag_2": 130.47,
+        "PM25_lag_7": 40.22,
+        "PM10": 272.19,
+        "NO2": 39.76,
+        "CO": 2.92,
+        "SO2": 29.82,
+        "O3": 64.46,
+        "PM_Ratio": 0.449,
+        "Combustion_Proxy": 72.5,
+        "AQI_roll_3D": 226.0,
+        "AQI_roll_7D": 160.571,
+        "PM25_roll_3D": 97.23,
+        "PM25_roll_7D": 67.066,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": -0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 33.8,
+        "temperature_2m_min": 23.3,
+        "temperature_2m_mean": 28.0,
+        "relative_humidity_2m_mean": 63.0,
+        "dew_point_2m_mean": 19.7,
+        "surface_pressure_mean": 1010.3,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 17.5,
+        "wind_speed_10m_mean": 10.1,
+        "wind_gusts_10m_max": 34.2,
+        "shortwave_radiation_sum": 19.17,
+        "temp_diurnal_range": 10.5,
+        "dewpoint_depression": 8.3,
+        "wind_dir_sin": -0.391,
+        "wind_dir_cos": 0.921,
+        "pressure_diff_1d": 0.8,
+        "wind_diff_1d": 2.2,
+        "temp_diff_1d": 0.1,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 8.833
+      },
+      "history": [
+        {
+          "date": "2018-11-03",
+          "aqi": 132.0,
+          "pm25": 40.2
+        },
+        {
+          "date": "2018-11-04",
+          "aqi": 100.0,
+          "pm25": 37.4
+        },
+        {
+          "date": "2018-11-06",
+          "aqi": 112.0,
+          "pm25": 65.2
+        },
+        {
+          "date": "2018-11-07",
+          "aqi": 184.0,
+          "pm25": 67.6
+        },
+        {
+          "date": "2018-11-08",
+          "aqi": 299.0,
+          "pm25": 130.5
+        },
+        {
+          "date": "2018-11-09",
+          "aqi": 195.0,
+          "pm25": 93.6
+        },
+        {
+          "date": "2018-11-10",
+          "aqi": 307.0,
+          "pm25": 122.2
+        }
+      ]
+    }
+  },
+  "Patna": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 93.0,
+        "AQI_lag_1": 88.0,
+        "AQI_lag_2": 82.0,
+        "AQI_lag_3": 65.0,
+        "AQI_lag_7": 74.0,
+        "PM2.5": 29.76,
+        "PM25_lag_1": 17.24,
+        "PM25_lag_2": 19.27,
+        "PM25_lag_7": 20.71,
+        "PM10": 60.68,
+        "NO2": 27.5,
+        "CO": 0.83,
+        "SO2": 3.91,
+        "O3": 21.7,
+        "PM_Ratio": 0.49,
+        "Combustion_Proxy": 32.24,
+        "AQI_roll_3D": 78.333,
+        "AQI_roll_7D": 78.857,
+        "PM25_roll_3D": 18.073,
+        "PM25_roll_7D": 21.631,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 32.0,
+        "temperature_2m_min": 26.0,
+        "temperature_2m_mean": 28.8,
+        "relative_humidity_2m_mean": 87.0,
+        "dew_point_2m_mean": 26.2,
+        "surface_pressure_mean": 995.8,
+        "precipitation_sum": 14.0,
+        "rain_sum": 14.0,
+        "wind_speed_10m_max": 11.7,
+        "wind_speed_10m_mean": 7.8,
+        "wind_gusts_10m_max": 30.2,
+        "shortwave_radiation_sum": 17.45,
+        "temp_diurnal_range": 6.0,
+        "dewpoint_depression": 2.6,
+        "wind_dir_sin": 0.966,
+        "wind_dir_cos": -0.259,
+        "pressure_diff_1d": 0.2,
+        "wind_diff_1d": 0.2,
+        "temp_diff_1d": 1.7,
+        "rain_3d_sum": 145.0,
+        "wind_3d_mean": 7.4
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 84.0,
+          "pm25": 25.6
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 88.0,
+          "pm25": 27.7
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 71.0,
+          "pm25": 23.2
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 65.0,
+          "pm25": 17.7
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 82.0,
+          "pm25": 19.3
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 88.0,
+          "pm25": 17.2
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 93.0,
+          "pm25": 29.8
+        }
+      ]
+    },
+    "peak": {
+      "date": "2015-12-30",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 498.0,
+        "AQI_lag_2": 477.0,
+        "AQI_lag_3": 390.0,
+        "AQI_lag_7": 428.0,
+        "PM2.5": 498.75,
+        "PM25_lag_1": 391.47,
+        "PM25_lag_2": 364.83,
+        "PM25_lag_7": 281.18,
+        "PM10": null,
+        "NO2": 51.59,
+        "CO": 8.06,
+        "SO2": 4.57,
+        "O3": 42.46,
+        "PM_Ratio": null,
+        "Combustion_Proxy": 64.22,
+        "AQI_roll_3D": 455.0,
+        "AQI_roll_7D": 429.571,
+        "PM25_roll_3D": 360.267,
+        "PM25_roll_7D": 302.9,
+        "Month_Sin": -0.0,
+        "Month_Cos": 1.0,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 23.2,
+        "temperature_2m_min": 10.4,
+        "temperature_2m_mean": 17.1,
+        "relative_humidity_2m_mean": 75.0,
+        "dew_point_2m_mean": 12.0,
+        "surface_pressure_mean": 1011.0,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 7.8,
+        "wind_speed_10m_mean": 3.8,
+        "wind_gusts_10m_max": 13.0,
+        "shortwave_radiation_sum": 14.61,
+        "temp_diurnal_range": 12.8,
+        "dewpoint_depression": 5.1,
+        "wind_dir_sin": 0.809,
+        "wind_dir_cos": -0.588,
+        "pressure_diff_1d": -0.3,
+        "wind_diff_1d": -2.2,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 5.6
+      },
+      "history": [
+        {
+          "date": "2015-12-24",
+          "aqi": 430.0,
+          "pm25": 284.0
+        },
+        {
+          "date": "2015-12-25",
+          "aqi": 405.0,
+          "pm25": 255.3
+        },
+        {
+          "date": "2015-12-26",
+          "aqi": 379.0,
+          "pm25": 219.0
+        },
+        {
+          "date": "2015-12-27",
+          "aqi": 390.0,
+          "pm25": 324.5
+        },
+        {
+          "date": "2015-12-28",
+          "aqi": 477.0,
+          "pm25": 364.8
+        },
+        {
+          "date": "2015-12-29",
+          "aqi": 498.0,
+          "pm25": 391.5
+        },
+        {
+          "date": "2015-12-30",
+          "aqi": 500.0,
+          "pm25": 498.8
+        }
+      ]
+    }
+  },
+  "Shillong": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 21.0,
+        "AQI_lag_1": 26.0,
+        "AQI_lag_2": 53.0,
+        "AQI_lag_3": 35.0,
+        "AQI_lag_7": 46.0,
+        "PM2.5": 14.74,
+        "PM25_lag_1": 9.53,
+        "PM25_lag_2": 13.55,
+        "PM25_lag_7": 9.65,
+        "PM10": 20.8,
+        "NO2": 2.85,
+        "CO": 0.2,
+        "SO2": 5.05,
+        "O3": 6.2,
+        "PM_Ratio": 0.709,
+        "Combustion_Proxy": 8.1,
+        "AQI_roll_3D": 38.0,
+        "AQI_roll_7D": 35.857,
+        "PM25_roll_3D": 10.83,
+        "PM25_roll_7D": 9.757,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 24.1,
+        "temperature_2m_min": 17.8,
+        "temperature_2m_mean": 20.6,
+        "relative_humidity_2m_mean": 87.0,
+        "dew_point_2m_mean": 18.3,
+        "surface_pressure_mean": 849.5,
+        "precipitation_sum": 4.7,
+        "rain_sum": 4.7,
+        "wind_speed_10m_max": 12.6,
+        "wind_speed_10m_mean": 7.0,
+        "wind_gusts_10m_max": 32.0,
+        "shortwave_radiation_sum": 16.66,
+        "temp_diurnal_range": 6.3,
+        "dewpoint_depression": 2.3,
+        "wind_dir_sin": -0.53,
+        "wind_dir_cos": -0.848,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": 0.9,
+        "temp_diff_1d": -0.2,
+        "rain_3d_sum": 100.5,
+        "wind_3d_mean": 6.233
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 47.0,
+          "pm25": 10.2
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 19.0,
+          "pm25": 9.6
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 25.0,
+          "pm25": 6.3
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 35.0,
+          "pm25": 9.4
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 53.0,
+          "pm25": 13.6
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 26.0,
+          "pm25": 9.5
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 21.0,
+          "pm25": 14.7
+        }
+      ]
+    },
+    "peak": {
+      "date": "2020-02-19",
+      "features": {
+        "AQI": 182.0,
+        "AQI_lag_1": 149.0,
+        "AQI_lag_2": 140.0,
+        "AQI_lag_3": 130.0,
+        "AQI_lag_7": 71.0,
+        "PM2.5": 92.18,
+        "PM25_lag_1": 75.12,
+        "PM25_lag_2": 77.93,
+        "PM25_lag_7": 40.08,
+        "PM10": 120.62,
+        "NO2": 2.79,
+        "CO": 0.59,
+        "SO2": 9.91,
+        "O3": 33.69,
+        "PM_Ratio": 0.764,
+        "Combustion_Proxy": 13.29,
+        "AQI_roll_3D": 139.667,
+        "AQI_roll_7D": 114.286,
+        "PM25_roll_3D": 72.177,
+        "PM25_roll_7D": 63.103,
+        "Month_Sin": 0.866,
+        "Month_Cos": 0.5,
+        "DayOfWeek_Sin": 0.975,
+        "DayOfWeek_Cos": -0.223,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 17.2,
+        "temperature_2m_min": 8.6,
+        "temperature_2m_mean": 12.5,
+        "relative_humidity_2m_mean": 79.0,
+        "dew_point_2m_mean": 8.6,
+        "surface_pressure_mean": 854.0,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 5.2,
+        "wind_speed_10m_mean": 2.8,
+        "wind_gusts_10m_max": 17.6,
+        "shortwave_radiation_sum": 16.29,
+        "temp_diurnal_range": 8.6,
+        "dewpoint_depression": 3.9,
+        "wind_dir_sin": -0.53,
+        "wind_dir_cos": -0.848,
+        "pressure_diff_1d": 1.7,
+        "wind_diff_1d": -6.0,
+        "temp_diff_1d": 0.2,
+        "rain_3d_sum": 0.2,
+        "wind_3d_mean": 5.1
+      },
+      "history": [
+        {
+          "date": "2020-02-13",
+          "aqi": 77.0,
+          "pm25": 49.1
+        },
+        {
+          "date": "2020-02-14",
+          "aqi": 90.0,
+          "pm25": 54.7
+        },
+        {
+          "date": "2020-02-15",
+          "aqi": 143.0,
+          "pm25": 81.4
+        },
+        {
+          "date": "2020-02-16",
+          "aqi": 130.0,
+          "pm25": 63.5
+        },
+        {
+          "date": "2020-02-17",
+          "aqi": 140.0,
+          "pm25": 77.9
+        },
+        {
+          "date": "2020-02-18",
+          "aqi": 149.0,
+          "pm25": 75.1
+        },
+        {
+          "date": "2020-02-19",
+          "aqi": 182.0,
+          "pm25": 92.2
+        }
+      ]
+    }
+  },
+  "Talcher": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 86.0,
+        "AQI_lag_1": 99.0,
+        "AQI_lag_2": 98.0,
+        "AQI_lag_3": 90.0,
+        "AQI_lag_7": 40.0,
+        "PM2.5": 18.62,
+        "PM25_lag_1": 20.37,
+        "PM25_lag_2": 24.88,
+        "PM25_lag_7": 18.24,
+        "PM10": 23.26,
+        "NO2": 26.53,
+        "CO": 1.3,
+        "SO2": 14.34,
+        "O3": 28.77,
+        "PM_Ratio": 0.801,
+        "Combustion_Proxy": 42.17,
+        "AQI_roll_3D": 95.667,
+        "AQI_roll_7D": 77.571,
+        "PM25_roll_3D": 22.0,
+        "PM25_roll_7D": 17.65,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 33.4,
+        "temperature_2m_min": 25.6,
+        "temperature_2m_mean": 28.6,
+        "relative_humidity_2m_mean": 84.0,
+        "dew_point_2m_mean": 25.5,
+        "surface_pressure_mean": 993.9,
+        "precipitation_sum": 1.8,
+        "rain_sum": 1.8,
+        "wind_speed_10m_max": 11.9,
+        "wind_speed_10m_mean": 5.4,
+        "wind_gusts_10m_max": 25.9,
+        "shortwave_radiation_sum": 21.16,
+        "temp_diurnal_range": 7.8,
+        "dewpoint_depression": 3.1,
+        "wind_dir_sin": 0.276,
+        "wind_dir_cos": -0.961,
+        "pressure_diff_1d": -0.4,
+        "wind_diff_1d": 1.5,
+        "temp_diff_1d": 0.9,
+        "rain_3d_sum": 13.6,
+        "wind_3d_mean": 5.067
+      },
+      "history": [
+        {
+          "date": "2020-05-31",
+          "aqi": 86.0,
+          "pm25": 17.1
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 75.0,
+          "pm25": 12.0
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 79.0,
+          "pm25": 13.2
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 90.0,
+          "pm25": 20.8
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 98.0,
+          "pm25": 24.9
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 99.0,
+          "pm25": 20.4
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 86.0,
+          "pm25": 18.6
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-11-27",
+      "features": {
+        "AQI": 500.0,
+        "AQI_lag_1": 386.0,
+        "AQI_lag_2": 330.0,
+        "AQI_lag_3": 360.0,
+        "AQI_lag_7": 408.0,
+        "PM2.5": 110.22,
+        "PM25_lag_1": 86.22,
+        "PM25_lag_2": 66.46,
+        "PM25_lag_7": 107.97,
+        "PM10": 528.3,
+        "NO2": 0.32,
+        "CO": 1.92,
+        "SO2": 26.37,
+        "O3": 8.15,
+        "PM_Ratio": 0.209,
+        "Combustion_Proxy": 28.61,
+        "AQI_roll_3D": 358.667,
+        "AQI_roll_7D": 390.429,
+        "PM25_roll_3D": 72.95,
+        "PM25_roll_7D": 83.866,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.1,
+        "temperature_2m_min": 16.4,
+        "temperature_2m_mean": 22.3,
+        "relative_humidity_2m_mean": 64.0,
+        "dew_point_2m_mean": 14.7,
+        "surface_pressure_mean": 1006.6,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 9.8,
+        "wind_speed_10m_mean": 5.1,
+        "wind_gusts_10m_max": 19.1,
+        "shortwave_radiation_sum": 15.45,
+        "temp_diurnal_range": 11.7,
+        "dewpoint_depression": 7.6,
+        "wind_dir_sin": 0.809,
+        "wind_dir_cos": -0.588,
+        "pressure_diff_1d": 1.4,
+        "wind_diff_1d": 0.5,
+        "temp_diff_1d": 0.8,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 5.7
+      },
+      "history": [
+        {
+          "date": "2018-11-21",
+          "aqi": 431.0,
+          "pm25": 93.4
+        },
+        {
+          "date": "2018-11-22",
+          "aqi": 396.0,
+          "pm25": 85.0
+        },
+        {
+          "date": "2018-11-23",
+          "aqi": 422.0,
+          "pm25": 81.8
+        },
+        {
+          "date": "2018-11-24",
+          "aqi": 360.0,
+          "pm25": 66.2
+        },
+        {
+          "date": "2018-11-25",
+          "aqi": 330.0,
+          "pm25": 66.5
+        },
+        {
+          "date": "2018-11-26",
+          "aqi": 386.0,
+          "pm25": 86.2
+        },
+        {
+          "date": "2018-11-27",
+          "aqi": 500.0,
+          "pm25": 110.2
+        }
+      ]
+    }
+  },
+  "Thiruvananthapuram": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 40.0,
+        "AQI_lag_1": 49.0,
+        "AQI_lag_2": 43.0,
+        "AQI_lag_3": 42.0,
+        "AQI_lag_7": 50.0,
+        "PM2.5": 20.66,
+        "PM25_lag_1": 23.17,
+        "PM25_lag_2": 22.51,
+        "PM25_lag_7": 28.45,
+        "PM10": 41.53,
+        "NO2": 9.93,
+        "CO": 0.53,
+        "SO2": 8.4,
+        "O3": 26.0,
+        "PM_Ratio": 0.497,
+        "Combustion_Proxy": 18.86,
+        "AQI_roll_3D": 44.667,
+        "AQI_roll_7D": 51.143,
+        "PM25_roll_3D": 21.247,
+        "PM25_roll_7D": 24.809,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 28.1,
+        "temperature_2m_min": 24.8,
+        "temperature_2m_mean": 26.3,
+        "relative_humidity_2m_mean": 89.0,
+        "dew_point_2m_mean": 24.3,
+        "surface_pressure_mean": 1005.2,
+        "precipitation_sum": 1.5,
+        "rain_sum": 1.5,
+        "wind_speed_10m_max": 17.7,
+        "wind_speed_10m_mean": 13.2,
+        "wind_gusts_10m_max": 43.6,
+        "shortwave_radiation_sum": 18.93,
+        "temp_diurnal_range": 3.3,
+        "dewpoint_depression": 2.0,
+        "wind_dir_sin": -0.788,
+        "wind_dir_cos": 0.616,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": -3.2,
+        "temp_diff_1d": 0.4,
+        "rain_3d_sum": 8.7,
+        "wind_3d_mean": 14.367
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 70.0,
+          "pm25": 34.7
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 58.0,
+          "pm25": 28.0
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 46.0,
+          "pm25": 18.8
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 42.0,
+          "pm25": 18.1
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 43.0,
+          "pm25": 22.5
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 49.0,
+          "pm25": 23.2
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 40.0,
+          "pm25": 20.7
+        }
+      ]
+    },
+    "peak": {
+      "date": "2017-11-26",
+      "features": {
+        "AQI": 230.0,
+        "AQI_lag_1": 162.0,
+        "AQI_lag_2": 87.0,
+        "AQI_lag_3": 91.0,
+        "AQI_lag_7": 81.0,
+        "PM2.5": 80.06,
+        "PM25_lag_1": 93.79,
+        "PM25_lag_2": 62.96,
+        "PM25_lag_7": 39.43,
+        "PM10": 102.32,
+        "NO2": 10.95,
+        "CO": 1.33,
+        "SO2": 3.84,
+        "O3": 7.78,
+        "PM_Ratio": 0.782,
+        "Combustion_Proxy": 16.12,
+        "AQI_roll_3D": 113.333,
+        "AQI_roll_7D": 90.429,
+        "PM25_roll_3D": 65.633,
+        "PM25_roll_7D": 44.126,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": -0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 1.0,
+        "temperature_2m_max": 28.0,
+        "temperature_2m_min": 22.9,
+        "temperature_2m_mean": 25.4,
+        "relative_humidity_2m_mean": 90.0,
+        "dew_point_2m_mean": 23.6,
+        "surface_pressure_mean": 1009.8,
+        "precipitation_sum": 9.5,
+        "rain_sum": 9.5,
+        "wind_speed_10m_max": 10.2,
+        "wind_speed_10m_mean": 5.7,
+        "wind_gusts_10m_max": 37.8,
+        "shortwave_radiation_sum": 7.37,
+        "temp_diurnal_range": 5.1,
+        "dewpoint_depression": 1.8,
+        "wind_dir_sin": -0.839,
+        "wind_dir_cos": 0.545,
+        "pressure_diff_1d": 0.1,
+        "wind_diff_1d": 0.7,
+        "temp_diff_1d": -0.6,
+        "rain_3d_sum": 12.1,
+        "wind_3d_mean": 5.967
+      },
+      "history": [
+        {
+          "date": "2017-11-20",
+          "aqi": 69.0,
+          "pm25": 27.4
+        },
+        {
+          "date": "2017-11-21",
+          "aqi": 63.0,
+          "pm25": 18.0
+        },
+        {
+          "date": "2017-11-22",
+          "aqi": 80.0,
+          "pm25": 27.2
+        },
+        {
+          "date": "2017-11-23",
+          "aqi": 91.0,
+          "pm25": 40.1
+        },
+        {
+          "date": "2017-11-24",
+          "aqi": 87.0,
+          "pm25": 63.0
+        },
+        {
+          "date": "2017-11-25",
+          "aqi": 162.0,
+          "pm25": 93.8
+        },
+        {
+          "date": "2017-11-26",
+          "aqi": 230.0,
+          "pm25": 80.1
+        }
+      ]
+    }
+  },
+  "Visakhapatnam": {
+    "latest": {
+      "date": "2020-06-30",
+      "features": {
+        "AQI": 54.0,
+        "AQI_lag_1": 68.0,
+        "AQI_lag_2": 70.0,
+        "AQI_lag_3": 41.0,
+        "AQI_lag_7": 100.0,
+        "PM2.5": 16.64,
+        "PM25_lag_1": 22.91,
+        "PM25_lag_2": 24.38,
+        "PM25_lag_7": 25.4,
+        "PM10": 49.97,
+        "NO2": 29.26,
+        "CO": 0.52,
+        "SO2": 9.84,
+        "O3": 28.3,
+        "PM_Ratio": 0.333,
+        "Combustion_Proxy": 39.62,
+        "AQI_roll_3D": 59.667,
+        "AQI_roll_7D": 69.857,
+        "PM25_roll_3D": 20.77,
+        "PM25_roll_7D": 20.45,
+        "Month_Sin": 0.0,
+        "Month_Cos": -1.0,
+        "DayOfWeek_Sin": 0.782,
+        "DayOfWeek_Cos": 0.623,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 31.4,
+        "temperature_2m_min": 26.5,
+        "temperature_2m_mean": 28.9,
+        "relative_humidity_2m_mean": 81.0,
+        "dew_point_2m_mean": 25.2,
+        "surface_pressure_mean": 1001.1,
+        "precipitation_sum": 3.3,
+        "rain_sum": 3.3,
+        "wind_speed_10m_max": 19.9,
+        "wind_speed_10m_mean": 10.9,
+        "wind_gusts_10m_max": 39.6,
+        "shortwave_radiation_sum": 20.13,
+        "temp_diurnal_range": 4.9,
+        "dewpoint_depression": 3.7,
+        "wind_dir_sin": -0.391,
+        "wind_dir_cos": -0.921,
+        "pressure_diff_1d": -0.1,
+        "wind_diff_1d": 1.1,
+        "temp_diff_1d": -0.3,
+        "rain_3d_sum": 7.8,
+        "wind_3d_mean": 10.933
+      },
+      "history": [
+        {
+          "date": "2020-06-24",
+          "aqi": 86.0,
+          "pm25": 34.4
+        },
+        {
+          "date": "2020-06-25",
+          "aqi": 77.0,
+          "pm25": 13.4
+        },
+        {
+          "date": "2020-06-26",
+          "aqi": 47.0,
+          "pm25": 7.6
+        },
+        {
+          "date": "2020-06-27",
+          "aqi": 41.0,
+          "pm25": 15.0
+        },
+        {
+          "date": "2020-06-28",
+          "aqi": 70.0,
+          "pm25": 24.4
+        },
+        {
+          "date": "2020-06-29",
+          "aqi": 68.0,
+          "pm25": 22.9
+        },
+        {
+          "date": "2020-06-30",
+          "aqi": 54.0,
+          "pm25": 16.6
+        }
+      ]
+    },
+    "peak": {
+      "date": "2018-11-08",
+      "features": {
+        "AQI": 387.0,
+        "AQI_lag_1": 112.0,
+        "AQI_lag_2": 74.0,
+        "AQI_lag_3": 44.0,
+        "AQI_lag_7": 47.0,
+        "PM2.5": 198.38,
+        "PM25_lag_1": 101.79,
+        "PM25_lag_2": 30.77,
+        "PM25_lag_7": 11.04,
+        "PM10": 196.15,
+        "NO2": 41.63,
+        "CO": 0.73,
+        "SO2": 19.32,
+        "O3": 43.18,
+        "PM_Ratio": 1.011,
+        "Combustion_Proxy": 61.68,
+        "AQI_roll_3D": 76.667,
+        "AQI_roll_7D": 57.0,
+        "PM25_roll_3D": 47.97,
+        "PM25_roll_7D": 26.0,
+        "Month_Sin": -0.5,
+        "Month_Cos": 0.866,
+        "DayOfWeek_Sin": 0.434,
+        "DayOfWeek_Cos": -0.901,
+        "IsWeekend": 0.0,
+        "temperature_2m_max": 30.4,
+        "temperature_2m_min": 21.4,
+        "temperature_2m_mean": 26.0,
+        "relative_humidity_2m_mean": 77.0,
+        "dew_point_2m_mean": 21.3,
+        "surface_pressure_mean": 1010.1,
+        "precipitation_sum": 0.0,
+        "rain_sum": 0.0,
+        "wind_speed_10m_max": 14.9,
+        "wind_speed_10m_mean": 7.8,
+        "wind_gusts_10m_max": 32.8,
+        "shortwave_radiation_sum": 18.79,
+        "temp_diurnal_range": 9.0,
+        "dewpoint_depression": 4.7,
+        "wind_dir_sin": 0.982,
+        "wind_dir_cos": 0.191,
+        "pressure_diff_1d": -0.5,
+        "wind_diff_1d": 1.6,
+        "temp_diff_1d": -0.1,
+        "rain_3d_sum": 0.0,
+        "wind_3d_mean": 6.7
+      },
+      "history": [
+        {
+          "date": "2018-11-02",
+          "aqi": 44.0,
+          "pm25": 11.3
+        },
+        {
+          "date": "2018-11-03",
+          "aqi": 38.0,
+          "pm25": 7.5
+        },
+        {
+          "date": "2018-11-04",
+          "aqi": 40.0,
+          "pm25": 8.2
+        },
+        {
+          "date": "2018-11-05",
+          "aqi": 44.0,
+          "pm25": 11.3
+        },
+        {
+          "date": "2018-11-06",
+          "aqi": 74.0,
+          "pm25": 30.8
+        },
+        {
+          "date": "2018-11-07",
+          "aqi": 112.0,
+          "pm25": 101.8
+        },
+        {
+          "date": "2018-11-08",
+          "aqi": 387.0,
+          "pm25": 198.4
+        }
+      ]
+    }
+  }
+}

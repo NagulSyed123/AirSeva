@@ -1,0 +1,7 @@
+pollutant,selected_strategy,train_samples,val_samples,test_samples,val_rmse_selected,val_rmse_persistence,mae,rmse,persistence_rmse,r2,skill_vs_persistence_pct,unit
+PM2.5,blend_hgb_cb,11709,2402,5964,17.523,20.515,12.48,20.26,21.78,0.8217,6.99,ug/m3
+PM10,catboost,6888,1990,5596,37.091,42.198,22.66,33.83,36.25,0.7836,6.7,ug/m3
+NO2,catboost,11965,2414,5898,12.229,12.811,4.55,7.8,7.28,0.8703,-7.18,ug/m3
+SO2,persistence,11798,2379,5935,6.228,6.228,2.23,4.88,4.88,0.9005,0.0,ug/m3
+CO,catboost,11962,2408,5867,2.895,3.388,0.51,2.34,2.2,0.6964,-6.17,mg/m3
+O3,catboost,11646,2427,5797,9.96,10.645,5.76,8.65,9.08,0.7819,4.8,ug/m3

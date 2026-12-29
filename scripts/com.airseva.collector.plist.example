@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Copy to ~/Library/LaunchAgents/com.airseva.collector.plist and replace placeholders with your own paths. -->
+<!-- Note: On macOS, placing Python venvs under ~/Desktop may trigger TCC Operation not permitted for launchd. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.airseva.collector</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/PATH/TO/VENV/bin/python</string>
+        <string>/PATH/TO/AirSeva/scripts/run_hourly_collector.py</string>
+        <string>--once</string>
+        <string>--include-silam</string>
+        <string>--log-prospective</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/PATH/TO/AirSeva</string>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>StandardOutPath</key>
+    <string>/PATH/TO/AirSeva/data/ops_cache/collector.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/PATH/TO/AirSeva/data/ops_cache/collector.err.log</string>
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

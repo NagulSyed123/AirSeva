@@ -1,0 +1,687 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Environmental Intelligence Dashboard{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_map.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/risk_avatar.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/interactive_enhancements.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/health_360.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/weather_intel.css') }}">
+{% endblock %}
+
+{% block content %}
+<script type="application/json" id="locationsData" nonce="{{ csp_nonce }}">{{ locations | tojson }}</script>
+
+<div class="bento-dashboard">
+  <!-- Compact Top Control Bar: Selected City + Search + State/City + Source Mode -->
+  <section class="bento-top-bar" aria-label="Selected city and telemetry controls">
+    <div class="bento-city-heading">
+      <h1 id="main-content" tabindex="-1"><span id="bento-city-name">Delhi &rarr; Delhi</span></h1>
+      <span class="bento-city-sub" id="bento-state-sub">City-level model</span>
+      <span class="tag-pill" id="tt-mode-pill">Live Operational</span>
+      <span class="tag-pill" id="curr-obs-type">--</span>
+    </div>
+
+    <div class="bento-top-controls" role="search" aria-label="Select Indian state, searchable city, and data mode">
+      <label for="dash-state" class="visually-hidden">State or UT</label>
+      <select id="dash-state" name="state" aria-label="State or Union Territory" class="map-select-compact"></select>
+      <label for="dash-city" class="visually-hidden">City</label>
+      <select id="dash-city" name="city" aria-label="City" class="map-select-compact"></select>
+      <label for="dash-mode" class="visually-hidden">Data Mode</label>
+      <select id="dash-mode" name="mode" aria-label="Data Mode" class="map-select-compact">
+        <option value="live" selected>Live Operational</option>
+        <option value="replay">Historical Replay</option>
+      </select>
+      <button type="button" id="map-search-go" class="map-search-btn" aria-label="Search and focus selected city" title="Search Selected City">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Calm Inline Error / Unavailable Notice -->
+  <div class="tt-error-bar" id="tt-error-bar" hidden role="alert">
+    <span id="tt-error-text">Forecast temporarily unavailable.</span>
+    <button type="button" id="tt-retry-btn" class="btn btn-secondary toolbar-btn">Retry</button>
+  </div>
+
+  <!-- BENTO ROW 1: Primary Observed AQI Card | Next-Day Forecast Card | Dark Interactive India Map -->
+  <section class="bento-primary-grid" aria-label="Observed AQI, tomorrow forecast, and interactive India map">
+    <!-- Primary Observed AQI Card (Subtle Severity-Tinted Gradient + Dynamic Human Risk Avatar) -->
+    <article class="bento-aqi-card" id="bento-aqi-card" data-aqi-tone="na">
+      <div class="tt-col-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="curr-card-heading">Current AQI Estimate</span>
+      </div>
+
+      <div class="risk-avatar-panel" aria-label="Current AQI human risk indicator avatar">
+        <div class="risk-avatar-hero">
+          <div class="risk-avatar-metrics">
+            <span class="risk-avatar-kicker" id="curr-card-kicker">Current Snapshot</span>
+            <div class="risk-avatar-num-row">
+              <strong class="risk-avatar-aqi" id="av-today-aqi-val">—</strong>
+              <span class="risk-avatar-unit">AQI</span>
+            </div>
+            <span class="risk-avatar-scale-pct" id="av-today-scale-pct">Scale position unavailable</span>
+          </div>
+          <div class="risk-avatar-svg-box" id="av-today-mount"></div>
+        </div>
+        <div class="risk-avatar-cat-row">
+          <span class="arc-cat-pill rec-grey" id="curr-cat-text">Loading…</span>
+          <span class="muted-note" id="curr-dom-sub">--</span>
+        </div>
+        <div class="risk-avatar-sev-wrap">
+          <div id="av-today-bar"></div>
+          <div class="risk-avatar-sev-scale" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
+        </div>
+        <div class="risk-avatar-adv-line tone-grey" id="av-today-rec-box" role="status" aria-live="polite">
+          <strong id="av-today-adv-title">Loading recommendation…</strong>
+          <span class="rec-sub-meta" id="av-today-adv-sub">Checking current ground/modeled snapshot</span>
+          <p class="rec-why-line" id="av-today-why"></p>
+          <ul class="rec-mini-list" id="av-today-prec"></ul>
+          <a href="{{ url_for('health_intelligence_view') }}" class="rec-detail-link">View Detailed Health Advisory &rarr;</a>
+        </div>
+      </div>
+
+      <div class="source-diff-note" id="obs-source-diff" role="note" aria-live="polite">
+        <strong id="obs-source-diff-title">Source Comparison</strong>
+        <span id="obs-source-diff-body">Comparing map ground snapshot against dashboard observation source…</span>
+      </div>
+
+      <div hidden aria-hidden="true">
+        <progress id="curr-aqi-progress" value="0" max="500"></progress>
+        <div id="curr-aqi-arc"></div>
+      </div>
+      <details class="card-meta-details" id="obs-meta-details">
+        <summary>Metadata &amp; Cutoff Details</summary>
+        <dl class="tt-meta-dl">
+          <div><dt>BLH</dt><dd id="curr-blh-val">--</dd></div>
+          <div><dt>Cutoff (IST)</dt><dd id="curr-ts-short">--</dd></div>
+          <div><dt>Source</dt><dd id="curr-src-short">--</dd></div>
+        </dl>
+      </details>
+    </article>
+
+    <!-- Next-Day Forecast Card (Equal Clarity + Separate Predicted Human Risk Avatar) -->
+    <article class="bento-fcst-card">
+      <div class="tt-col-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+        <span>Tomorrow Forecast (+1d)</span>
+        <span class="tag-pill fcst" id="fcst-target-date">Target: --</span>
+      </div>
+
+      <div class="risk-avatar-panel" aria-label="Predicted tomorrow AQI human risk indicator avatar">
+        <div class="risk-avatar-hero">
+          <div class="risk-avatar-metrics">
+            <span class="risk-avatar-kicker">Predicted (+1d)</span>
+            <div class="risk-avatar-num-row">
+              <strong class="risk-avatar-aqi" id="av-pred-aqi-val">—</strong>
+              <span class="risk-avatar-unit">AQI</span>
+            </div>
+            <span class="risk-avatar-scale-pct" id="av-pred-scale-pct">Scale position unavailable</span>
+          </div>
+          <div class="risk-avatar-svg-box" id="av-pred-mount"></div>
+        </div>
+        <div class="risk-avatar-cat-row">
+          <span class="arc-cat-pill rec-grey" id="pred-cat-text">Loading…</span>
+          <span class="muted-note" id="fcst-dom-short">--</span>
+        </div>
+        <div class="risk-avatar-sev-wrap">
+          <div id="av-pred-bar"></div>
+          <div class="risk-avatar-sev-scale" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
+        </div>
+        <div class="risk-avatar-adv-line tone-grey" id="av-pred-rec-box" role="status" aria-live="polite">
+          <strong id="av-pred-adv-title">Loading recommendation…</strong>
+          <span class="rec-sub-meta" id="av-pred-adv-sub">Calculated by AirSeva 5-tier advisory engine</span>
+          <p class="rec-why-line" id="av-pred-why"></p>
+          <ul class="rec-mini-list" id="av-pred-prec"></ul>
+          <a href="{{ url_for('health_intelligence_view') }}" class="rec-detail-link">View Detailed Health Advisory &rarr;</a>
+        </div>
+      </div>
+
+      <div hidden aria-hidden="true">
+        <progress id="pred-aqi-progress" value="0" max="500"></progress>
+        <div id="pred-aqi-arc"></div>
+      </div>
+      <div class="bento-delta-inline" aria-live="polite">
+        <div class="delta-pill tone-flat" id="tt-delta-pill">
+          <span id="tt-delta-arrow" aria-hidden="true">&rarr;</span>
+          <strong id="tt-delta-val">--</strong>
+        </div>
+        <span class="muted-note tt-cat-shift" id="tt-cat-shift">--</span>
+      </div>
+      <div class="range-bar-block">
+        <div class="range-meta">
+          <span id="pred-interval-text">80% Conformal: --</span>
+          <span class="hr-chip" id="pred-hr-badge">HR &ge;301: <strong id="pred-hr-prob">--</strong></span>
+        </div>
+        <div class="range-bar-wrap" id="pred-range-bar" aria-label="Split-conformal prediction interval bar"></div>
+      </div>
+      <details class="card-meta-details" id="fcst-meta-details">
+        <summary>Model &amp; Issuance Details</summary>
+        <dl class="tt-meta-dl">
+          <div><dt>Issued (IST)</dt><dd id="fcst-issued-short">--</dd></div>
+          <div><dt>Model</dt><dd id="pred-model-short">--</dd></div>
+          <div><dt>Profile</dt><dd id="pred-thresh-note">--</dd></div>
+        </dl>
+      </details>
+    </article>
+
+    <!-- Dark Interactive India Map Card -->
+    <article class="bento-map-card" aria-label="Interactive dark India AQI map">
+      <div class="map-stage" id="map-stage">
+        <div class="map-float-left">
+          <button type="button" id="vo-toggle" class="view-opt-toggle" aria-expanded="false" aria-controls="vo-panel">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Layers</span>
+          </button>
+          <div id="vo-panel" class="view-opt-panel" hidden role="region" aria-label="Map layer and pollutant filters">
+            <p class="vo-section-title">Pollutant Orbs</p>
+            <div class="vo-list vo-poll-grid" id="vo-pollutant-list">
+              <button type="button" class="vo-row" data-orb-toggle="PM2.5" aria-pressed="true"><span>PM2.5</span><span class="vo-eye" aria-hidden="true">●</span></button>
+              <button type="button" class="vo-row" data-orb-toggle="PM10" aria-pressed="true"><span>PM10</span><span class="vo-eye" aria-hidden="true">●</span></button>
+              <button type="button" class="vo-row" data-orb-toggle="NO2" aria-pressed="true"><span>NO&#8322;</span><span class="vo-eye" aria-hidden="true">●</span></button>
+              <button type="button" class="vo-row" data-orb-toggle="O3" aria-pressed="true"><span>O&#8323;</span><span class="vo-eye" aria-hidden="true">●</span></button>
+              <button type="button" class="vo-row" data-orb-toggle="SO2" aria-pressed="false"><span>SO&#8322;</span><span class="vo-eye" aria-hidden="true">○</span></button>
+              <button type="button" class="vo-row" data-orb-toggle="CO" aria-pressed="false"><span>CO</span><span class="vo-eye" aria-hidden="true">○</span></button>
+            </div>
+            <p class="vo-section-title">Map Layers</p>
+            <div class="vo-list">
+              <button type="button" class="vo-row" id="vo-halo-toggle" aria-pressed="true"><span>AQI Color Area</span><span class="vo-eye" aria-hidden="true">●</span></button>
+              <button type="button" class="vo-row" id="vo-labels-toggle" aria-pressed="true"><span>Hub Names</span><span class="vo-eye" aria-hidden="true">●</span></button>
+            </div>
+            <label class="vo-section-title" for="map-metric-select">Marker Metric</label>
+            <select id="map-metric-select" class="vo-mode-select">
+              <option value="AQI" selected>CPCB NAQI (0–500)</option>
+              <option value="PM2.5">PM2.5 (µg/m³)</option>
+              <option value="PM10">PM10 (µg/m³)</option>
+              <option value="NO2">NO₂ (µg/m³)</option>
+              <option value="O3">O₃ (µg/m³)</option>
+              <option value="SO2">SO₂ (µg/m³)</option>
+              <option value="CO">CO (mg/m³)</option>
+            </select>
+            <div class="vo-footer">
+              <button type="button" id="vo-reset-btn" class="btn btn-secondary">Reset</button>
+              <button type="button" id="vo-apply-btn" class="btn btn-primary">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <svg id="india-map-svg" viewBox="0 0 760 640" role="img" aria-label="Interactive dark India air quality map across supported hubs">
+          <defs>
+            <filter id="orbShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#020814" flood-opacity="0.45"/>
+            </filter>
+            <linearGradient id="aqiArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="28%" stop-color="#84cc16"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="72%" stop-color="#f97316"/>
+              <stop offset="88%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <g id="map-viewport">
+            <g id="layer-graticule"></g>
+            <g id="layer-land"></g>
+            <g id="layer-halos"></g>
+            <g id="layer-hubs"></g>
+            <g id="layer-labels"></g>
+          </g>
+          <g id="layer-orbs" filter="url(#orbShadow)"></g>
+        </svg>
+
+        <div class="map-layer-switch" role="group" aria-label="Map data layer mode">
+          <button type="button" id="map-layer-obs" class="map-layer-btn" aria-pressed="true">Observed</button>
+          <button type="button" id="map-layer-fcst" class="map-layer-btn" aria-pressed="false">Forecast +1d</button>
+        </div>
+
+        <button type="button" id="map-stations-btn" class="map-stations-chip" aria-expanded="false" aria-controls="station-inspector-panel">Stations</button>
+
+        <div class="map-freshness-pill" id="dash-status-banner" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="dash-status-text">Loading hub snapshot…</span>
+          <span class="tag-pill" id="dash-source-pill">Loading</span>
+        </div>
+
+        <div class="map-zoom-controls" role="group" aria-label="Map zoom and fullscreen controls">
+          <button type="button" id="map-zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+          <button type="button" id="map-zoom-out" class="zoom-btn" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="map-zoom-reset" class="zoom-btn" aria-label="Reset map">&#8982;</button>
+          <button type="button" id="map-fs-btn" class="zoom-btn" aria-pressed="false" aria-label="Fullscreen map" title="Fullscreen map">&#x26F6;</button>
+        </div>
+      </div>
+
+      <div class="map-scale-strip">
+        <div class="scale-pills" aria-label="CPCB NAQI category scale">
+          <span><span class="sw-dot good" aria-hidden="true"></span>Good</span>
+          <span><span class="sw-dot sat" aria-hidden="true"></span>Sat.</span>
+          <span><span class="sw-dot mod" aria-hidden="true"></span>Mod.</span>
+          <span><span class="sw-dot poor" aria-hidden="true"></span>Poor</span>
+          <span><span class="sw-dot vpoor" aria-hidden="true"></span>V. Poor</span>
+          <span><span class="sw-dot sev" aria-hidden="true"></span>Severe</span>
+          <span><span class="sw-dot na" aria-hidden="true"></span>N/A</span>
+        </div>
+        <span id="map-hub-counter">27 hubs</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Historical Pollution Playback Timeline (Compact Phase 10 Strip — Real xKDR Archive Only) -->
+  <section class="playback-bar" id="playback-bar" aria-label="Historical pollution playback timeline">
+    <div class="pb-controls">
+      <div class="pb-title-row">
+        <h2>Playback</h2>
+        <span class="tag-pill" id="pb-mode-badge">Archive</span>
+      </div>
+      <button type="button" id="pb-prev-btn" class="pb-btn" aria-label="Previous archive date">&lsaquo;</button>
+      <button type="button" id="pb-play-btn" class="pb-btn primary" aria-pressed="false">&#9654; Play</button>
+      <button type="button" id="pb-next-btn" class="pb-btn" aria-label="Next archive date">&rsaquo;</button>
+      <label for="pb-scrubber" class="visually-hidden">Scrub historical archive date</label>
+      <input type="range" id="pb-scrubber" class="pb-scrubber" min="0" max="0" value="0" disabled>
+      <span class="pb-date-pill" id="pb-current-date">--</span>
+      <label for="pb-year-select" class="visually-hidden">Archive year</label>
+      <select id="pb-year-select" class="pb-compact-sel">
+        <option value="recent" selected>180d</option>
+      </select>
+      <label for="pb-compare-select" class="visually-hidden">Compare with date</label>
+      <select id="pb-compare-select" class="pb-compact-sel">
+        <option value="">Compare…</option>
+      </select>
+      <label for="pb-speed-select" class="visually-hidden">Playback speed</label>
+      <select id="pb-speed-select" class="pb-compact-sel">
+        <option value="0.5">0.5&times;</option>
+        <option value="1" selected>1&times;</option>
+        <option value="2">2&times;</option>
+        <option value="4">4&times;</option>
+      </select>
+      <button type="button" id="pb-exit-btn" class="pb-btn" hidden>Exit</button>
+    </div>
+    <div class="pb-meta-line">
+      <span id="pb-frame-meta">Scrub or press Play to inspect genuine past daily CPCB records (never blended with live forecasts).</span>
+      <span id="pb-status-text">Loading archive dates…</span>
+    </div>
+  </section>
+
+  <!-- Station-Level Monitoring Inspector Drawer (Genuine CPCB/OGD Stations) -->
+  <section class="station-inspector-panel" id="station-inspector-panel" hidden aria-label="Monitoring station inspector">
+    <div class="card-header">
+      <div>
+        <h2 id="st-drawer-title">Monitoring Stations</h2>
+        <p class="muted-note" id="st-drawer-note">City-level model only — never implies street- or neighbourhood-level accuracy.</p>
+      </div>
+      <button type="button" id="st-drawer-close" class="pb-btn">Close</button>
+    </div>
+    <div id="st-drawer-body"><p class="muted-note">Click Stations on the map to inspect cached CPCB station snapshots.</p></div>
+  </section>
+
+  <!-- Pollutant Impact Explorer (6 Custom SVG Cards + Native Detail Dialog) -->
+  <section class="pe-section" id="pe-section" aria-label="Interactive pollutant impact explorer">
+    <div class="card-header">
+      <div>
+        <span class="eyebrow">Sources, Health Impacts &amp; Provenance</span>
+        <h2>Pollutant Impact Explorer</h2>
+      </div>
+      <small class="muted-note" id="pe-status-note">Loading pollutant explorer…</small>
+    </div>
+    <div class="pe-cards-grid" id="pe-cards-grid"></div>
+    <dialog id="pe-detail-dialog" class="pe-dialog" closedby="any" aria-labelledby="pe-dialog-title">
+      <div class="pe-dlg-head">
+        <h2 id="pe-dialog-title">Pollutant Details</h2>
+        <form method="dialog">
+          <button type="submit" class="pb-btn">Close</button>
+        </form>
+      </div>
+      <div id="pe-dialog-body"></div>
+    </dialog>
+  </section>
+
+  <!-- BENTO ROW 2: Weather Conditions Micro-Grid | Forecast Trend Chart & 6-Pollutant Grid -->
+  <section class="bento-mid-grid" aria-label="Weather conditions and air quality forecast trend">
+    <article class="wx-card" aria-label="Verified meteorological context and tomorrow weather forecast">
+      <div class="card-header">
+        <h2>Weather Intelligence</h2>
+        <span class="tag-pill" id="coverage-badge">Coverage</span>
+      </div>
+      <div class="wx-cond-hero" id="wx-cond-hero">
+        <div class="wx-cond-left">
+          <div class="wx-icon-box" id="wx-icon-mount" aria-hidden="true"></div>
+          <div>
+            <span class="wx-cond-title" id="wx-cond-label">Loading…</span>
+            <span class="wx-cond-sub" id="wx-cond-sub">Checking WMO weather code &amp; timestamp…</span>
+          </div>
+        </div>
+        <span class="wx-daynight-pill" id="wx-daynight-pill">—</span>
+      </div>
+      <div class="wx-grid">
+        <div class="wx-tile">
+          <span class="wx-label">Temperature</span>
+          <strong class="wx-val" id="wx-temp-val">—</strong>
+          <small class="wx-sub-val" id="wx-temp-sub"></small>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Humidity</span>
+          <strong class="wx-val" id="wx-rh-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Wind</span>
+          <strong class="wx-val" id="wx-wind-val">—</strong>
+          <small class="wx-sub-val" id="wx-wind-sub"></small>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Pressure</span>
+          <strong class="wx-val" id="wx-press-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Rainfall (Obs)</span>
+          <strong class="wx-val" id="wx-precip-val">—</strong>
+          <small class="wx-sub-val" id="wx-precip-sub"></small>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Cloud Cover</span>
+          <strong class="wx-val" id="wx-cloud-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Visibility</span>
+          <strong class="wx-val" id="wx-vis-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">UV Index</span>
+          <strong class="wx-val" id="wx-uv-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Mixing Height (BLH)</span>
+          <strong class="wx-val" id="wx-blh-val">—</strong>
+        </div>
+        <div class="wx-tile">
+          <span class="wx-label">Sunrise / Sunset</span>
+          <strong class="wx-val" id="wx-sun-val">—</strong>
+        </div>
+      </div>
+
+      <div class="wx-tmr-box" aria-label="Strictly separated tomorrow weather forecast">
+        <div class="wx-tmr-head">
+          <strong id="wx-tmr-title">Tomorrow Weather Forecast</strong>
+          <span class="tag-pill fcst" id="wx-tmr-badge">Loading…</span>
+        </div>
+        <div class="wx-tmr-metrics" id="wx-tmr-metrics">Fetching daily forecast separately from current weather…</div>
+      </div>
+
+      <small class="muted-note" id="wx-status-note">Weather values remain — when unavailable.</small>
+      <small class="muted-note" id="coverage-detail">Inspecting XKDR training support.</small>
+
+      <details class="wx-sub-details" id="wx-rel-details">
+        <summary>Weather &amp; Pollution Relationship Explorer</summary>
+        <p class="muted-note" id="wx-rel-disclaimer"></p>
+        <div class="wx-rel-list" id="wx-rel-list"></div>
+      </details>
+
+      <details class="wx-sub-details" id="wx-prov-details">
+        <summary>Data Quality &amp; Provenance Audit</summary>
+        <dl class="wx-prov-dl" id="wx-prov-dl"></dl>
+      </details>
+    </article>
+
+    <section class="forecast-deck" aria-label="Interactive air quality trend and pollutant breakdown">
+      <div class="forecast-head">
+        <div>
+          <h2>Air Quality Trend &amp; Pollutants</h2>
+          <span class="chart-key" aria-hidden="true">
+            <span><i class="key-line obs"></i>Observed/Modeled</span>
+            <span><i class="key-line fcst"></i>Predicted (+1d)</span>
+            <span><i class="key-band"></i>80% Band</span>
+          </span>
+        </div>
+        <div class="fcst-tablist" role="tablist" aria-label="Forecast chart tabs">
+          <button type="button" role="tab" id="tab-recent" aria-selected="true">Recent + Next Day</button>
+          <button type="button" role="tab" id="tab-week" aria-selected="false">7-Day Outlook</button>
+          <button type="button" role="tab" id="tab-drivers" aria-selected="false">Pollutants &amp; Drivers</button>
+        </div>
+      </div>
+
+      <div id="panel-recent" role="tabpanel" aria-labelledby="tab-recent" tabindex="0">
+        <div class="fcst-panel-inner">
+          <div class="chart-with-rail">
+            <div class="svg-chart-box"><div id="curr-trend-svg"></div></div>
+            <div class="spectrum-rail" aria-hidden="true"></div>
+          </div>
+          <div class="fcst-tooltip-bar" id="curr-trend-readout" aria-live="polite">Hover or focus any point to inspect daily history &amp; tomorrow&apos;s prediction.</div>
+          <div class="poll-mini-grid" id="curr-pollutants-grid"></div>
+        </div>
+      </div>
+
+      <div id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden="until-found">
+        <div class="fcst-panel-inner">
+          <div class="alt-banner" id="dash-alt-day">--</div>
+          <div class="chart-with-rail">
+            <div class="svg-chart-box"><div id="weekly-whisker-svg"></div></div>
+            <div class="spectrum-rail" aria-hidden="true"></div>
+          </div>
+          <div class="fcst-tooltip-bar" id="weekly-readout" aria-live="polite">Days +2..+7 are heuristic persistence decay outlooks (unvalidated).</div>
+          <div class="horizon-grid" id="dash-weekly-grid"></div>
+        </div>
+      </div>
+
+      <div id="panel-drivers" role="tabpanel" aria-labelledby="tab-drivers" hidden="until-found">
+        <div class="fcst-panel-inner">
+          <h3 class="subsec-title">Pollutant Estimates (Tomorrow)</h3>
+          <div class="poll-mini-grid" id="fcst-pollutants-grid"></div>
+          <small class="muted-note" id="fcst-dom-pollutant">--</small>
+          <h3 class="subsec-title">Local SHAP Attribution Drivers</h3>
+          <p class="muted-note" id="shap-summary-text">--</p>
+          <div class="shap-bars" id="shap-local-list"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- BENTO ROW 3: Personalized Risk Advisory | Watchlist, Recents & Alerts -->
+  <section class="bento-bottom-grid" aria-label="Risk advisory and city watchlist">
+    <section class="card advisory-hero" id="advisory-card" data-color="grey" aria-label="Personalized outdoor health recommendation">
+      <div class="adv-top-bar">
+        <div>
+          <span class="eyebrow">Personalized Risk Advisory &bull; Stateless</span>
+          <h2>Should you modify outdoor activity?</h2>
+        </div>
+        <div class="adv-mode-seg" role="group" aria-label="Risk advisory group mode">
+          <button type="button" class="adv-seg-btn" id="adv-mode-general" aria-pressed="true">General</button>
+          <button type="button" class="adv-seg-btn" id="adv-mode-sensitive" aria-pressed="false">Sensitive</button>
+        </div>
+      </div>
+
+      <div class="activity-chips" role="group" aria-label="Choose outdoor activity">
+        <button type="button" class="act-chip" data-activity="walking" aria-pressed="false">Walking</button>
+        <button type="button" class="act-chip" data-activity="jogging" aria-pressed="false">Running</button>
+        <button type="button" class="act-chip" data-activity="cycling" aria-pressed="false">Cycling</button>
+        <button type="button" class="act-chip" data-activity="travelling" aria-pressed="false">Commuting</button>
+        <button type="button" class="act-chip" data-activity="outdoor_exercise" aria-pressed="false">Sports</button>
+        <button type="button" class="act-chip" data-activity="school_activities" aria-pressed="false">School</button>
+        <button type="button" class="act-chip" data-activity="outdoor_work" aria-pressed="false">Field Work</button>
+        <button type="button" class="act-chip" data-activity="general_outdoor" aria-pressed="true">General</button>
+      </div>
+
+      <details class="adv-tune-details" id="adv-tune-details">
+        <summary>Optional multi-condition health profiles, duration &amp; intensity (local only)</summary>
+        <div class="hi-inline-multi" data-multi-profile-widget data-sync-select="dash-profile" data-status-id="dash-multi-status">
+          <div class="hi-inline-multi-grid">
+            <label class="hi-prof-chip is-special">
+              <input type="checkbox" value="no_known_condition" data-label="No Known Condition">
+              <span>No Known Condition</span>
+            </label>
+            <label class="hi-prof-chip is-special">
+              <input type="checkbox" value="not_sure" data-label="Not Sure">
+              <span>Not Sure</span>
+            </label>
+            {% for key, p in health_profiles.items() %}
+            {% if key != 'healthy_adult' %}
+            <label class="hi-prof-chip">
+              <input type="checkbox" value="{{ key }}" data-label="{{ p.label }}">
+              <span>{{ p.label }}</span>
+            </label>
+            {% endif %}
+            {% endfor %}
+          </div>
+          <div class="p9-btn-row">
+            <span class="hi-inline-status" id="dash-multi-status">Baseline: general adult.</span>
+            <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">Other Health Condition Search &rarr;</a>
+          </div>
+        </div>
+        <div class="adv-controls-grid">
+          <div class="field-group visually-hidden" aria-hidden="true">
+            <label for="dash-profile">Health Profile (Synced)</label>
+            <select id="dash-profile" name="health_profile" tabindex="-1">
+              {% for key, p in health_profiles.items() %}<option value="{{ key }}">{{ p.label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="dash-activity">Activity</label>
+            <select id="dash-activity" name="activity">
+              {% for key, a in activities.items() %}<option value="{{ key }}">{{ a.label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="dash-duration">Duration (min)</label>
+            <input type="number" id="dash-duration" name="duration" value="30" min="5" max="720" step="5">
+          </div>
+          <div class="field-group">
+            <label for="dash-intensity">Intensity</label>
+            <select id="dash-intensity" name="intensity">
+              <option value="">Auto</option>
+              <option value="low">Light</option>
+              <option value="moderate">Moderate</option>
+              <option value="vigorous">Vigorous</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div class="adv-verdict-row">
+        <div class="adv-verdict-main">
+          <div class="adv-pill-row">
+            <span class="rec-badge rec-grey" id="adv-rec-badge">--</span>
+            <span class="tag-pill" id="adv-profile-pill">--</span>
+          </div>
+          <p class="adv-reason" id="adv-reason-text">Loading recommendation…</p>
+        </div>
+        <div class="risk-meter" id="adv-risk-meter" data-level="unknown" aria-label="Exposure risk tier">
+          <span class="rm-label">Risk: <strong id="adv-risk-label">--</strong></span>
+          <div class="rm-bars" aria-hidden="true">
+            <span class="rm-seg seg-1"></span><span class="rm-seg seg-2"></span><span class="rm-seg seg-3"></span><span class="rm-seg seg-4"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-cols-clean">
+        <div class="adv-col-item">
+          <h3>Why &amp; Vulnerability</h3>
+          <p id="adv-pollutant-note">--</p>
+          <p class="muted-note" id="adv-vulnerability-note">--</p>
+          <small class="muted-note" id="adv-reconciliation-note"></small>
+        </div>
+        <div class="adv-col-item">
+          <h3>Potential Effects</h3>
+          <ul class="bullet-list" id="adv-effects-list"></ul>
+        </div>
+        <div class="adv-col-item">
+          <h3>Precautions</h3>
+          <ul class="bullet-list" id="adv-precautions-list"></ul>
+        </div>
+      </div>
+      <details class="explain-details" id="adv-explain-details">
+        <summary>Explain My Recommendation (ML Forecast vs. Rule Engine)</summary>
+        <div id="adv-explain-body">
+          <p class="muted-note">Loading decision breakdown…</p>
+        </div>
+      </details>
+      <p class="non-clinical-note" id="adv-disclaimer"></p>
+      <div class="p9-btn-row">
+        <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-secondary toolbar-btn">View Detailed Health Advisory &rarr;</a>
+      </div>
+    </section>
+
+    <aside class="card" aria-label="Saved watchlist, recent cities and alerts">
+      <div class="card-header">
+        <div>
+          <h2>Watchlist &amp; Alerts</h2>
+          <p class="muted-note">Stored locally in your browser &mdash; zero accounts.</p>
+        </div>
+        <button type="button" id="p9-fav-toggle" class="btn btn-secondary toolbar-btn" aria-pressed="false">☆ Save City</button>
+      </div>
+      <div class="p9-btn-row">
+        <button type="button" id="p9-check-alerts" class="btn btn-primary toolbar-btn">Check Alerts</button>
+        <button type="button" id="p9-enable-notify" class="btn btn-secondary toolbar-btn">Enable Browser Alerts</button>
+      </div>
+      <div>
+        <h3 class="subsec-title">Saved Favourites</h3>
+        <div class="compare-chips" id="p9-fav-list"></div>
+      </div>
+      <div>
+        <h3 class="subsec-title">Recently Viewed</h3>
+        <div class="compare-chips" id="p9-recent-list"></div>
+      </div>
+      <p class="muted-note" id="p9-alerts-status" aria-live="polite">Save cities to monitor deterioration or stale data.</p>
+      <div id="p9-alerts-list" class="p9-alerts-list"></div>
+      <div class="p9-btn-row">
+        <a href="{{ url_for('forecast_view') }}" class="btn btn-secondary toolbar-btn">Full Forecast &rarr;</a>
+        <a href="{{ url_for('analytics_view') }}" class="btn btn-secondary toolbar-btn">City Comparison &rarr;</a>
+      </div>
+      <div class="p9-btn-row">
+        <a id="dash-report-print" href="/report/print?city=Delhi" target="_blank" rel="noopener" class="btn btn-secondary toolbar-btn">Print / PDF Report</a>
+        <a id="dash-report-csv" href="/api/report/export.csv?city=Delhi" download class="btn btn-secondary toolbar-btn">Export CSV</a>
+      </div>
+      <div class="p9-btn-row">
+        <button type="button" id="p9-save-prefs" class="pb-btn">Save Activity Prefs Locally</button>
+        <span class="muted-note" id="p9-prefs-note"></span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Compact Health Intelligence 360° Summary CTA (Layer 2 Non-Clinical Engine) -->
+  <section class="hi-dash-cta" aria-label="Environmental Health Intelligence 360 overview">
+    <div>
+      <h2>Environmental Health Intelligence 360&deg;</h2>
+      <p>Explore the 8-pollutant knowledge base (incl. NH&#8323; &amp; Pb notes), interactive body explorer, 11-profile &amp; family guidance, indoor air tips, and urgent warning signs (India emergency: <strong>112</strong> / <strong>108</strong> / <strong>102</strong>).</p>
+    </div>
+    <a href="{{ url_for('health_intelligence_view') }}" class="btn btn-primary toolbar-btn">Explore Health 360&deg; &rarr;</a>
+  </section>
+
+  <!-- Compact Separate Forecast Windows Strip -->
+  <section class="windows-strip" aria-label="Separate forecast issuance windows">
+    <div class="forecast-head">
+      <div>
+        <h2>Forecast Issuance Windows</h2>
+        <p class="muted-note">Each window uses a distinct cutoff &mdash; morning and midday require multi-station hourly parity.</p>
+      </div>
+      <button type="button" class="seg-btn" id="btn-refresh-windows">Refresh</button>
+    </div>
+    <div class="windows-row" id="horizon-windows-grid">
+      <article class="win-item win-2300">
+        <div class="win-head"><strong>23:00 IST &bull; Next-Day</strong><span class="tag-pill fcst">Champion</span></div>
+        <strong class="win-aqi" id="win-2300-aqi">--</strong>
+        <span class="muted-note win-meta" id="win-2300-meta">Loading V3.8.1_2300_Clean…</span>
+        <div class="shadow-line" id="shadow-challenger-line"><span class="shadow-dot" aria-hidden="true"></span><span id="shadow-challenger-text">V3.12 shadow loading…</span></div>
+      </article>
+      <article class="win-item win-0600">
+        <div class="win-head"><strong>06:00 IST &bull; Morning</strong><span class="tag-pill">Parity Audit</span></div>
+        <strong class="win-aqi" id="win-0600-aqi">--</strong>
+        <span class="muted-note win-meta" id="win-0600-meta">Checking V3.9_0600_Clean parity…</span>
+      </article>
+      <article class="win-item win-1200">
+        <div class="win-head"><strong>12:00 IST &bull; Intraday</strong><span class="tag-pill">Parity Audit</span></div>
+        <strong class="win-aqi" id="win-1200-aqi">--</strong>
+        <span class="muted-note win-meta" id="win-1200-meta">Checking V3.9_1200_Clean parity…</span>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/map_dashboard.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/map_playback.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/pollutant_explorer.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/phase9_dashboard.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/bento_weather.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/risk_avatar.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/multi_profile_sync.js') }}" defer></script>
+{% endblock %}

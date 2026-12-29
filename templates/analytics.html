@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — City Comparison &amp; Pollution Analytics{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+<script type="application/json" id="locationsData" nonce="{{ csp_nonce }}">{{ locations | tojson }}</script>
+
+<section class="hero-strip">
+  <div>
+    <span class="eyebrow">AirSeva V3.12 &bull; Multi-City Analytics</span>
+    <h1 id="main-content" tabindex="-1">City Comparison &amp; Pollution Analytics</h1>
+    <p class="hero-desc">
+      Compare up to 4 supported Indian hubs under identical forecast issuance windows, CPCB NAQI units, and common historical observation periods &mdash; keeping live estimates, validated predictions, and archive records strictly separated.
+    </p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi-pill">
+      <span class="kpi-label">Next-Day Champion</span>
+      <strong class="kpi-val">V3.8.1_2300</strong>
+    </div>
+    <div class="kpi-pill">
+      <span class="kpi-label">Shadow Challenger</span>
+      <strong class="kpi-val">V3.12</strong>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive City Selector & Consistent Comparison Controls -->
+<section class="card an-controls-card" aria-label="City comparison selection and filters">
+  <div class="an-picker-row">
+    <div class="field-group">
+      <label for="an-state-filter">1. State / UT</label>
+      <select id="an-state-filter"><option value="">All States (27 hubs)</option></select>
+    </div>
+    <div class="field-group an-search-wrap">
+      <label for="an-city-search">2. Searchable City Selector</label>
+      <input id="an-city-search" class="map-search-input" type="search" list="an-city-datalist" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="an-city-suggestions" placeholder="Search city (e.g. Amaravati, Kolkata)…" autocomplete="off">
+      <datalist id="an-city-datalist"></datalist>
+      <ul id="an-city-suggestions" class="an-suggestions" role="listbox" aria-label="Matching supported cities" hidden></ul>
+    </div>
+    <button type="button" id="an-add-btn" class="btn btn-secondary">Add City</button>
+    <div class="field-group">
+      <label for="an-mode">Data Mode</label>
+      <select id="an-mode">
+        <option value="live" selected>Live Operational + Forecast</option>
+        <option value="replay">Historical Archive Replay</option>
+      </select>
+    </div>
+    <button type="button" id="an-compare-btn" class="btn btn-primary">Search &amp; Compare Cities</button>
+  </div>
+
+  <div class="an-chips-wrap">
+    <div class="an-chips-bar" id="an-selected-chips" aria-label="Selected cities pending comparison"></div>
+    <span class="muted-note" id="an-pending-note" aria-live="polite">Selected cities ready to compare (max 4).</span>
+  </div>
+
+  <div class="an-filters-row">
+    <div class="field-group">
+      <label for="an-window">Forecast Issuance Window</label>
+      <select id="an-window">
+        <option value="2300" selected>23:00 IST &bull; Next-Day (V3.8.1)</option>
+        <option value="0600">06:00 IST &bull; Morning (V3.9 Clean)</option>
+        <option value="1200">12:00 IST &bull; Intraday (V3.9 Clean)</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <span class="field-label-text" id="an-range-lbl">Common Historical Range</span>
+      <div class="an-range-group" role="group" aria-labelledby="an-range-lbl">
+        <button type="button" class="an-range-btn" data-an-days="7" aria-pressed="false">7D</button>
+        <button type="button" class="an-range-btn" data-an-days="30" aria-pressed="true">30D</button>
+        <button type="button" class="an-range-btn" data-an-days="90" aria-pressed="false">90D</button>
+        <button type="button" class="an-range-btn" data-an-days="365" aria-pressed="false">1Y</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label for="an-profile">Risk Advisory Profile</label>
+      <select id="an-profile">
+        {% for key, p in health_profiles.items() %}
+        <option value="{{ key }}">{{ p.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="button" id="an-reset-btn" class="btn btn-secondary">Reset (4 Hubs)</button>
+    <button type="button" id="an-export-csv" class="btn btn-secondary">Export CSV</button>
+  </div>
+</section>
+
+<!-- Loading / Consistency / Error Banner -->
+<div class="an-applied-banner" id="an-applied-banner" aria-live="polite">Showing applied results for: awaiting initial load…</div>
+<div class="an-status-bar" id="an-status-bar" role="status" aria-live="polite" hidden>
+  <span id="an-status-text">Loading comparison…</span>
+  <button type="button" id="an-retry-btn" class="btn btn-secondary toolbar-btn" hidden>Retry</button>
+</div>
+
+<!-- Automatically Calculated Comparative Insights -->
+<section class="an-insights-strip" aria-label="Calculated comparative insights">
+  <div class="an-insight-cell">
+    <span class="an-ins-k">Lowest Available AQI</span>
+    <strong class="an-ins-v" id="ins-low-val">--</strong>
+    <span class="an-ins-s" id="ins-low-sub">Awaiting comparison</span>
+  </div>
+  <div class="an-insight-cell">
+    <span class="an-ins-k">Highest Available AQI</span>
+    <strong class="an-ins-v" id="ins-high-val">--</strong>
+    <span class="an-ins-s" id="ins-high-sub">Awaiting comparison</span>
+  </div>
+  <div class="an-insight-cell">
+    <span class="an-ins-k">24h Expected Shift</span>
+    <strong class="an-ins-v" id="ins-shift-val">--</strong>
+    <span class="an-ins-s" id="ins-shift-sub">Pred minus current AQI</span>
+  </div>
+  <div class="an-insight-cell">
+    <span class="an-ins-k">Dominant &amp; Archive Avg</span>
+    <strong class="an-ins-v" id="ins-dom-val">--</strong>
+    <span class="an-ins-s" id="ins-dom-sub">Common historical window</span>
+  </div>
+</section>
+
+<!-- Interactive City Visibility Legend -->
+<div class="an-legend-bar" aria-label="Chart city visibility legend">
+  <div class="an-legend-btns" id="an-legend-btns"></div>
+  <span class="muted-note" id="an-period-meta">Period: --</span>
+</div>
+
+<!-- 5 Interactive Professional Visualizations -->
+<section class="an-charts-grid" aria-label="Interactive comparison visualizations">
+  <article class="card an-chart-card">
+    <div class="card-header">
+      <h2>Observed vs Tomorrow Predicted AQI</h2>
+      <span class="tag-pill fcst" id="an-window-badge">23:00 IST</span>
+    </div>
+    <div class="svg-chart-box" id="an-chart-grouped"></div>
+    <div class="chart-readout-inline" id="an-read-grouped" aria-live="polite">Grouped bars (solid = current/observed, amber = predicted +1d).</div>
+  </article>
+
+  <article class="card an-chart-card">
+    <div class="card-header">
+      <h2>Forecast Uncertainty (80% Intervals)</h2>
+      <span class="tag-pill">Split-Conformal</span>
+    </div>
+    <div class="svg-chart-box" id="an-chart-uncertainty"></div>
+    <div class="chart-readout-inline" id="an-read-uncertainty" aria-live="polite">Hover points for exact 80% conformal bounds.</div>
+  </article>
+
+  <article class="card an-chart-card is-wide">
+    <div class="card-header">
+      <h2>Historical AQI Trend Comparison</h2>
+      <span class="tag-pill replay" id="an-hist-badge">Actual CPCB Archive</span>
+    </div>
+    <div class="svg-chart-box" id="an-chart-trend"></div>
+    <div class="chart-readout-inline" id="an-read-trend" aria-live="polite">Actual daily CPCB archive records over the common overlapping window.</div>
+  </article>
+
+  <article class="card an-chart-card">
+    <div class="card-header">
+      <h2>Pollutant Concentration Comparison</h2>
+      <span class="tag-pill" id="an-poll-unit-badge">µg/m³</span>
+    </div>
+    <div class="an-poll-pills" role="group" aria-label="Select pollutant to compare">
+      <button type="button" class="an-pill-btn" data-an-poll="PM2.5" aria-pressed="true">PM2.5</button>
+      <button type="button" class="an-pill-btn" data-an-poll="PM10" aria-pressed="false">PM10</button>
+      <button type="button" class="an-pill-btn" data-an-poll="NO2" aria-pressed="false">NO₂</button>
+      <button type="button" class="an-pill-btn" data-an-poll="O3" aria-pressed="false">O₃</button>
+      <button type="button" class="an-pill-btn" data-an-poll="SO2" aria-pressed="false">SO₂</button>
+      <button type="button" class="an-pill-btn" data-an-poll="CO" aria-pressed="false">CO (mg/m³)</button>
+    </div>
+    <div class="svg-chart-box" id="an-chart-pollutant"></div>
+    <div class="chart-readout-inline" id="an-read-pollutant" aria-live="polite">Current reading vs common-period historical average (separate unit for CO).</div>
+  </article>
+
+  <article class="card an-chart-card">
+    <div class="card-header">
+      <h2>Historical AQI Category Distribution</h2>
+      <span class="tag-pill">CPCB NAQI Share (%)</span>
+    </div>
+    <div class="svg-chart-box" id="an-chart-categories"></div>
+    <div class="chart-readout-inline" id="an-read-categories" aria-live="polite">Good / Satisfactory / Moderate / Poor / Very Poor / Severe share over the selected archive window.</div>
+  </article>
+</section>
+
+<!-- Detailed Side-by-Side Comparison Table -->
+<section class="card" aria-label="Detailed city comparison table">
+  <div class="card-header">
+    <div>
+      <h2>Side-by-Side Comparison Table</h2>
+      <p class="muted-note" id="an-table-note">Comparatively lowest available AQI indicates lower relative exposure &mdash; not guaranteed outdoor safety.</p>
+    </div>
+  </div>
+  <div class="an-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>City / State</th>
+          <th>Source &amp; Freshness</th>
+          <th>Current AQI</th>
+          <th>Predicted (+1d)</th>
+          <th>Δ Change</th>
+          <th>80% Interval</th>
+          <th>Dom Pollutant</th>
+          <th>Hist Avg</th>
+          <th>Matched Err (MAE / N)</th>
+          <th>Risk Advisory</th>
+        </tr>
+      </thead>
+      <tbody id="an-table-body">
+        <tr><td colspan="10" class="muted-note">Waiting for comparison data…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>
+{% endblock %}

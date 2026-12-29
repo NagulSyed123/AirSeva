@@ -1,0 +1,1916 @@
+{
+  "elapsed_sec": 790.59,
+  "feats_v39_count": 279,
+  "v39_2300_thresholds": {
+    "general": 0.58,
+    "sensitive": 0.045
+  },
+  "use_basin_calibration": true,
+  "basin_logit_shifts": {
+    "0": 0.038178876965769666,
+    "1": -0.06606376447438206,
+    "2": -0.005525471348599299
+  },
+  "promote_v39_2300_replay_champion": false,
+  "matched_precision_recall": {
+    "prec_0.7931": {
+      "V3.8.1_2300_Clean": {
+        "target_prec": 79.3,
+        "actual_prec": 79.51,
+        "recall": 65.7,
+        "t": 0.4973
+      },
+      "V3.9_2300_Clean": {
+        "target_prec": 79.3,
+        "actual_prec": 79.33,
+        "recall": 63.25,
+        "t": 0.5262
+      },
+      "V3.9_RT_Snapshot_Hybrid": {
+        "target_prec": 79.3,
+        "actual_prec": 79.35,
+        "recall": 54.79,
+        "t": 0.5484
+      }
+    },
+    "prec_0.8333": {
+      "V3.8.1_2300_Clean": {
+        "target_prec": 83.3,
+        "actual_prec": 83.53,
+        "recall": 64.37,
+        "t": 0.5539
+      },
+      "V3.9_2300_Clean": {
+        "target_prec": 83.3,
+        "actual_prec": 83.39,
+        "recall": 59.24,
+        "t": 0.5894
+      },
+      "V3.9_RT_Snapshot_Hybrid": {
+        "target_prec": 83.3,
+        "actual_prec": 83.57,
+        "recall": 52.12,
+        "t": 0.605
+      }
+    },
+    "prec_0.8500": {
+      "V3.8.1_2300_Clean": {
+        "target_prec": 85.0,
+        "actual_prec": 85.06,
+        "recall": 62.14,
+        "t": 0.5841
+      },
+      "V3.9_2300_Clean": {
+        "target_prec": 85.0,
+        "actual_prec": 85.25,
+        "recall": 57.91,
+        "t": 0.6217
+      },
+      "V3.9_RT_Snapshot_Hybrid": {
+        "target_prec": 85.0,
+        "actual_prec": 85.06,
+        "recall": 49.44,
+        "t": 0.634
+      }
+    },
+    "prec_0.8800": {
+      "V3.8.1_2300_Clean": {
+        "target_prec": 88.0,
+        "actual_prec": 88.3,
+        "recall": 55.46,
+        "t": 0.6685
+      },
+      "V3.9_2300_Clean": {
+        "target_prec": 88.0,
+        "actual_prec": 88.03,
+        "recall": 55.68,
+        "t": 0.6759
+      },
+      "V3.9_RT_Snapshot_Hybrid": {
+        "target_prec": 88.0,
+        "actual_prec": 88.0,
+        "recall": 44.1,
+        "t": 0.7136
+      }
+    }
+  },
+  "paired_block_bootstrap_2025_2026": {
+    "n_unique_dates": 670,
+    "block_len_days": 7,
+    "n_boot": 400,
+    "metrics_ci": {
+      "acc": {
+        "mean": 89.45,
+        "ci_low": 88.51,
+        "ci_high": 90.3
+      },
+      "bal_acc": {
+        "mean": 80.13,
+        "ci_low": 77.06,
+        "ci_high": 82.7
+      },
+      "macro_f1": {
+        "mean": 82.87,
+        "ci_low": 80.12,
+        "ci_high": 84.91
+      },
+      "hr_prec": {
+        "mean": 84.64,
+        "ci_low": 78.29,
+        "ci_high": 89.39
+      },
+      "hr_rec": {
+        "mean": 62.22,
+        "ci_low": 54.02,
+        "ci_high": 68.95
+      },
+      "hr_f1": {
+        "mean": 71.68,
+        "ci_low": 64.45,
+        "ci_high": 76.88
+      },
+      "r2": {
+        "mean": 0.8395,
+        "ci_low": 0.8162,
+        "ci_high": 0.8588
+      },
+      "rmse": {
+        "mean": 25.29,
+        "ci_low": 23.52,
+        "ci_high": 27.4
+      }
+    },
+    "paired_delta_A_minus_B": {
+      "d_hr_prec": {
+        "mean": 1.26,
+        "ci_low": -0.42,
+        "ci_high": 3.22
+      },
+      "d_hr_rec": {
+        "mean": 2.21,
+        "ci_low": 0.52,
+        "ci_high": 4.01
+      },
+      "d_hr_f1": {
+        "mean": 1.92,
+        "ci_low": 0.55,
+        "ci_high": 3.21
+      },
+      "d_macro_f1": {
+        "mean": 0.61,
+        "ci_low": 0.07,
+        "ci_high": 1.1
+      },
+      "d_r2": {
+        "mean": -0.0015,
+        "ci_low": -0.0033,
+        "ci_high": 0.0004
+      },
+      "d_rmse": {
+        "mean": 0.12,
+        "ci_low": -0.03,
+        "ci_high": 0.27
+      }
+    }
+  },
+  "deployed_trees_shap": {
+    "stack_weights": [
+      0.4,
+      0.1665,
+      0.2461,
+      0.1191,
+      0.0702
+    ],
+    "max_tree_additivity_error_aqi": 0.0,
+    "v39_kinetics_shap_share_pct": 3.43,
+    "top20_features": [
+      {
+        "feature": "v38_aqi_00_22",
+        "mean_abs_shap": 6.536
+      },
+      {
+        "feature": "v38_max_conc_22_ratio",
+        "mean_abs_shap": 4.3032
+      },
+      {
+        "feature": "v38_aqi_21_22_exact",
+        "mean_abs_shap": 3.8568
+      },
+      {
+        "feature": "cls_abs_dist_to_300",
+        "mean_abs_shap": 3.5649
+      },
+      {
+        "feature": "v38_aqi_20_22_exact",
+        "mean_abs_shap": 1.6881
+      },
+      {
+        "feature": "v38_aqi_lag1_ema14",
+        "mean_abs_shap": 1.476
+      },
+      {
+        "feature": "fc_t1_precip_sum",
+        "mean_abs_shap": 0.9806
+      },
+      {
+        "feature": "v38_aqi_lag1_roll14",
+        "mean_abs_shap": 0.9641
+      },
+      {
+        "feature": "v38_sp_upwind_aqi_20_22",
+        "mean_abs_shap": 0.8727
+      },
+      {
+        "feature": "cls_city_train_hr_rate",
+        "mean_abs_shap": 0.8607
+      },
+      {
+        "feature": "fc_t1_wind_mean",
+        "mean_abs_shap": 0.8408
+      },
+      {
+        "feature": "cls_city_season_train_hr_rate",
+        "mean_abs_shap": 0.7566
+      },
+      {
+        "feature": "cls_aqi_zscore_14d",
+        "mean_abs_shap": 0.721
+      },
+      {
+        "feature": "v38_pm25_22h_delta24",
+        "mean_abs_shap": 0.6943
+      },
+      {
+        "feature": "v38_aqi_eve22_proj",
+        "mean_abs_shap": 0.655
+      },
+      {
+        "feature": "v38_aqi_0022_minus_300",
+        "mean_abs_shap": 0.6287
+      },
+      {
+        "feature": "cls_aqi_zscore_30d",
+        "mean_abs_shap": 0.6129
+      },
+      {
+        "feature": "v38_aqi_2022_minus_0022",
+        "mean_abs_shap": 0.6013
+      },
+      {
+        "feature": "v38_sp_delhi_pm25_20_22",
+        "mean_abs_shap": 0.5249
+      },
+      {
+        "feature": "v38_aqi_lag1_ema7",
+        "mean_abs_shap": 0.509
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "split": "val_cal_ext_2024",
+      "model": "1_V3.8.1_2300_Clean (252f)",
+      "N": 3992,
+      "HR_Pos": 120,
+      "r2": 0.864,
+      "rmse": 24.82,
+      "mae": 15.15,
+      "skill_vs_persist_pct": 23.8,
+      "accuracy": 89.25,
+      "balanced_accuracy": 78.38,
+      "macro_f1": 81.72,
+      "hr_precision": 84.81,
+      "hr_recall": 55.83,
+      "hr_f1": 67.34,
+      "pr_auc": 0.7668,
+      "roc_auc": 0.9828,
+      "sens_recall": 95.0,
+      "sens_precision": 25.45,
+      "sens_fa_rate": 8.63,
+      "binary_cm_general": [
+        [
+          3860,
+          12
+        ],
+        [
+          53,
+          67
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          3538,
+          334
+        ],
+        [
+          6,
+          114
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          2255,
+          195,
+          0
+        ],
+        [
+          169,
+          1241,
+          12
+        ],
+        [
+          2,
+          51,
+          67
+        ]
+      ]
+    },
+    {
+      "split": "val_cal_ext_2024",
+      "model": "2_V3.9_2300_Clean (279f)",
+      "N": 3992,
+      "HR_Pos": 120,
+      "r2": 0.9191,
+      "rmse": 19.14,
+      "mae": 12.44,
+      "skill_vs_persist_pct": 41.24,
+      "accuracy": 90.96,
+      "balanced_accuracy": 85.33,
+      "macro_f1": 88.26,
+      "hr_precision": 96.74,
+      "hr_recall": 74.17,
+      "hr_f1": 83.96,
+      "pr_auc": 0.9671,
+      "roc_auc": 0.9987,
+      "sens_recall": 99.17,
+      "sens_precision": 29.97,
+      "sens_fa_rate": 7.18,
+      "binary_cm_general": [
+        [
+          3869,
+          3
+        ],
+        [
+          31,
+          89
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          3594,
+          278
+        ],
+        [
+          1,
+          119
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          2280,
+          170,
+          0
+        ],
+        [
+          157,
+          1262,
+          3
+        ],
+        [
+          2,
+          29,
+          89
+        ]
+      ]
+    },
+    {
+      "split": "val_cal_ext_2024",
+      "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+      "N": 3992,
+      "HR_Pos": 120,
+      "r2": 0.8967,
+      "rmse": 21.62,
+      "mae": 13.98,
+      "skill_vs_persist_pct": 33.6,
+      "accuracy": 89.7,
+      "balanced_accuracy": 76.96,
+      "macro_f1": 81.82,
+      "hr_precision": 100.0,
+      "hr_recall": 50.0,
+      "hr_f1": 66.67,
+      "pr_auc": 0.8962,
+      "roc_auc": 0.9926,
+      "sens_recall": 99.17,
+      "sens_precision": 25.05,
+      "sens_fa_rate": 9.19,
+      "binary_cm_general": [
+        [
+          3872,
+          0
+        ],
+        [
+          60,
+          60
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          3516,
+          356
+        ],
+        [
+          1,
+          119
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          2261,
+          189,
+          0
+        ],
+        [
+          162,
+          1260,
+          0
+        ],
+        [
+          2,
+          58,
+          60
+        ]
+      ]
+    },
+    {
+      "split": "val_cal_ext_2024",
+      "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+      "N": 3992,
+      "HR_Pos": 120,
+      "r2": 0.9021,
+      "rmse": 21.06,
+      "mae": 14.09,
+      "skill_vs_persist_pct": 35.34,
+      "accuracy": 92.89,
+      "balanced_accuracy": 87.5,
+      "macro_f1": 88.31,
+      "hr_precision": 82.88,
+      "hr_recall": 76.67,
+      "hr_f1": 79.65,
+      "pr_auc": 0.9178,
+      "roc_auc": 0.9965,
+      "sens_recall": 99.17,
+      "sens_precision": 32.34,
+      "sens_fa_rate": 6.43,
+      "binary_cm_general": [
+        [
+          3853,
+          19
+        ],
+        [
+          28,
+          92
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          3623,
+          249
+        ],
+        [
+          1,
+          119
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          2320,
+          130,
+          0
+        ],
+        [
+          107,
+          1296,
+          19
+        ],
+        [
+          2,
+          26,
+          92
+        ]
+      ]
+    },
+    {
+      "split": "val_cal_ext_2024",
+      "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+      "N": 3992,
+      "HR_Pos": 120,
+      "r2": 0.9118,
+      "rmse": 19.98,
+      "mae": 13.15,
+      "skill_vs_persist_pct": 38.64,
+      "accuracy": 90.11,
+      "balanced_accuracy": 81.69,
+      "macro_f1": 85.69,
+      "hr_precision": 98.72,
+      "hr_recall": 64.17,
+      "hr_f1": 77.78,
+      "pr_auc": 0.9578,
+      "roc_auc": 0.9974,
+      "sens_recall": 99.17,
+      "sens_precision": 27.11,
+      "sens_fa_rate": 8.26,
+      "binary_cm_general": [
+        [
+          3871,
+          1
+        ],
+        [
+          43,
+          77
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          3552,
+          320
+        ],
+        [
+          1,
+          119
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          2258,
+          192,
+          0
+        ],
+        [
+          159,
+          1262,
+          1
+        ],
+        [
+          2,
+          41,
+          77
+        ]
+      ]
+    },
+    {
+      "split": "test_complete_2025",
+      "model": "1_V3.8.1_2300_Clean (252f)",
+      "N": 8379,
+      "HR_Pos": 329,
+      "r2": 0.8347,
+      "rmse": 28.72,
+      "mae": 15.93,
+      "skill_vs_persist_pct": 22.02,
+      "accuracy": 89.44,
+      "balanced_accuracy": 80.1,
+      "macro_f1": 82.89,
+      "hr_precision": 83.82,
+      "hr_recall": 61.4,
+      "hr_f1": 70.88,
+      "pr_auc": 0.7884,
+      "roc_auc": 0.9753,
+      "sens_recall": 93.01,
+      "sens_precision": 31.88,
+      "sens_fa_rate": 8.12,
+      "binary_cm_general": [
+        [
+          8011,
+          39
+        ],
+        [
+          127,
+          202
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7396,
+          654
+        ],
+        [
+          23,
+          306
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4873,
+          354,
+          0
+        ],
+        [
+          365,
+          2419,
+          39
+        ],
+        [
+          20,
+          107,
+          202
+        ]
+      ]
+    },
+    {
+      "split": "test_complete_2025",
+      "model": "2_V3.9_2300_Clean (279f)",
+      "N": 8379,
+      "HR_Pos": 329,
+      "r2": 0.8352,
+      "rmse": 28.68,
+      "mae": 15.77,
+      "skill_vs_persist_pct": 22.13,
+      "accuracy": 89.26,
+      "balanced_accuracy": 79.16,
+      "macro_f1": 81.95,
+      "hr_precision": 81.78,
+      "hr_recall": 58.66,
+      "hr_f1": 68.32,
+      "pr_auc": 0.7843,
+      "roc_auc": 0.9742,
+      "sens_recall": 91.49,
+      "sens_precision": 36.18,
+      "sens_fa_rate": 6.6,
+      "binary_cm_general": [
+        [
+          8007,
+          43
+        ],
+        [
+          136,
+          193
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7519,
+          531
+        ],
+        [
+          28,
+          301
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4866,
+          361,
+          0
+        ],
+        [
+          360,
+          2420,
+          43
+        ],
+        [
+          21,
+          115,
+          193
+        ]
+      ]
+    },
+    {
+      "split": "test_complete_2025",
+      "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+      "N": 8379,
+      "HR_Pos": 329,
+      "r2": 0.7937,
+      "rmse": 32.09,
+      "mae": 18.17,
+      "skill_vs_persist_pct": 12.88,
+      "accuracy": 87.65,
+      "balanced_accuracy": 73.91,
+      "macro_f1": 77.74,
+      "hr_precision": 86.39,
+      "hr_recall": 44.38,
+      "hr_f1": 58.63,
+      "pr_auc": 0.7349,
+      "roc_auc": 0.9631,
+      "sens_recall": 91.49,
+      "sens_precision": 29.03,
+      "sens_fa_rate": 9.14,
+      "binary_cm_general": [
+        [
+          8027,
+          23
+        ],
+        [
+          183,
+          146
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7314,
+          736
+        ],
+        [
+          28,
+          301
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4764,
+          463,
+          0
+        ],
+        [
+          366,
+          2434,
+          23
+        ],
+        [
+          24,
+          159,
+          146
+        ]
+      ]
+    },
+    {
+      "split": "test_complete_2025",
+      "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+      "N": 8379,
+      "HR_Pos": 329,
+      "r2": 0.6278,
+      "rmse": 43.1,
+      "mae": 26.86,
+      "skill_vs_persist_pct": -17.02,
+      "accuracy": 82.96,
+      "balanced_accuracy": 76.61,
+      "macro_f1": 73.78,
+      "hr_precision": 49.88,
+      "hr_recall": 64.74,
+      "hr_f1": 56.35,
+      "pr_auc": 0.5979,
+      "roc_auc": 0.915,
+      "sens_recall": 85.41,
+      "sens_precision": 25.2,
+      "sens_fa_rate": 10.36,
+      "binary_cm_general": [
+        [
+          7836,
+          214
+        ],
+        [
+          116,
+          213
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7216,
+          834
+        ],
+        [
+          48,
+          281
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4517,
+          708,
+          2
+        ],
+        [
+          390,
+          2221,
+          212
+        ],
+        [
+          34,
+          82,
+          213
+        ]
+      ]
+    },
+    {
+      "split": "test_complete_2025",
+      "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+      "N": 8379,
+      "HR_Pos": 329,
+      "r2": 0.7968,
+      "rmse": 31.84,
+      "mae": 18.04,
+      "skill_vs_persist_pct": 13.54,
+      "accuracy": 87.81,
+      "balanced_accuracy": 74.26,
+      "macro_f1": 78.06,
+      "hr_precision": 86.55,
+      "hr_recall": 44.98,
+      "hr_f1": 59.2,
+      "pr_auc": 0.7371,
+      "roc_auc": 0.964,
+      "sens_recall": 92.1,
+      "sens_precision": 31.46,
+      "sens_fa_rate": 8.2,
+      "binary_cm_general": [
+        [
+          8027,
+          23
+        ],
+        [
+          181,
+          148
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7390,
+          660
+        ],
+        [
+          26,
+          303
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4764,
+          463,
+          0
+        ],
+        [
+          354,
+          2446,
+          23
+        ],
+        [
+          26,
+          155,
+          148
+        ]
+      ]
+    },
+    {
+      "split": "test_all_2025_2026",
+      "model": "1_V3.8.1_2300_Clean (252f)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.8425,
+      "rmse": 25.44,
+      "mae": 14.44,
+      "skill_vs_persist_pct": 22.3,
+      "accuracy": 89.77,
+      "balanced_accuracy": 80.24,
+      "macro_f1": 83.2,
+      "hr_precision": 84.64,
+      "hr_recall": 62.58,
+      "hr_f1": 71.96,
+      "pr_auc": 0.7985,
+      "roc_auc": 0.9787,
+      "sens_recall": 94.21,
+      "sens_precision": 30.7,
+      "sens_fa_rate": 6.38,
+      "binary_cm_general": [
+        [
+          14929,
+          51
+        ],
+        [
+          168,
+          281
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          14025,
+          955
+        ],
+        [
+          26,
+          423
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          9316,
+          627,
+          0
+        ],
+        [
+          733,
+          4253,
+          51
+        ],
+        [
+          23,
+          145,
+          281
+        ]
+      ]
+    },
+    {
+      "split": "test_all_2025_2026",
+      "model": "2_V3.9_2300_Clean (279f)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.8441,
+      "rmse": 25.31,
+      "mae": 14.23,
+      "skill_vs_persist_pct": 22.69,
+      "accuracy": 89.7,
+      "balanced_accuracy": 79.55,
+      "macro_f1": 82.51,
+      "hr_precision": 83.13,
+      "hr_recall": 60.36,
+      "hr_f1": 69.94,
+      "pr_auc": 0.7955,
+      "roc_auc": 0.9779,
+      "sens_recall": 92.65,
+      "sens_precision": 35.53,
+      "sens_fa_rate": 5.04,
+      "binary_cm_general": [
+        [
+          14925,
+          55
+        ],
+        [
+          178,
+          271
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          14225,
+          755
+        ],
+        [
+          33,
+          416
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          9299,
+          644,
+          0
+        ],
+        [
+          712,
+          4270,
+          55
+        ],
+        [
+          24,
+          154,
+          271
+        ]
+      ]
+    },
+    {
+      "split": "test_all_2025_2026",
+      "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.8026,
+      "rmse": 28.48,
+      "mae": 16.54,
+      "skill_vs_persist_pct": 13.0,
+      "accuracy": 87.89,
+      "balanced_accuracy": 73.27,
+      "macro_f1": 77.32,
+      "hr_precision": 87.0,
+      "hr_recall": 43.21,
+      "hr_f1": 57.74,
+      "pr_auc": 0.7429,
+      "roc_auc": 0.9705,
+      "sens_recall": 92.43,
+      "sens_precision": 27.82,
+      "sens_fa_rate": 7.19,
+      "binary_cm_general": [
+        [
+          14951,
+          29
+        ],
+        [
+          255,
+          194
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          13903,
+          1077
+        ],
+        [
+          34,
+          415
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          9063,
+          880,
+          0
+        ],
+        [
+          704,
+          4304,
+          29
+        ],
+        [
+          26,
+          229,
+          194
+        ]
+      ]
+    },
+    {
+      "split": "test_all_2025_2026",
+      "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.5958,
+      "rmse": 40.75,
+      "mae": 26.09,
+      "skill_vs_persist_pct": -24.5,
+      "accuracy": 82.16,
+      "balanced_accuracy": 75.25,
+      "macro_f1": 72.02,
+      "hr_precision": 47.06,
+      "hr_recall": 62.36,
+      "hr_f1": 53.64,
+      "pr_auc": 0.5685,
+      "roc_auc": 0.9286,
+      "sens_recall": 86.86,
+      "sens_precision": 24.04,
+      "sens_fa_rate": 8.22,
+      "binary_cm_general": [
+        [
+          14665,
+          315
+        ],
+        [
+          169,
+          280
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          13748,
+          1232
+        ],
+        [
+          59,
+          390
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          8444,
+          1490,
+          9
+        ],
+        [
+          779,
+          3952,
+          306
+        ],
+        [
+          37,
+          132,
+          280
+        ]
+      ]
+    },
+    {
+      "split": "test_all_2025_2026",
+      "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+      "N": 15429,
+      "HR_Pos": 449,
+      "r2": 0.805,
+      "rmse": 28.3,
+      "mae": 16.52,
+      "skill_vs_persist_pct": 13.54,
+      "accuracy": 88.01,
+      "balanced_accuracy": 73.8,
+      "macro_f1": 77.82,
+      "hr_precision": 87.34,
+      "hr_recall": 44.54,
+      "hr_f1": 59.0,
+      "pr_auc": 0.7461,
+      "roc_auc": 0.9719,
+      "sens_recall": 93.1,
+      "sens_precision": 30.03,
+      "sens_fa_rate": 6.5,
+      "binary_cm_general": [
+        [
+          14951,
+          29
+        ],
+        [
+          249,
+          200
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          14006,
+          974
+        ],
+        [
+          31,
+          418
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          9060,
+          883,
+          0
+        ],
+        [
+          689,
+          4319,
+          29
+        ],
+        [
+          29,
+          220,
+          200
+        ]
+      ]
+    },
+    {
+      "split": "sep_nov_2026",
+      "model": "1_V3.8.1_2300_Clean (252f)",
+      "N": 1573,
+      "HR_Pos": 21,
+      "r2": 0.8542,
+      "rmse": 18.94,
+      "mae": 11.56,
+      "skill_vs_persist_pct": 26.96,
+      "accuracy": 90.46,
+      "balanced_accuracy": 76.61,
+      "macro_f1": 82.45,
+      "hr_precision": 100.0,
+      "hr_recall": 57.14,
+      "hr_f1": 72.73,
+      "pr_auc": 0.8791,
+      "roc_auc": 0.974,
+      "sens_recall": 95.24,
+      "sens_precision": 34.48,
+      "sens_fa_rate": 2.45,
+      "binary_cm_general": [
+        [
+          1552,
+          0
+        ],
+        [
+          9,
+          12
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          1514,
+          38
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          1100,
+          47,
+          0
+        ],
+        [
+          94,
+          311,
+          0
+        ],
+        [
+          1,
+          8,
+          12
+        ]
+      ]
+    },
+    {
+      "split": "sep_nov_2026",
+      "model": "2_V3.9_2300_Clean (279f)",
+      "N": 1573,
+      "HR_Pos": 21,
+      "r2": 0.8598,
+      "rmse": 18.57,
+      "mae": 11.38,
+      "skill_vs_persist_pct": 28.38,
+      "accuracy": 90.27,
+      "balanced_accuracy": 75.13,
+      "macro_f1": 81.03,
+      "hr_precision": 100.0,
+      "hr_recall": 52.38,
+      "hr_f1": 68.75,
+      "pr_auc": 0.8613,
+      "roc_auc": 0.9751,
+      "sens_recall": 95.24,
+      "sens_precision": 42.55,
+      "sens_fa_rate": 1.74,
+      "binary_cm_general": [
+        [
+          1552,
+          0
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          1525,
+          27
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          1095,
+          52,
+          0
+        ],
+        [
+          91,
+          314,
+          0
+        ],
+        [
+          1,
+          9,
+          11
+        ]
+      ]
+    },
+    {
+      "split": "sep_nov_2026",
+      "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+      "N": 1573,
+      "HR_Pos": 21,
+      "r2": 0.8123,
+      "rmse": 21.49,
+      "mae": 13.63,
+      "skill_vs_persist_pct": 17.13,
+      "accuracy": 88.49,
+      "balanced_accuracy": 73.71,
+      "macro_f1": 78.55,
+      "hr_precision": 100.0,
+      "hr_recall": 47.62,
+      "hr_f1": 64.52,
+      "pr_auc": 0.8305,
+      "roc_auc": 0.9788,
+      "sens_recall": 95.24,
+      "sens_precision": 25.32,
+      "sens_fa_rate": 3.8,
+      "binary_cm_general": [
+        [
+          1552,
+          0
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          1493,
+          59
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          1050,
+          97,
+          0
+        ],
+        [
+          73,
+          332,
+          0
+        ],
+        [
+          1,
+          10,
+          10
+        ]
+      ]
+    },
+    {
+      "split": "sep_nov_2026",
+      "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+      "N": 1573,
+      "HR_Pos": 21,
+      "r2": 0.5978,
+      "rmse": 31.45,
+      "mae": 21.63,
+      "skill_vs_persist_pct": -21.3,
+      "accuracy": 83.98,
+      "balanced_accuracy": 78.54,
+      "macro_f1": 78.53,
+      "hr_precision": 78.95,
+      "hr_recall": 71.43,
+      "hr_f1": 75.0,
+      "pr_auc": 0.7991,
+      "roc_auc": 0.9466,
+      "sens_recall": 90.48,
+      "sens_precision": 25.33,
+      "sens_fa_rate": 3.61,
+      "binary_cm_general": [
+        [
+          1548,
+          4
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          1496,
+          56
+        ],
+        [
+          2,
+          19
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          991,
+          156,
+          0
+        ],
+        [
+          86,
+          315,
+          4
+        ],
+        [
+          1,
+          5,
+          15
+        ]
+      ]
+    },
+    {
+      "split": "sep_nov_2026",
+      "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+      "N": 1573,
+      "HR_Pos": 21,
+      "r2": 0.822,
+      "rmse": 20.92,
+      "mae": 13.38,
+      "skill_vs_persist_pct": 19.31,
+      "accuracy": 89.13,
+      "balanced_accuracy": 77.17,
+      "macro_f1": 81.74,
+      "hr_precision": 100.0,
+      "hr_recall": 57.14,
+      "hr_f1": 72.73,
+      "pr_auc": 0.846,
+      "roc_auc": 0.9858,
+      "sens_recall": 95.24,
+      "sens_precision": 32.26,
+      "sens_fa_rate": 2.71,
+      "binary_cm_general": [
+        [
+          1552,
+          0
+        ],
+        [
+          9,
+          12
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          1510,
+          42
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          1057,
+          90,
+          0
+        ],
+        [
+          72,
+          333,
+          0
+        ],
+        [
+          1,
+          8,
+          12
+        ]
+      ]
+    },
+    {
+      "split": "unseen12b_2025_2026",
+      "model": "1_V3.8.1_2300_Clean (252f)",
+      "N": 7993,
+      "HR_Pos": 194,
+      "r2": 0.8301,
+      "rmse": 24.88,
+      "mae": 16.22,
+      "skill_vs_persist_pct": 19.68,
+      "accuracy": 88.56,
+      "balanced_accuracy": 77.07,
+      "macro_f1": 80.02,
+      "hr_precision": 77.27,
+      "hr_recall": 52.58,
+      "hr_f1": 62.58,
+      "pr_auc": 0.7414,
+      "roc_auc": 0.9857,
+      "sens_recall": 97.42,
+      "sens_precision": 22.26,
+      "sens_fa_rate": 8.46,
+      "binary_cm_general": [
+        [
+          7769,
+          30
+        ],
+        [
+          92,
+          102
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7139,
+          660
+        ],
+        [
+          5,
+          189
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4095,
+          447,
+          0
+        ],
+        [
+          345,
+          2882,
+          30
+        ],
+        [
+          0,
+          92,
+          102
+        ]
+      ]
+    },
+    {
+      "split": "unseen12b_2025_2026",
+      "model": "2_V3.9_2300_Clean (279f)",
+      "N": 7993,
+      "HR_Pos": 194,
+      "r2": 0.8319,
+      "rmse": 24.76,
+      "mae": 16.12,
+      "skill_vs_persist_pct": 20.09,
+      "accuracy": 88.65,
+      "balanced_accuracy": 77.84,
+      "macro_f1": 80.7,
+      "hr_precision": 78.52,
+      "hr_recall": 54.64,
+      "hr_f1": 64.44,
+      "pr_auc": 0.7449,
+      "roc_auc": 0.9861,
+      "sens_recall": 96.91,
+      "sens_precision": 26.22,
+      "sens_fa_rate": 6.78,
+      "binary_cm_general": [
+        [
+          7770,
+          29
+        ],
+        [
+          88,
+          106
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7270,
+          529
+        ],
+        [
+          6,
+          188
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4079,
+          463,
+          0
+        ],
+        [
+          327,
+          2901,
+          29
+        ],
+        [
+          0,
+          88,
+          106
+        ]
+      ]
+    },
+    {
+      "split": "unseen12b_2025_2026",
+      "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+      "N": 7993,
+      "HR_Pos": 194,
+      "r2": 0.7143,
+      "rmse": 32.27,
+      "mae": 20.71,
+      "skill_vs_persist_pct": -4.17,
+      "accuracy": 85.21,
+      "balanced_accuracy": 57.82,
+      "macro_f1": 57.11,
+      "hr_precision": 0.0,
+      "hr_recall": 0.0,
+      "hr_f1": 0.0,
+      "pr_auc": 0.6488,
+      "roc_auc": 0.9761,
+      "sens_recall": 91.75,
+      "sens_precision": 25.14,
+      "sens_fa_rate": 6.8,
+      "binary_cm_general": [
+        [
+          7799,
+          0
+        ],
+        [
+          194,
+          0
+        ]
+      ],
+      "binary_cm_sensitive": [
+        [
+          7269,
+          530
+        ],
+        [
+          16,
+          178
+        ]
+      ],
+      "cm_3class_general": [
+        [
+          4105,
+          437,
+          0
+        ],
+        [
+          551,
+          2706,
+          0
+        ],
+        [
+          1,
+          193,
+          0
+        ]
+      ]
+    },
+    {
+      "split": "oct15_nov8_2026_ctm",
+      "model": "V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.8527,
+      "rmse": 25.13,
+      "mae": 16.35,
+      "skill_vs_persist_pct": 21.08,
+      "accuracy": 89.39,
+      "balanced_accuracy": 80.28,
+      "macro_f1": 84.25,
+      "hr_precision": 100.0,
+      "hr_recall": 60.0,
+      "pr_auc": 0.8858,
+      "sens_recall": 100.0
+    },
+    {
+      "split": "oct15_nov8_2026_ctm",
+      "model": "V3.9_RT_Snapshot+SILAM_CTM_Hybrid",
+      "N": 575,
+      "HR_Pos": 20,
+      "r2": 0.8544,
+      "rmse": 24.98,
+      "mae": 16.1,
+      "skill_vs_persist_pct": 21.54,
+      "accuracy": 89.39,
+      "balanced_accuracy": 80.28,
+      "macro_f1": 84.25,
+      "hr_precision": 100.0,
+      "hr_recall": 60.0,
+      "pr_auc": 0.8858,
+      "sens_recall": 100.0
+    }
+  ],
+  "city_wise_2025_2026": [
+    {
+      "City": "Ahmedabad",
+      "N": 670,
+      "HR_Pos": 2,
+      "r2": 0.7987,
+      "rmse": 16.89,
+      "mae": 11.23,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Aizawl",
+      "N": 435,
+      "HR_Pos": 0,
+      "r2": 0.8749,
+      "rmse": 10.42,
+      "mae": 7.24,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Amaravati",
+      "N": 614,
+      "HR_Pos": 0,
+      "r2": 0.8024,
+      "rmse": 19.75,
+      "mae": 14.35,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Amritsar",
+      "N": 649,
+      "HR_Pos": 8,
+      "r2": 0.3391,
+      "rmse": 35.35,
+      "mae": 16.97,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 25.0
+    },
+    {
+      "City": "Bengaluru",
+      "N": 670,
+      "HR_Pos": 0,
+      "r2": 0.8728,
+      "rmse": 8.08,
+      "mae": 6.36,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Bhopal",
+      "N": 670,
+      "HR_Pos": 8,
+      "r2": 0.8438,
+      "rmse": 19.89,
+      "mae": 13.26,
+      "gen_prec_pct": 100.0,
+      "gen_rec_pct": 62.5,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Brajrajnagar",
+      "N": 569,
+      "HR_Pos": 6,
+      "r2": 0.4948,
+      "rmse": 29.27,
+      "mae": 16.55,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 33.33
+    },
+    {
+      "City": "Chandigarh",
+      "N": 667,
+      "HR_Pos": 19,
+      "r2": 0.8296,
+      "rmse": 24.95,
+      "mae": 16.01,
+      "gen_prec_pct": 66.67,
+      "gen_rec_pct": 42.11,
+      "sens_rec_pct": 94.74
+    },
+    {
+      "City": "Chennai",
+      "N": 670,
+      "HR_Pos": 2,
+      "r2": 0.6427,
+      "rmse": 18.44,
+      "mae": 9.73,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 0.0
+    },
+    {
+      "City": "Coimbatore",
+      "N": 593,
+      "HR_Pos": 2,
+      "r2": 0.5237,
+      "rmse": 28.18,
+      "mae": 15.21,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 50.0
+    },
+    {
+      "City": "Delhi",
+      "N": 670,
+      "HR_Pos": 142,
+      "r2": 0.9105,
+      "rmse": 31.81,
+      "mae": 21.02,
+      "gen_prec_pct": 91.18,
+      "gen_rec_pct": 87.32,
+      "sens_rec_pct": 97.89
+    },
+    {
+      "City": "Gurugram",
+      "N": 640,
+      "HR_Pos": 133,
+      "r2": 0.7776,
+      "rmse": 43.66,
+      "mae": 30.64,
+      "gen_prec_pct": 84.11,
+      "gen_rec_pct": 67.67,
+      "sens_rec_pct": 96.24
+    },
+    {
+      "City": "Guwahati",
+      "N": 670,
+      "HR_Pos": 14,
+      "r2": 0.8787,
+      "rmse": 24.18,
+      "mae": 14.12,
+      "gen_prec_pct": 55.56,
+      "gen_rec_pct": 35.71,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Hyderabad",
+      "N": 670,
+      "HR_Pos": 0,
+      "r2": 0.8822,
+      "rmse": 4.39,
+      "mae": 3.12,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Jaipur",
+      "N": 670,
+      "HR_Pos": 4,
+      "r2": 0.7471,
+      "rmse": 23.66,
+      "mae": 16.45,
+      "gen_prec_pct": 100.0,
+      "gen_rec_pct": 50.0,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Jorapokhar",
+      "N": 263,
+      "HR_Pos": 0,
+      "r2": 0.477,
+      "rmse": 19.94,
+      "mae": 15.44,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Kolkata",
+      "N": 670,
+      "HR_Pos": 7,
+      "r2": 0.8964,
+      "rmse": 19.5,
+      "mae": 12.39,
+      "gen_prec_pct": 100.0,
+      "gen_rec_pct": 14.29,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Lucknow",
+      "N": 670,
+      "HR_Pos": 3,
+      "r2": 0.8133,
+      "rmse": 22.78,
+      "mae": 14.91,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Mumbai",
+      "N": 670,
+      "HR_Pos": 0,
+      "r2": 0.9054,
+      "rmse": 10.58,
+      "mae": 7.74,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Patna",
+      "N": 670,
+      "HR_Pos": 13,
+      "r2": 0.8834,
+      "rmse": 19.82,
+      "mae": 13.36,
+      "gen_prec_pct": 54.55,
+      "gen_rec_pct": 46.15,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Shillong",
+      "N": 443,
+      "HR_Pos": 1,
+      "r2": 0.605,
+      "rmse": 26.53,
+      "mae": 15.11,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 100.0
+    },
+    {
+      "City": "Talcher",
+      "N": 558,
+      "HR_Pos": 47,
+      "r2": 0.8242,
+      "rmse": 34.83,
+      "mae": 24.54,
+      "gen_prec_pct": 62.86,
+      "gen_rec_pct": 46.81,
+      "sens_rec_pct": 97.87
+    },
+    {
+      "City": "Thiruvananthapuram",
+      "N": 661,
+      "HR_Pos": 17,
+      "r2": 0.4286,
+      "rmse": 46.26,
+      "mae": 17.89,
+      "gen_prec_pct": null,
+      "gen_rec_pct": 0.0,
+      "sens_rec_pct": 52.94
+    },
+    {
+      "City": "Vijayawada",
+      "N": 670,
+      "HR_Pos": 0,
+      "r2": 0.4939,
+      "rmse": 7.99,
+      "mae": 4.63,
+      "gen_prec_pct": null,
+      "gen_rec_pct": null,
+      "sens_rec_pct": null
+    },
+    {
+      "City": "Visakhapatnam",
+      "N": 627,
+      "HR_Pos": 21,
+      "r2": 0.7718,
+      "rmse": 28.59,
+      "mae": 19.37,
+      "gen_prec_pct": 100.0,
+      "gen_rec_pct": 38.1,
+      "sens_rec_pct": 90.48
+    }
+  ]
+}

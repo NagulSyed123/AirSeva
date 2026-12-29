@@ -1,0 +1,531 @@
+/* ==========================================================================
+   AirSeva — Interactive Enhancements Stylesheet
+   Covers: Map Observed/Forecast toggle, Fullscreen fallback, Clustering,
+   Historical Playback Timeline, Station-Level Inspector, Pollutant Impact
+   Explorer (cards + native <dialog>), Explain My Recommendation split panel,
+   Enhanced Conformal Uncertainty Bar, Side-by-Side Activity Simulator, and
+   Saved Activity Plans. Strict CSP (style-src 'self'), zero inline styles.
+   ========================================================================== */
+
+/* ── Map Layer Switcher & Fullscreen ── */
+.map-layer-switch {
+  position: absolute;
+  inset-block-start: 0.72rem;
+  inset-inline-end: 0.72rem;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+.map-layer-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  min-block-size: 30px;
+  padding: 0.3rem 0.62rem;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.map-layer-btn:hover { color: var(--text); }
+.map-layer-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.map-stations-chip {
+  position: absolute;
+  inset-block-end: 0.8rem;
+  inset-inline-start: 0.8rem;
+  z-index: 11;
+  min-block-size: 32px;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.map-stations-chip:hover,
+.map-stations-chip[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#india-map-svg { touch-action: none; }
+
+.bento-map-card.is-fs-fallback,
+.bento-map-card:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  border-radius: 0;
+  border: 0;
+  background: var(--bg);
+  width: 100vw;
+  height: 100vh;
+}
+.bento-map-card:fullscreen #india-map-svg,
+.bento-map-card.is-fs-fallback #india-map-svg {
+  height: calc(100vh - 46px);
+  min-height: 0;
+}
+
+/* Marker clustering & Forecast dashed pins */
+.hub-cluster { cursor: pointer; outline: none; }
+.hub-cluster:focus-visible .cluster-ring { stroke: #fff; stroke-width: 2.5; }
+.cluster-ring { fill-opacity: 0.22; stroke-width: 1.5; }
+.cluster-core { stroke: #07101e; stroke-width: 1.4; }
+.cluster-count {
+  fill: #04120e;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.cluster-ring.tone-green, .cluster-core.tone-green { fill: #10b981; stroke: #10b981; }
+.cluster-ring.tone-teal, .cluster-core.tone-teal { fill: #2dd4bf; stroke: #2dd4bf; }
+.cluster-ring.tone-yellow, .cluster-core.tone-yellow { fill: #facc15; stroke: #facc15; }
+.cluster-ring.tone-orange, .cluster-core.tone-orange { fill: #fb923c; stroke: #fb923c; }
+.cluster-ring.tone-red, .cluster-core.tone-red { fill: #f87171; stroke: #f87171; }
+.cluster-ring.tone-severe, .cluster-core.tone-severe { fill: #dc2626; stroke: #f87171; }
+.cluster-ring.tone-grey, .cluster-core.tone-grey { fill: #64748b; stroke: #94a3b8; }
+.hub-dot.is-fcst-pin { stroke: #f8fafc; stroke-dasharray: 2.2 1.6; stroke-width: 1.6; }
+.aqi-halo.is-fcst-halo { stroke-dasharray: 4 3; fill-opacity: 0.12; }
+
+/* ── Historical Pollution Playback Strip (Compact Phase 10 Layout) ── */
+.playback-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.55rem 0.92rem;
+  display: grid;
+  gap: 0.36rem;
+}
+.pb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pb-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pb-title-row h2 { margin: 0; font-size: 0.92rem; }
+.pb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pb-scrubber {
+  flex: 1 1 200px;
+  min-width: 140px;
+  accent-color: var(--accent);
+}
+.pb-date-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0.2rem 0.5rem;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+.pb-compact-sel {
+  min-block-size: 32px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+  width: auto;
+}
+.pb-btn {
+  min-inline-size: 34px;
+  min-block-size: 34px;
+  padding: 0.24rem 0.66rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pb-btn:hover { border-color: var(--accent); color: var(--accent); }
+.pb-btn.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pb-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* ── Station-Level Monitoring Inspector ── */
+.station-inspector-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.station-inspector-panel[hidden] { display: none; }
+.st-table { font-size: 0.78rem; }
+.st-name-cell { font-weight: 600; min-width: 170px; }
+
+/* ── Enhanced Conformal Forecast Uncertainty Bar ── */
+.range-bar-svg { width: 100%; height: auto; display: block; }
+.rb-seg-good { fill: rgba(16, 185, 129, 0.28); }
+.rb-seg-sat { fill: rgba(132, 204, 22, 0.26); }
+.rb-seg-mod { fill: rgba(234, 179, 8, 0.28); }
+.rb-seg-poor { fill: rgba(249, 115, 22, 0.30); }
+.rb-seg-vpoor { fill: rgba(239, 68, 68, 0.30); }
+.rb-seg-sev { fill: rgba(190, 18, 60, 0.34); }
+.rb-bound-line { stroke: rgba(241, 245, 249, 0.35); stroke-width: 1; }
+.rb-cross-line { stroke: #f59e0b; stroke-width: 2; }
+.rb-cross-lbl { fill: #fbbf24; font-family: var(--font-mono); font-size: 7.5px; font-weight: 700; }
+.rb-band { fill: rgba(45, 212, 191, 0.45); stroke: #2dd4bf; stroke-width: 1.2; }
+.rb-band.is-crossing { fill: rgba(251, 191, 36, 0.38); stroke: #f59e0b; stroke-width: 1.5; }
+.rb-cap { stroke: #f1f5f9; stroke-width: 1.8; }
+.rb-point { fill: #f8fafc; stroke: #041e14; stroke-width: 2; }
+.rb-tick { fill: var(--muted); font-family: var(--font-mono); font-size: 8px; }
+.rb-caption { font-size: 0.7rem; color: var(--muted); line-height: 1.35; margin-top: 0.2rem; }
+.rb-caption.is-crossing { color: #fbbf24; font-weight: 600; }
+
+/* ── Pollutant Impact Explorer Cards & Native <dialog> ── */
+.pe-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.pe-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.pe-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.24rem;
+  padding: 0.72rem 0.78rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-alt);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.14s ease;
+  min-width: 0;
+}
+.pe-card:hover, .pe-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  outline: none;
+}
+.pe-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.pe-icon-svg { width: 46px; height: 34px; color: var(--accent); flex-shrink: 0; }
+.pe-card.tone-good .pe-icon-svg { color: #10b981; }
+.pe-card.tone-sat .pe-icon-svg { color: #84cc16; }
+.pe-card.tone-mod .pe-icon-svg { color: #eab308; }
+.pe-card.tone-poor .pe-icon-svg { color: #f97316; }
+.pe-card.tone-vpoor .pe-icon-svg { color: #ef4444; }
+.pe-card.tone-sev .pe-icon-svg { color: #e11d48; }
+
+/* Phase 10 Polish: Source Comparison Strip, Expandable Card Metadata, Chart Dot Hover */
+.source-diff-note {
+  padding: 0.52rem 0.68rem;
+  border-radius: 12px;
+  background: rgba(6, 10, 16, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  font-size: 0.73rem;
+  line-height: 1.38;
+  color: var(--muted);
+}
+.source-diff-note strong {
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.source-diff-note.is-divergent {
+  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.08);
+}
+.source-diff-note.is-divergent strong {
+  color: #fbbf24;
+}
+
+.card-meta-details {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 0.42rem;
+}
+.card-meta-details summary {
+  cursor: pointer;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  list-style-position: inside;
+  user-select: none;
+  padding: 0.16rem 0;
+}
+.card-meta-details summary:hover,
+.card-meta-details summary:focus-visible {
+  color: var(--accent);
+  outline: none;
+}
+.card-meta-details .tt-meta-dl {
+  margin-top: 0.42rem;
+}
+
+.chart-dot-teal, .fcst-dot-pred {
+  cursor: pointer;
+  transition: r 0.15s ease, stroke-width 0.15s ease;
+}
+.chart-dot-teal:hover, .fcst-dot-pred:hover,
+.chart-dot-teal:focus-visible, .fcst-dot-pred:focus-visible {
+  r: 7;
+  stroke: #ffffff;
+  stroke-width: 2;
+  outline: none;
+}
+.info-tip-btn {
+  min-inline-size: 22px;
+  min-block-size: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-dot-teal, .fcst-dot-pred, .bento-aqi-card, .bento-fcst-card, .wx-tile {
+    transition: none;
+  }
+}
+.pe-card.tone-na .pe-icon-svg { color: #64748b; }
+.pe-prov-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 0.12rem 0.36rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pe-formula { font-family: var(--font-display); font-size: 1rem; font-weight: 800; }
+.pe-val { font-size: 0.88rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.pe-dialog {
+  width: min(740px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 1.2rem 1.35rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+}
+.pe-dialog:modal { overscroll-behavior: contain; }
+.pe-dialog::backdrop {
+  background: rgba(3, 7, 14, 0.74);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.pe-dlg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.85rem;
+}
+.pe-dlg-head h1, .pe-dlg-head h2 { margin: 0; font-size: 1.15rem; }
+.pe-dlg-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+.pe-dlg-kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.58rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+.pe-k { font-size: 0.67rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.pe-v { font-size: 0.96rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pe-dlg-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.pe-dlg-sec { margin-bottom: 0.75rem; }
+.pe-dlg-sec h3, .pe-dlg-cols h3 { margin: 0 0 0.35rem; font-size: 0.88rem; }
+.pe-spark-svg { width: 100%; height: auto; display: block; }
+
+/* ── Explain My Recommendation Panel ── */
+.explain-details {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.6rem;
+}
+.explain-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  list-style-position: inside;
+  padding: 0.25rem 0;
+}
+.explain-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+}
+.explain-col {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+.explain-col h4 { margin: 0 0 0.38rem; font-size: 0.82rem; color: var(--text); }
+.explain-chips { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-top: 0.45rem; }
+
+/* ── Side-by-Side Activity Simulator & Saved Plans ── */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.sim-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.sim-card.tone-green { border-top: 3px solid #10b981; }
+.sim-card.tone-yellow { border-top: 3px solid #eab308; }
+.sim-card.tone-orange { border-top: 3px solid #f97316; }
+.sim-card.tone-red { border-top: 3px solid #ef4444; }
+.saved-plans-list {
+  display: grid;
+  gap: 0.45rem;
+}
+.saved-plan-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+/* Light-mode readable contrast tweaks */
+:root:has(meta[name="color-scheme"][content="light"]) .rb-cap { stroke: #0f172a; }
+:root:has(meta[name="color-scheme"][content="light"]) .rb-point { fill: #0f172a; stroke: #ffffff; }
+:root:has(meta[name="color-scheme"][content="light"]) .rb-cross-lbl { fill: #b45309; }
+:root:has(meta[name="color-scheme"][content="light"]) .rb-caption.is-crossing { color: #b45309; }
+:root:has(meta[name="color-scheme"][content="light"]) .rb-bound-line { stroke: rgba(15, 23, 42, 0.3); }
+
+@media (max-width: 1120px) {
+  .pe-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sim-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .pe-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pe-dlg-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pe-dlg-cols, .explain-split { grid-template-columns: 1fr; }
+  .map-layer-switch { inset-block-start: 0.45rem; inset-inline-end: 0.45rem; }
+  .map-stations-chip { inset-block-end: 0.48rem; inset-inline-start: 0.48rem; }
+  .forecast-deck,
+  .forecast-deck [role="tabpanel"],
+  .forecast-deck .fcst-panel-inner,
+  .forecast-deck .chart-with-rail,
+  .forecast-deck .svg-chart-box,
+  .forecast-deck .fcst-tooltip-bar,
+  .forecast-deck .poll-mini-grid {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .forecast-deck .poll-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .forecast-deck .fcst-tablist {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .forecast-deck .fcst-tablist [role="tab"] {
+    flex: 1 1 auto;
+    font-size: 0.74rem;
+    padding: 0.36rem 0.5rem;
+  }
+  .pl-analytics-card,
+  .pl-analytics-card [role="tabpanel"],
+  .pl-analytics-card .pl-panel-inner,
+  .pl-analytics-card .svg-chart-box,
+  .pl-analytics-card .svg-chart-box svg,
+  .pl-analytics-card .pl-tablist,
+  .pl-analytics-card .chart-readout-inline,
+  .pl-analytics-card .alt-banner {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  .pl-analytics-card .pl-tablist {
+    flex-wrap: wrap;
+  }
+  .pl-analytics-card .pl-tablist [role="tab"] {
+    flex: 1 1 auto;
+    font-size: 0.74rem;
+    padding: 0.36rem 0.5rem;
+  }
+  .pl-analytics-card .svg-chart-box {
+    overflow-x: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-card { transition: none; }
+}

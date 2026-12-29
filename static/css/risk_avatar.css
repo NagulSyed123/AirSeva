@@ -1,0 +1,281 @@
+/* ==========================================================================
+   AirSeva — Dynamic Human Risk Avatar Component (Editorial Dark Theme)
+   Minimalist vector illustration reacting smoothly to 0–500 CPCB NAQI.
+   Strict CSP (style-src 'self') safe & prefers-reduced-motion aware.
+   ========================================================================== */
+
+.risk-avatar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.56rem;
+  padding: 0.15rem 0 0;
+}
+
+.risk-avatar-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.risk-avatar-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.risk-avatar-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.risk-avatar-num-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42rem;
+}
+
+.risk-avatar-aqi {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-avatar-unit {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.risk-avatar-scale-pct {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-avatar-svg-box {
+  width: 108px;
+  height: 112px;
+  border-radius: 18px;
+  background: rgba(6, 10, 16, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: border-color 420ms ease, background-color 420ms ease;
+}
+
+.risk-avatar-svg {
+  width: 96px;
+  height: 104px;
+  display: block;
+}
+
+.risk-avatar-svg .av-morph {
+  transition: d 420ms ease, opacity 420ms ease, fill 420ms ease, stroke 420ms ease;
+}
+
+.risk-avatar-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.risk-avatar-sev-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.risk-avatar-sev-svg {
+  width: 100%;
+  height: 14px;
+  display: block;
+}
+
+.risk-avatar-sev-fill {
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1), fill 420ms ease;
+}
+
+.risk-avatar-sev-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-avatar-adv-line {
+  padding: 0.58rem 0.72rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid #64748b;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--text);
+  display: grid;
+  gap: 0.22rem;
+}
+
+.risk-avatar-adv-line strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.risk-avatar-adv-line .rec-sub-meta {
+  color: var(--muted);
+  font-size: 0.69rem;
+}
+
+.risk-avatar-adv-line .rec-why-line {
+  font-size: 0.72rem;
+  color: var(--text);
+  opacity: 0.92;
+  margin: 0;
+}
+
+.risk-avatar-adv-line .rec-mini-list {
+  margin: 0.08rem 0 0;
+  padding-inline-start: 1rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.1rem;
+}
+
+.risk-avatar-adv-line .rec-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.16rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5eead4;
+  text-decoration: none;
+  width: fit-content;
+}
+.risk-avatar-adv-line .rec-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* Color-coded 5-tier decision tones (Green, Yellow, Orange, Red, Grey) */
+.risk-avatar-adv-line.tone-green, .fc-rec-strip.tone-green {
+  border-inline-start-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+.risk-avatar-adv-line.tone-green strong, .fc-rec-strip.tone-green strong { color: #6ee7b7; }
+
+.risk-avatar-adv-line.tone-yellow, .fc-rec-strip.tone-yellow {
+  border-inline-start-color: #eab308;
+  background: rgba(234, 179, 8, 0.12);
+}
+.risk-avatar-adv-line.tone-yellow strong, .fc-rec-strip.tone-yellow strong { color: #fde047; }
+
+.risk-avatar-adv-line.tone-orange, .fc-rec-strip.tone-orange {
+  border-inline-start-color: #f97316;
+  background: rgba(249, 115, 22, 0.13);
+}
+.risk-avatar-adv-line.tone-orange strong, .fc-rec-strip.tone-orange strong { color: #fdba74; }
+
+.risk-avatar-adv-line.tone-red, .fc-rec-strip.tone-red {
+  border-inline-start-color: #ef4444;
+  background: rgba(239, 68, 68, 0.13);
+}
+.risk-avatar-adv-line.tone-red strong, .fc-rec-strip.tone-red strong { color: #fca5a5; }
+
+.risk-avatar-adv-line.tone-grey, .fc-rec-strip.tone-grey {
+  border-inline-start-color: #94a3b8;
+  background: rgba(148, 163, 184, 0.11);
+}
+.risk-avatar-adv-line.tone-grey strong, .fc-rec-strip.tone-grey strong { color: #cbd5e1; }
+
+.fc-rec-strip {
+  margin-top: 0.55rem;
+  padding: 0.48rem 0.68rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid #64748b;
+  display: grid;
+  gap: 0.14rem;
+}
+.fc-rec-strip strong {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.fc-rec-strip small {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* Light theme refinement */
+@media (prefers-color-scheme: light) {
+  .risk-avatar-svg-box {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.1);
+  }
+  .risk-avatar-adv-line { background: rgba(15, 23, 42, 0.04); }
+  .risk-avatar-adv-line .rec-detail-link { color: #0f766e; }
+  .risk-avatar-adv-line.tone-green strong, .fc-rec-strip.tone-green strong { color: #047857; }
+  .risk-avatar-adv-line.tone-yellow strong, .fc-rec-strip.tone-yellow strong { color: #a16207; }
+  .risk-avatar-adv-line.tone-orange strong, .fc-rec-strip.tone-orange strong { color: #c2410c; }
+  .risk-avatar-adv-line.tone-red strong, .fc-rec-strip.tone-red strong { color: #b91c1c; }
+  .risk-avatar-adv-line.tone-grey strong, .fc-rec-strip.tone-grey strong { color: #334155; }
+}
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-svg-box {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line {
+  background: rgba(15, 23, 42, 0.04);
+}
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line .rec-detail-link {
+  color: #0f766e;
+}
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line.tone-green strong,
+:root:has(meta[name="color-scheme"][content="light"]) .fc-rec-strip.tone-green strong { color: #047857; }
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line.tone-yellow strong,
+:root:has(meta[name="color-scheme"][content="light"]) .fc-rec-strip.tone-yellow strong { color: #a16207; }
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line.tone-orange strong,
+:root:has(meta[name="color-scheme"][content="light"]) .fc-rec-strip.tone-orange strong { color: #c2410c; }
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line.tone-red strong,
+:root:has(meta[name="color-scheme"][content="light"]) .fc-rec-strip.tone-red strong { color: #b91c1c; }
+:root:has(meta[name="color-scheme"][content="light"]) .risk-avatar-adv-line.tone-grey strong,
+:root:has(meta[name="color-scheme"][content="light"]) .fc-rec-strip.tone-grey strong { color: #334155; }
+
+@media (max-width: 420px) {
+  .risk-avatar-hero {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 0.6rem;
+  }
+  .risk-avatar-svg-box {
+    width: 92px;
+    height: 98px;
+  }
+  .risk-avatar-svg {
+    width: 82px;
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .risk-avatar-svg-box,
+  .risk-avatar-svg .av-morph,
+  .risk-avatar-sev-fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirSeva Report — {{ report.city }} ({{ report.target_date or report.observation_cutoff_ist }})</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/report_print.css') }}">
+</head>
+<body>
+  <nav class="rp-toolbar" aria-label="Report actions">
+    <a class="rp-btn" href="{{ url_for('dashboard_view') }}">&larr; Back to AirSeva Dashboard</a>
+    <div class="rp-btn-group">
+      <a class="rp-btn" href="{{ csv_url }}" download>Download CSV</a>
+      <button type="button" id="rp-print-btn" class="rp-btn primary">Print / Save as PDF</button>
+    </div>
+  </nav>
+
+  <main class="rp-sheet">
+    <header class="rp-header">
+      <div>
+        <span class="rp-eyebrow">AirSeva V3.12 &bull; Environmental Intelligence Summary</span>
+        <h1>{{ report.city }}, {{ report.state }}</h1>
+        <p class="rp-muted">City-level forecast report &bull; Mode: <strong>{{ report.mode | upper }}</strong> &bull; Provenance: <code>{{ report.provenance }}</code></p>
+      </div>
+      <div class="rp-meta-right">
+        <div><strong>Generated (IST):</strong> {{ report.generated_at_ist }}</div>
+        <div><strong>Issued / Cutoff (IST):</strong> {{ report.observation_cutoff_ist or 'Unavailable' }}</div>
+        <div><strong>Target Date:</strong> {{ report.target_date or 'Unavailable' }}</div>
+        <div><strong>Active Model:</strong> <code>{{ report.model_version or 'Unavailable' }}</code></div>
+      </div>
+    </header>
+
+    <section aria-label="Key AQI metrics">
+      <div class="rp-kpi-grid">
+        <div class="rp-kpi">
+          <span class="rp-kpi-label">Observed AQI</span>
+          <strong class="rp-kpi-val">{{ report.current_observed_aqi if report.current_observed_aqi is not none else '—' }}</strong>
+          <span class="rp-kpi-sub">{{ (report.current_instant or {}).get('category') or 'Unavailable' }}</span>
+        </div>
+        <div class="rp-kpi">
+          <span class="rp-kpi-label">Tomorrow (+1d)</span>
+          <strong class="rp-kpi-val">{{ report.predicted_aqi if report.predicted_aqi is not none else '—' }}</strong>
+          <span class="rp-kpi-sub">{{ (report.cpcb_category or {}).get('category') or 'Unavailable' }}</span>
+        </div>
+        <div class="rp-kpi">
+          <span class="rp-kpi-label">Expected Change</span>
+          <strong class="rp-kpi-val">{{ '%+.1f'|format(report.expected_aqi_change) if report.expected_aqi_change is not none else '—' }}</strong>
+          <span class="rp-kpi-sub">Predicted minus current</span>
+        </div>
+        <div class="rp-kpi">
+          <span class="rp-kpi-label">Conformal Interval</span>
+          {% set iv = report.prediction_interval or {} %}
+          <strong class="rp-kpi-val">{% if iv.get('low') is not none %}{{ '%.1f'|format(iv.get('low')) if (iv.get('low') % 1 != 0) else iv.get('low')|int }}–{{ '%.1f'|format(iv.get('high')) if (iv.get('high') % 1 != 0) else iv.get('high')|int }}{% else %}—{% endif %}</strong>
+          <span class="rp-kpi-sub">{{ iv.get('coverage_pct', 80) }}% nominal (not guarantee)</span>
+        </div>
+      </div>
+      <p class="rp-muted">
+        <strong>Data Source:</strong> {{ report.data_source or 'Unavailable' }} &bull;
+        <strong>Freshness:</strong> {{ report.data_freshness or 'unknown' }} &bull;
+        <strong>Reliability:</strong> {{ report.data_reliability or 'unknown' }}
+      </p>
+    </section>
+
+    <section aria-labelledby="rp-adv-h">
+      <h2 id="rp-adv-h">Personalized Outdoor Advisory (Non-Clinical)</h2>
+      {% set adv = report.advisory or {} %}
+      <div class="rp-adv-box tone-{{ adv.get('color_key', 'grey') }}">
+        <strong>{{ adv.get('action_label') or adv.get('recommendation') or 'Insufficient reliable information' }} ({{ adv.get('recommendation') or 'UNAVAILABLE' }})</strong>
+        <p>{{ adv.get('reason') or 'No advisory rationale available.' }}</p>
+        <p class="rp-muted">
+          Parameters: Profile = {{ adv.get('health_profile') }} &bull; Activity = {{ adv.get('activity') }} &bull;
+          Duration = {{ adv.get('duration_minutes') }} min &bull; Intensity = {{ adv.get('intensity') }}.
+          No personal health information is stored on the server.
+        </p>
+        {% if adv.get('uncertainty_note') %}
+        <p><strong>Uncertainty Notice:</strong> {{ adv.get('uncertainty_note') }}</p>
+        {% endif %}
+      </div>
+      {% if adv.get('precautions') %}
+      <div class="rp-split">
+        <div>
+          <h3>Precautions</h3>
+          <ul>
+            {% for pr in adv.get('precautions', []) %}<li>{{ pr }}</li>{% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>Decision Breakdown</h3>
+          <p class="rp-muted"><strong>Reconciliation:</strong> {{ adv.get('reconciliation_note') or '--' }}</p>
+          <p class="rp-muted"><strong>Vulnerability Context:</strong> {{ adv.get('personalized_vulnerability') or '--' }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <section aria-labelledby="rp-pol-h">
+      <h2 id="rp-pol-h">Pollutant Concentrations &amp; Forecast Provenance</h2>
+      <table>
+        <thead>
+          <tr><th>Pollutant</th><th>Observed</th><th>Sub-Index</th><th>Tomorrow Est.</th><th>Forecast Provenance</th></tr>
+        </thead>
+        <tbody>
+          {% for p in report.pollutant_details or [] %}
+          <tr>
+            <td><strong>{{ p.pollutant }}</strong> ({{ p.unit }})</td>
+            <td>{{ p.observed_concentration if p.observed_concentration is not none else '—' }}</td>
+            <td>{{ p.sub_index if p.sub_index is not none else '—' }}</td>
+            <td>{{ p.predicted_concentration if p.predicted_concentration is not none else '—' }}</td>
+            <td class="rp-muted">{{ p.forecast_status_label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="rp-hist-h">
+      <h2 id="rp-hist-h">Recent Historical Observed AQI (xKDR CPCB Archive — Actuals Only)</h2>
+      {% if report.historical_14d_aqi %}
+      <table>
+        <thead><tr><th>Date</th><th>Observed AQI</th><th>CPCB Category</th><th>Source</th></tr></thead>
+        <tbody>
+          {% for row in report.historical_14d_aqi %}
+          <tr>
+            <td>{{ row.date }}</td>
+            <td>{{ row.aqi }}</td>
+            <td>{{ row.category }}</td>
+            <td class="rp-muted">xkdr_cpcb_daily_v3.parquet</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="rp-muted">Historical archive records unavailable for this city.</p>
+      {% endif %}
+    </section>
+
+    <section class="rp-lim-box" aria-labelledby="rp-lim-h">
+      <h2 id="rp-lim-h">Contextual Notes &amp; Data Sources</h2>
+      <ul>
+        {% for lim in report.limitations or [] %}<li>{{ lim }}</li>{% endfor %}
+      </ul>
+      <p class="rp-muted"><strong>Sources:</strong> xKDR Forum India CPCB Archive (2015–2026), data.gov.in OGD Real-Time CPCB, Open-Meteo NWP/CAMS (CC BY 4.0), Copernicus ADS CAMS, FMI SILAM v6.1, NASA FIRMS VIIRS. Authoritative health refs: CPCB NAQI, WHO (2021), US EPA, MoHFW/NPCCHH. Complete evaluation metrics and technical disclosures are published in <code>docs/COMPLETE_TECHNICAL_EVALUATION_REPORT.md</code>.</p>
+    </section>
+
+    <footer class="rp-footer">
+      AirSeva V3.12 Environmental Exposure Decision-Support Report &mdash; Not a medical diagnosis or guarantee of safety. To save as PDF, click <strong>Print / Save as PDF</strong> and choose &ldquo;Save as PDF&rdquo;.
+    </footer>
+  </main>
+
+  <script nonce="{{ csp_nonce }}">
+    document.getElementById("rp-print-btn")?.addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

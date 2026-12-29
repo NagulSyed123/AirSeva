@@ -1,0 +1,11 @@
+split,model,rec_at_p85,prec_at_p85,rec_at_p83
+test_all_2025_2026,V3.8.1_2300_Clean,62.14,85.06,64.59
+test_all_2025_2026,V3.12_Init_FullHist_NoBias,61.92,85.02,63.92
+test_all_2025_2026,V3.12_Init_FullHist_CausalBias,61.92,85.02,63.03
+test_all_2025_2026,V3.12_Init_Blend_NoBias,61.25,85.14,61.92
+test_all_2025_2026,V3.12_Init_Blend_CausalBias,62.14,85.06,65.26
+unseen12b_2025_2026,V3.8.1_2300_Clean,44.33,85.15,46.39
+unseen12b_2025_2026,V3.12_Init_FullHist_NoBias,38.14,85.06,40.72
+unseen12b_2025_2026,V3.12_Init_FullHist_CausalBias,41.75,85.26,44.85
+unseen12b_2025_2026,V3.12_Init_Blend_NoBias,44.33,85.15,46.39
+unseen12b_2025_2026,V3.12_Init_Blend_CausalBias,43.81,85.0,44.85

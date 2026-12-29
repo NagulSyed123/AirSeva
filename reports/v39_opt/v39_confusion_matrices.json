@@ -1,0 +1,945 @@
+[
+  {
+    "split": "val_cal_ext_2024",
+    "model": "1_V3.8.1_2300_Clean (252f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        3860,
+        12
+      ],
+      [
+        53,
+        67
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        3538,
+        334
+      ],
+      [
+        6,
+        114
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        2255,
+        195,
+        0
+      ],
+      [
+        169,
+        1241,
+        12
+      ],
+      [
+        2,
+        51,
+        67
+      ]
+    ]
+  },
+  {
+    "split": "val_cal_ext_2024",
+    "model": "2_V3.9_2300_Clean (279f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        3869,
+        3
+      ],
+      [
+        31,
+        89
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        3594,
+        278
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        2280,
+        170,
+        0
+      ],
+      [
+        157,
+        1262,
+        3
+      ],
+      [
+        2,
+        29,
+        89
+      ]
+    ]
+  },
+  {
+    "split": "val_cal_ext_2024",
+    "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        3872,
+        0
+      ],
+      [
+        60,
+        60
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        3516,
+        356
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        2261,
+        189,
+        0
+      ],
+      [
+        162,
+        1260,
+        0
+      ],
+      [
+        2,
+        58,
+        60
+      ]
+    ]
+  },
+  {
+    "split": "val_cal_ext_2024",
+    "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        3853,
+        19
+      ],
+      [
+        28,
+        92
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        3623,
+        249
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        2320,
+        130,
+        0
+      ],
+      [
+        107,
+        1296,
+        19
+      ],
+      [
+        2,
+        26,
+        92
+      ]
+    ]
+  },
+  {
+    "split": "val_cal_ext_2024",
+    "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        3871,
+        1
+      ],
+      [
+        43,
+        77
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        3552,
+        320
+      ],
+      [
+        1,
+        119
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        2258,
+        192,
+        0
+      ],
+      [
+        159,
+        1262,
+        1
+      ],
+      [
+        2,
+        41,
+        77
+      ]
+    ]
+  },
+  {
+    "split": "test_complete_2025",
+    "model": "1_V3.8.1_2300_Clean (252f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        8011,
+        39
+      ],
+      [
+        127,
+        202
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7396,
+        654
+      ],
+      [
+        23,
+        306
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4873,
+        354,
+        0
+      ],
+      [
+        365,
+        2419,
+        39
+      ],
+      [
+        20,
+        107,
+        202
+      ]
+    ]
+  },
+  {
+    "split": "test_complete_2025",
+    "model": "2_V3.9_2300_Clean (279f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        8007,
+        43
+      ],
+      [
+        136,
+        193
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7519,
+        531
+      ],
+      [
+        28,
+        301
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4866,
+        361,
+        0
+      ],
+      [
+        360,
+        2420,
+        43
+      ],
+      [
+        21,
+        115,
+        193
+      ]
+    ]
+  },
+  {
+    "split": "test_complete_2025",
+    "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        8027,
+        23
+      ],
+      [
+        183,
+        146
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7314,
+        736
+      ],
+      [
+        28,
+        301
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4764,
+        463,
+        0
+      ],
+      [
+        366,
+        2434,
+        23
+      ],
+      [
+        24,
+        159,
+        146
+      ]
+    ]
+  },
+  {
+    "split": "test_complete_2025",
+    "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        7836,
+        214
+      ],
+      [
+        116,
+        213
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7216,
+        834
+      ],
+      [
+        48,
+        281
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4517,
+        708,
+        2
+      ],
+      [
+        390,
+        2221,
+        212
+      ],
+      [
+        34,
+        82,
+        213
+      ]
+    ]
+  },
+  {
+    "split": "test_complete_2025",
+    "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        8027,
+        23
+      ],
+      [
+        181,
+        148
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7390,
+        660
+      ],
+      [
+        26,
+        303
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4764,
+        463,
+        0
+      ],
+      [
+        354,
+        2446,
+        23
+      ],
+      [
+        26,
+        155,
+        148
+      ]
+    ]
+  },
+  {
+    "split": "test_all_2025_2026",
+    "model": "1_V3.8.1_2300_Clean (252f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        14929,
+        51
+      ],
+      [
+        168,
+        281
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        14025,
+        955
+      ],
+      [
+        26,
+        423
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        9316,
+        627,
+        0
+      ],
+      [
+        733,
+        4253,
+        51
+      ],
+      [
+        23,
+        145,
+        281
+      ]
+    ]
+  },
+  {
+    "split": "test_all_2025_2026",
+    "model": "2_V3.9_2300_Clean (279f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        14925,
+        55
+      ],
+      [
+        178,
+        271
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        14225,
+        755
+      ],
+      [
+        33,
+        416
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        9299,
+        644,
+        0
+      ],
+      [
+        712,
+        4270,
+        55
+      ],
+      [
+        24,
+        154,
+        271
+      ]
+    ]
+  },
+  {
+    "split": "test_all_2025_2026",
+    "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        14951,
+        29
+      ],
+      [
+        255,
+        194
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        13903,
+        1077
+      ],
+      [
+        34,
+        415
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        9063,
+        880,
+        0
+      ],
+      [
+        704,
+        4304,
+        29
+      ],
+      [
+        26,
+        229,
+        194
+      ]
+    ]
+  },
+  {
+    "split": "test_all_2025_2026",
+    "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        14665,
+        315
+      ],
+      [
+        169,
+        280
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        13748,
+        1232
+      ],
+      [
+        59,
+        390
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        8444,
+        1490,
+        9
+      ],
+      [
+        779,
+        3952,
+        306
+      ],
+      [
+        37,
+        132,
+        280
+      ]
+    ]
+  },
+  {
+    "split": "test_all_2025_2026",
+    "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        14951,
+        29
+      ],
+      [
+        249,
+        200
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        14006,
+        974
+      ],
+      [
+        31,
+        418
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        9060,
+        883,
+        0
+      ],
+      [
+        689,
+        4319,
+        29
+      ],
+      [
+        29,
+        220,
+        200
+      ]
+    ]
+  },
+  {
+    "split": "sep_nov_2026",
+    "model": "1_V3.8.1_2300_Clean (252f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        1552,
+        0
+      ],
+      [
+        9,
+        12
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        1514,
+        38
+      ],
+      [
+        1,
+        20
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        1100,
+        47,
+        0
+      ],
+      [
+        94,
+        311,
+        0
+      ],
+      [
+        1,
+        8,
+        12
+      ]
+    ]
+  },
+  {
+    "split": "sep_nov_2026",
+    "model": "2_V3.9_2300_Clean (279f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        1552,
+        0
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        1525,
+        27
+      ],
+      [
+        1,
+        20
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        1095,
+        52,
+        0
+      ],
+      [
+        91,
+        314,
+        0
+      ],
+      [
+        1,
+        9,
+        11
+      ]
+    ]
+  },
+  {
+    "split": "sep_nov_2026",
+    "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        1552,
+        0
+      ],
+      [
+        11,
+        10
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        1493,
+        59
+      ],
+      [
+        1,
+        20
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        1050,
+        97,
+        0
+      ],
+      [
+        73,
+        332,
+        0
+      ],
+      [
+        1,
+        10,
+        10
+      ]
+    ]
+  },
+  {
+    "split": "sep_nov_2026",
+    "model": "4_V3.8.1_Ops_Clean (CAMS+NWP only)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        1548,
+        4
+      ],
+      [
+        6,
+        15
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        1496,
+        56
+      ],
+      [
+        2,
+        19
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        991,
+        156,
+        0
+      ],
+      [
+        86,
+        315,
+        4
+      ],
+      [
+        1,
+        5,
+        15
+      ]
+    ]
+  },
+  {
+    "split": "sep_nov_2026",
+    "model": "5_V3.9_RT_Snapshot_Hybrid (RT-CPCB+CAMS+NWP)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        1552,
+        0
+      ],
+      [
+        9,
+        12
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        1510,
+        42
+      ],
+      [
+        1,
+        20
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        1057,
+        90,
+        0
+      ],
+      [
+        72,
+        333,
+        0
+      ],
+      [
+        1,
+        8,
+        12
+      ]
+    ]
+  },
+  {
+    "split": "unseen12b_2025_2026",
+    "model": "1_V3.8.1_2300_Clean (252f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        7769,
+        30
+      ],
+      [
+        92,
+        102
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7139,
+        660
+      ],
+      [
+        5,
+        189
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4095,
+        447,
+        0
+      ],
+      [
+        345,
+        2882,
+        30
+      ],
+      [
+        0,
+        92,
+        102
+      ]
+    ]
+  },
+  {
+    "split": "unseen12b_2025_2026",
+    "model": "2_V3.9_2300_Clean (279f)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        7770,
+        29
+      ],
+      [
+        88,
+        106
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7270,
+        529
+      ],
+      [
+        6,
+        188
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4079,
+        463,
+        0
+      ],
+      [
+        327,
+        2901,
+        29
+      ],
+      [
+        0,
+        88,
+        106
+      ]
+    ]
+  },
+  {
+    "split": "unseen12b_2025_2026",
+    "model": "3_V3.9_RT_CPCB_Only+NWP (0 CAMS)",
+    "binary_cm_general_tn_fp_fn_tp": [
+      [
+        7799,
+        0
+      ],
+      [
+        194,
+        0
+      ]
+    ],
+    "binary_cm_sensitive_tn_fp_fn_tp": [
+      [
+        7269,
+        530
+      ],
+      [
+        16,
+        178
+      ]
+    ],
+    "cm_3class_general": [
+      [
+        4105,
+        437,
+        0
+      ],
+      [
+        551,
+        2706,
+        0
+      ],
+      [
+        1,
+        193,
+        0
+      ]
+    ]
+  }
+]

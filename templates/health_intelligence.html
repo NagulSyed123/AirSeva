@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Air Seva — Environmental Health Intelligence 360°{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/health_360.css') }}">
+{% endblock %}
+
+{% block content %}
+<script type="application/json" id="locationsData" nonce="{{ csp_nonce }}">{{ locations | tojson }}</script>
+<script type="application/json" id="hiKbData" nonce="{{ csp_nonce }}">{{ kb | tojson }}</script>
+
+<div class="hi-shell">
+  <!-- Hero & Translation/TTS/Privacy Bar -->
+  <section class="hero-strip">
+    <div>
+      <span class="eyebrow">AirSeva Phase 11 &bull; Layer 2 Non-Clinical Health Intelligence &bull; KB v{{ kb.kb_version }}</span>
+      <h1 id="main-content" tabindex="-1">Environmental Health Intelligence 360°</h1>
+      <p class="hero-desc">{{ kb.review_status }}</p>
+    </div>
+    <div class="p9-btn-row">
+      <label for="hi-lang-select" class="visually-hidden">Advisory Language</label>
+      <select id="hi-lang-select" class="map-select-compact">
+        <option value="en" selected>English</option>
+        <option value="hi">हिन्दी (Draft)</option>
+        <option value="te">తెలుగు (Draft)</option>
+      </select>
+      <button type="button" id="hi-tts-btn" class="btn btn-secondary toolbar-btn">Read Advisory</button>
+      <button type="button" id="hi-tts-stop" class="btn btn-secondary toolbar-btn" hidden>Stop</button>
+      <button type="button" id="hi-clear-local" class="btn btn-secondary toolbar-btn">Delete Local Data</button>
+    </div>
+  </section>
+
+  <!-- Prominent Emergency Escalation (Independent of AQI) -->
+  <section class="hi-emergency-banner" role="alert" aria-label="Medical emergency warning signs and Indian helplines">
+    <div class="hi-emergency-head">
+      <strong>{{ kb.emergency_escalation.headline }}</strong>
+      <div class="hi-helplines">
+        {% for h in kb.emergency_escalation.india_helplines %}
+        <span class="hi-helpline-pill" title="{{ h.scope }}">{{ h.number }} &middot; {{ h.label.split('(')[0].strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="muted-note" id="hi-emerg-line">{{ kb.translations.en.emergency_prefix }} {{ kb.emergency_escalation.medical_boundary_note }}</p>
+  </section>
+
+  <!-- Explicit Layer 1 vs Layer 2 Scientific Separation -->
+  <section class="hi-layer-strip" aria-label="Separation between ML forecasting and health advisory engine">
+    <div class="hi-layer-box">
+      <strong>Layer 1 &mdash; Frozen ML AQI Forecasting</strong>
+      <p class="muted-note">Predicts environmental CPCB NAQI (0–500) events. High-risk probability means <strong>AQI &ge; 301</strong> &mdash; never a probability of developing disease.</p>
+    </div>
+    <div class="hi-layer-box">
+      <strong>Layer 2 &mdash; Deterministic Public-Health Rules</strong>
+      <p class="muted-note">Translates AQI, pollutant evidence, profile, activity, and uncertainty into precautions using CPCB, WHO (2021), IARC, and US EPA guidance. Not diagnosis.</p>
+    </div>
+  </section>
+
+  <!-- Main Workspace: 11-Profile / 11-Activity Advisor | Interactive Human Body Explorer -->
+  <section class="hi-main-grid">
+    <article class="card" aria-labelledby="hi-advisor-h">
+      <div class="card-header">
+        <div>
+          <h2 id="hi-advisor-h">Personalized Activity &amp; Profile Advisor</h2>
+          <p class="muted-note"><span class="as-loc-heading" id="hi-loc-heading">Delhi &rarr; Delhi</span> &bull; Optional, self-reported, multi-select &mdash; never stored or logged on the server.</p>
+        </div>
+        <span class="tag-pill" id="hi-trans-status">EN Source Draft</span>
+      </div>
+
+      <div class="hi-controls-row">
+        <div class="field-group">
+          <label for="hi-state">State / UT</label>
+          <select id="hi-state"></select>
+        </div>
+        <div class="field-group">
+          <label for="hi-city">City</label>
+          <select id="hi-city"></select>
+        </div>
+        <div class="field-group">
+          <label for="hi-mode">Data Mode</label>
+          <select id="hi-mode">
+            <option value="live" selected>Live Operational</option>
+            <option value="replay">Historical Replay</option>
+          </select>
+        </div>
+        <button type="button" id="hi-search-btn" class="btn btn-primary as-loc-search-btn">Search</button>
+        <div class="field-group">
+          <label for="hi-activity">Activity (11 options)</label>
+          <select id="hi-activity">
+            {% for a in kb.activities %}
+            <option value="{{ a.key }}">{{ a.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="hi-duration">Duration (min)</label>
+          <input type="number" id="hi-duration" value="30" min="5" max="720" step="5">
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subsec-title">Select One or More Profiles / Conditions (Optional)</h3>
+        <div class="hi-profiles-grid" id="hi-profiles-grid">
+          <label class="hi-prof-chip is-special">
+            <input type="checkbox" id="hi-opt-no-known" value="no_known_condition">
+            <span>No Known Condition</span>
+          </label>
+          <label class="hi-prof-chip is-special">
+            <input type="checkbox" id="hi-opt-not-sure" value="not_sure">
+            <span>Not Sure</span>
+          </label>
+          {% for p in kb.profiles %}
+          {% if p.key != 'healthy_adult' %}
+          <label class="hi-prof-chip">
+            <input type="checkbox" name="hi-profile" value="{{ p.key }}">
+            <span>{{ p.label }}</span>
+          </label>
+          {% endif %}
+          {% endfor %}
+          <label class="hi-prof-chip is-special">
+            <input type="checkbox" id="hi-opt-other" value="other_condition">
+            <span>Other Health Condition</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="hi-other-panel" id="hi-other-panel" hidden>
+        <div>
+          <label for="hi-cond-search" class="subsec-title">Search or Enter Any Existing Health Condition</label>
+          <p class="muted-note">Supports synonyms, abbreviations (e.g., HTN, T2DM, CAD, ILD, OSA), and spelling variations. Ambiguous or fuzzy entries always ask for your confirmation before applying. Extensible catalog: {{ kb.condition_count }} evidence-referenced educational entries (awaiting expert clinical review).</p>
+        </div>
+        <div class="hi-search-row">
+          <input
+            type="text"
+            id="hi-cond-search"
+            class="hi-search-input"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="hi-cond-suggestions"
+            maxlength="80"
+            placeholder="e.g., hypertension, reactive airway disease, T2DM, CF, dry eye…"
+            autocomplete="off">
+          <button type="button" id="hi-cond-add" class="btn btn-secondary toolbar-btn">Add Condition</button>
+        </div>
+        <ul id="hi-cond-suggestions" class="hi-suggestions" role="listbox" aria-label="Matching evidence-referenced health conditions" hidden></ul>
+      </div>
+
+      <div id="hi-urgent-inline" class="hi-urgent-inline" role="alert" hidden></div>
+      <div id="hi-entered-chips" class="hi-chips-row" aria-label="Selected and entered health conditions"></div>
+      <div id="hi-confirm-area" aria-live="polite"></div>
+
+      <label class="hi-consent-row" for="hi-save-consent">
+        <input type="checkbox" id="hi-save-consent">
+        <span>Optional privacy setting: keep my selected conditions in this browser&apos;s <code>localStorage</code> only (off by default; never sent for storage or logging on AirSeva servers).</span>
+      </label>
+
+      <div class="p9-btn-row">
+        <button type="button" id="hi-assess-btn" class="btn btn-primary">Assess Exposure Guidance</button>
+        <span class="muted-note" id="hi-assess-status" aria-live="polite">Ready.</span>
+      </div>
+
+      <div class="hi-verdict-box tone-grey" id="hi-verdict-box">
+        <div class="hi-matrix-head">
+          <strong id="hi-verdict-label">Loading guidance…</strong>
+          <span class="tag-pill" id="hi-primary-driver">Driver: --</span>
+        </div>
+        <p id="hi-applied-meta" class="hi-applied-meta" aria-live="polite">Applied: awaiting assessment…</p>
+        <p id="hi-verdict-why" class="muted-note">--</p>
+        <div id="hi-drivers-box" class="hi-drivers-box" aria-label="Separate pollution, weather, and health vulnerability drivers">
+          <div class="hi-driver-col">
+            <strong>Pollution Drivers</strong>
+            <ul id="hi-drv-poll" class="bullet-list compact"></ul>
+          </div>
+          <div class="hi-driver-col">
+            <strong>Weather Drivers</strong>
+            <ul id="hi-drv-wx" class="bullet-list compact"></ul>
+          </div>
+          <div class="hi-driver-col">
+            <strong>Health Vulnerability</strong>
+            <ul id="hi-drv-vuln" class="bullet-list compact"></ul>
+          </div>
+        </div>
+        <div id="hi-multi-note" class="hi-note-box is-multi" hidden></div>
+        <div id="hi-pending-note" class="hi-note-box is-warn" hidden></div>
+        <div id="hi-unsupported-note" class="hi-note-box" hidden></div>
+        <ul id="hi-verdict-precautions" class="bullet-list compact"></ul>
+        <ul id="hi-verdict-essential" class="bullet-list compact"></ul>
+        <small id="hi-verdict-caveat" class="muted-note"></small>
+      </div>
+    </article>
+
+    <!-- Interactive Human Body Explorer (Educational ONLY, NOT a scan) -->
+    <article class="card" aria-labelledby="hi-body-h">
+      <div class="card-header">
+        <div>
+          <h2 id="hi-body-h">Interactive Human Body Explorer</h2>
+          <p class="muted-note">Educational diagram only &mdash; <strong>NOT</strong> a scan of your body or visualization of organ damage.</p>
+        </div>
+      </div>
+
+      <div class="hi-organ-pills" id="hi-organ-pills" role="group" aria-label="Select body system"></div>
+
+      <div class="hi-body-layout">
+        <svg viewBox="0 0 200 320" class="hi-body-svg" role="img" aria-label="Interactive educational human body diagram showing six selectable anatomical regions">
+          <!-- Recognizable anatomical silhouette: head, ears, neck, shoulders, torso, arms, legs -->
+          <g class="hi-body-silhouette-grp">
+            <ellipse class="hi-body-silhouette" cx="76" cy="40" rx="3.2" ry="6"/>
+            <ellipse class="hi-body-silhouette" cx="124" cy="40" rx="3.2" ry="6"/>
+            <ellipse class="hi-body-silhouette" cx="100" cy="39" rx="22" ry="26"/>
+            <rect class="hi-body-silhouette" x="90" y="63" width="20" height="17" rx="5"/>
+            <path class="hi-body-silhouette" d="M62 82 C44 84 36 96 34 118 L28 178 C27 186 38 189 41 180 L49 124 L54 124 L56 184 C56 192 60 198 63 200 L64 278 C64 286 78 286 81 278 L87 206 L113 206 L119 278 C122 286 136 286 136 278 L137 200 C140 198 144 192 144 184 L146 124 L151 124 L159 180 C162 189 173 186 172 178 L166 118 C164 96 156 84 138 82 Z"/>
+            <!-- Trachea airway guide -->
+            <path class="hi-airway-guide" d="M100 72 L100 98 M100 98 L84 110 M100 98 L116 110" fill="none"/>
+          </g>
+          <!-- Eyes -->
+          <g class="hi-organ-btn" data-organ="eyes" role="button" tabindex="0" aria-label="Inspect Eyes">
+            <title>Eyes — particulate &amp; ozone ocular irritation awareness</title>
+            <ellipse class="organ-fill" cx="90" cy="35" rx="6" ry="3.4"/>
+            <ellipse class="organ-fill" cx="110" cy="35" rx="6" ry="3.4"/>
+            <circle class="organ-accent" cx="90" cy="35" r="1.5"/>
+            <circle class="organ-accent" cx="110" cy="35" r="1.5"/>
+          </g>
+          <!-- Nose & Throat -->
+          <g class="hi-organ-btn" data-organ="nose_throat" role="button" tabindex="0" aria-label="Inspect Nose and Throat">
+            <title>Nose &amp; Throat — upper airway irritation &amp; allergy awareness</title>
+            <path class="organ-fill" d="M96 42 L104 42 L106 54 L103 57 L104 78 L96 78 L97 57 L94 54 Z"/>
+          </g>
+          <!-- Bilateral Lungs & Airways -->
+          <g class="hi-organ-btn" data-organ="lungs" role="button" tabindex="0" aria-label="Inspect Lungs and Respiratory Airways">
+            <title>Lungs &amp; Respiratory Airways — asthma, COPD, PM2.5/O3/NO2</title>
+            <path class="organ-fill" d="M95 96 C88 86 71 89 67 104 L64 132 C63 145 78 148 90 142 C94 140 95 135 95 128 Z"/>
+            <path class="organ-fill" d="M105 96 C112 86 129 89 133 104 L136 132 C137 145 122 148 110 142 C106 140 105 135 105 128 Z"/>
+          </g>
+          <!-- Heart & Cardiovascular (slightly left-of-center anatomical position) -->
+          <g class="hi-organ-btn" data-organ="heart" role="button" tabindex="0" aria-label="Inspect Heart and Cardiovascular System">
+            <title>Heart &amp; Cardiovascular System — PM2.5 systemic vascular stress</title>
+            <path class="organ-fill" d="M108 116 C108 110 100 109 98 115 C96 109 88 110 88 116 C88 124 98 131 98 131 C98 131 108 124 108 116 Z"/>
+          </g>
+          <!-- Pregnancy-related exposure region -->
+          <g class="hi-organ-btn" data-organ="pregnancy" role="button" tabindex="0" aria-label="Inspect Pregnancy-Related Exposure Concerns">
+            <title>Pregnancy-Related Exposure — population-level maternal/fetal precaution</title>
+            <ellipse class="organ-fill" cx="100" cy="176" rx="22" ry="18"/>
+          </g>
+          <!-- Child respiratory development educational selector -->
+          <g class="hi-organ-btn" data-organ="child_lungs" role="button" tabindex="0" aria-label="Inspect Child Respiratory Development">
+            <title>Child Respiratory Development — higher minute ventilation per kg body weight</title>
+            <rect class="organ-fill" x="20" y="290" width="160" height="24" rx="10"/>
+            <text class="hi-body-label" x="100" y="306" text-anchor="middle">Child Lung Development</text>
+          </g>
+        </svg>
+
+        <div id="hi-organ-detail">
+          <p id="hi-organ-rel" class="hi-organ-rel" hidden></p>
+          <h3 id="hi-organ-title">Select a body system</h3>
+          <p id="hi-organ-how" class="muted-note">--</p>
+          <small id="hi-organ-polls" class="muted-note"></small>
+          <h4 class="subsec-title">Short-Term Potential Effects</h4>
+          <ul id="hi-organ-short" class="bullet-list compact"></ul>
+          <h4 class="subsec-title">Long-Term Population Associations</h4>
+          <ul id="hi-organ-long" class="bullet-list compact"></ul>
+          <h4 class="subsec-title">Preventive Guidance &amp; References</h4>
+          <ul id="hi-organ-prev" class="bullet-list compact"></ul>
+          <small id="hi-organ-refs" class="muted-note"></small>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Evidence-Supported Condition × Available Pollutant Matrix -->
+  <section class="card" aria-labelledby="hi-matrix-h">
+    <div class="card-header">
+      <div>
+        <h2 id="hi-matrix-h">Condition-Specific Pollutant Evidence</h2>
+        <p class="muted-note">Displays only reviewed pollutant relationships from <code>{{ kb.extensibility_schema_path }}</code> ({{ kb.condition_count }} entries, v{{ kb.kb_ext_version }}), distinguishing currently observed pollutants from unavailable ones.</p>
+      </div>
+      <span class="tag-pill">Extensible JSON KB</span>
+    </div>
+    <div id="hi-matrix-grid" class="hi-matrix-grid"></div>
+  </section>
+
+  <!-- Clearly Separated Short-Term vs. Long-Term Exposure Awareness -->
+  <section class="hi-two-col" aria-label="Short-term versus long-term health effects">
+    <article class="card">
+      <h2 id="hi-st-title">Short-Term Exposure Awareness</h2>
+      <p class="muted-note">May appear within hours to days during elevated pollution — can also have non-pollution causes.</p>
+      <ul id="hi-st-list" class="bullet-list"></ul>
+    </article>
+    <article class="card">
+      <h2 id="hi-lt-title">Long-Term Exposure Awareness</h2>
+      <p class="muted-note"><strong>One poor-AQI day does NOT cause lung cancer or chronic disease.</strong> Associations reflect multi-year cumulative exposure, baseline health, and co-factors.</p>
+      <ul id="hi-lt-list" class="bullet-list"></ul>
+    </article>
+  </section>
+
+  <!-- Curated 8-Pollutant Knowledge Base (incl. NH3 & Lead) -->
+  <section class="card" aria-labelledby="hi-kb-h">
+    <div class="card-header">
+      <div>
+        <h2 id="hi-kb-h">Pollutant-to-Health Impact Knowledge Base (8 Pollutants)</h2>
+        <p class="muted-note">Indian CPCB NAQI categories used consistently. Individual claims cite WHO (2021), IARC, CPCB, and US EPA.</p>
+      </div>
+      <span class="tag-pill">v{{ kb.kb_version }} &middot; {{ kb.review_date }}</span>
+    </div>
+    <div class="hi-kb-grid" id="hi-kb-buttons" role="group" aria-label="Select pollutant knowledge base entry"></div>
+    <div id="hi-kb-detail"></div>
+  </section>
+
+  <!-- Family Protection Mode (Stateless) -->
+  <section class="card" aria-labelledby="hi-fam-h">
+    <div class="card-header">
+      <div>
+        <h2 id="hi-fam-h">Family Protection Mode</h2>
+        <p class="muted-note">Stateless household comparison &mdash; AirSeva never stores, logs, or transmits family member profiles.</p>
+      </div>
+      <button type="button" id="hi-fam-btn" class="btn btn-secondary toolbar-btn">Compare Household</button>
+    </div>
+    <div class="hi-family-grid" id="hi-family-grid"></div>
+  </section>
+
+  <!-- Exposure Proxy History | Indoor Air Quality & Symptom Awareness -->
+  <section class="hi-two-col">
+    <article class="card">
+      <h2>Historical Exposure Awareness (Proxy Only)</h2>
+      <p class="muted-note">Uses genuine xKDR daily records — never sums AQI into toxicity, organ damage, or life expectancy loss.</p>
+      <div id="hi-proxy-box"></div>
+    </article>
+    <article class="card">
+      <h2>Indoor Air Quality &amp; Symptom Awareness</h2>
+      <p class="tag-pill" id="hi-indoor-status">{{ kb.indoor_air.indoor_status_label }}</p>
+      <ul class="bullet-list compact">
+        {% for pt in kb.indoor_air.points %}<li>{{ pt }}</li>{% endfor %}
+      </ul>
+      <h3 class="subsec-title">Symptom Awareness (Non-Diagnostic)</h3>
+      <p class="muted-note">{{ kb.symptom_awareness.disclaimer }}</p>
+      <ul class="bullet-list compact">
+        {% for sym in kb.symptom_awareness.possible_pollution_related %}<li>{{ sym }}</li>{% endfor %}
+      </ul>
+      <small class="muted-note">{{ kb.symptom_awareness.note }}</small>
+    </article>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/health_360.js') }}" defer></script>
+{% endblock %}
